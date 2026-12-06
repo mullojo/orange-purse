@@ -40,7 +40,40 @@
       if (previous && measure.measureText(next).width > maxWidth) lines.push(word);
       else lines[lines.length - 1] = next;
     }
+    const last = lines.length - 1;
+    if (last > 0 && lines[last].length > 0 && !lines[last].includes(' ')) {
+      const previous = lines[last - 1].split(' ');
+      const joined = previous.at(-1) + ' ' + lines[last];
+      if (previous.length > 1 && measure.measureText(joined).width <= maxWidth) {
+        previous.pop();
+        lines[last - 1] = previous.join(' ');
+        lines[last] = joined;
+      }
+    }
     return lines;
+  }
+
+  function textBlock(lines, size, weight, gap) {
+    measure.font = weight + ' ' + size + 'px ' + font;
+    const ascent = measure.measureText(lines[0]).actualBoundingBoxAscent || size * .8;
+    const descent = measure.measureText(lines.at(-1)).actualBoundingBoxDescent || size * .2;
+    return { ascent, height: ascent + gap * (lines.length - 1) + descent };
+  }
+
+  function arrangeCard(variant, headline, copy, top) {
+    const orders = [['headline', 'copy', 'figure'], ['figure', 'headline', 'copy'], ['headline', 'figure', 'copy']];
+    const minimumGaps = [[42, 54], [54, 42], [48, 50]][variant];
+    const available = 1168 - top - headline.height - copy.height - minimumGaps[0] - minimumGaps[1];
+    const figureHeight = Math.min(522, available);
+    const extra = available - figureHeight;
+    const regionHeights = { headline: headline.height, copy: copy.height, figure: figureHeight };
+    const positions = { figureHeight };
+    let cursor = top;
+    for (const [i, region] of orders[variant].entries()) {
+      positions[region] = cursor;
+      cursor += regionHeights[region] + (minimumGaps[i] ?? 0) + extra / 2;
+    }
+    return positions;
   }
 
   function text(lines, x, y, { size = 34, weight = 700, fill = ink, gap = size * 1.15, spacing = 0, anchor = 'start' } = {}) {
@@ -97,9 +130,9 @@
     flow(items) {
       return items.map(([name, detail], i) => {
         const x = 37 + i * 294;
-        return box(x, 113, 257, 227) +
-          text([String(i + 1).padStart(2, '0')], x + 22, 158, { size: 24, fill: accent, spacing: 2 }) +
-          label(name, x + 22, 211, 213) + supporting(detail, x + 22, 260, 215) +
+        return box(x, 93, 257, 264) +
+          text([String(i + 1).padStart(2, '0')], x + 22, 149, { size: 24, fill: accent, spacing: 2 }) +
+          label(name, x + 22, 207, 213) + supporting(detail, x + 22, 259, 213) +
           (i < items.length - 1 ? path(`M${x + 264} 226h23m-8-8 8 8-8 8`) : '');
       }).join('');
     },
@@ -116,9 +149,9 @@
       return items.map(([name, detail], i) => {
         const x = 44 + 444 * (i % 2);
         const y = 53 + 174 * Math.floor(i / 2);
-        return box(x, y, 400, 151) +
+        return box(x, y, 400, 156) +
           `<circle cx="${x + 33}" cy="${y + 48}" r="8" fill="${accent}"/>` +
-          label(name, x + 56, y + 58, 320) + supporting(detail, x + 26, y + 104, 347);
+          label(name, x + 56, y + 58, 320) + supporting(detail, x + 26, y + 103, 347);
       }).join('');
     },
     bars(items) {
@@ -157,12 +190,19 @@
   function poster(card, index) {
     const position = String(index + 1).padStart(2, '0');
     const variant = index % 3;
-    const titleY = [275, 790, 260][variant];
-    const figureY = [680, 218, 475][variant];
-    const detailY = [520, 1034, 1040][variant];
-    const titleSize = fit(card.title, 925, 102, 800);
-    const titleGap = Math.ceil(titleSize * 1.02);
-    const body = wrap(card.detail, 882, 35);
+    const topic = [card.topic.toUpperCase()];
+    const topicY = 174;
+    const topicSize = 24;
+    const titleSize = fit(card.title, 916, 101, 800);
+    const titleGap = Math.ceil(titleSize * 1.08);
+    const bodySize = 35;
+    const bodyGap = 47;
+    const body = wrap(card.detail, 875, bodySize);
+    const topicBlock = textBlock(topic, topicSize, 700, 0);
+    const headline = textBlock(card.title, titleSize, 800, titleGap);
+    const copy = textBlock(body, bodySize, 500, bodyGap);
+    const layout = arrangeCard(variant, headline, copy, topicY - topicBlock.ascent + topicBlock.height + 34);
+    const radius = variant === 1 ? 34 : 19;
     const art = diagrams[card.diagram.type](card.diagram.items);
 
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="card-title card-description">
@@ -179,13 +219,13 @@
         ${text(['PURSE LAB'], 114, 93, { size: 23, spacing: 4 })}
         ${text([position + ' / ' + String(cards.length).padStart(2, '0')], 1004, 92, { size: 22, fill: muted, anchor: 'end' })}
         ${path('M72 121h936', .36)}
-        ${text([card.topic.toUpperCase()], 72, 177, { size: 24, spacing: 3, fill: accent })}
-        ${text(card.title, 69, titleY, { size: titleSize, weight: 800, spacing: -3, gap: titleGap })}
-        ${text(body, 73, detailY, { size: 35, weight: 500, gap: 45, fill: muted })}
-        <g transform="translate(72 ${figureY})">
-          ${box(0, 0, 936, 450, variant === 1 ? 34 : 19)}
-          <rect width="936" height="450" rx="${variant === 1 ? 34 : 19}" fill="url(#dots)"/>
-          ${art}
+        <g class="poster-topic">${text(topic, 72, topicY, { size: topicSize, spacing: 3, fill: accent })}</g>
+        <g class="poster-headline">${text(card.title, 72, layout.headline + headline.ascent, { size: titleSize, weight: 800, spacing: -3, gap: titleGap })}</g>
+        <g class="poster-copy">${text(body, 72, layout.copy + copy.ascent, { size: bodySize, weight: 500, gap: bodyGap, fill: muted })}</g>
+        <g class="poster-figure" transform="translate(72 ${layout.figure})">
+          ${box(0, 0, 936, layout.figureHeight, radius)}
+          <rect width="936" height="${layout.figureHeight}" rx="${radius}" fill="url(#dots)"/>
+          <g class="poster-figure-art" transform="translate(0 ${(layout.figureHeight - 450) / 2})">${art}</g>
         </g>
         ${path('M72 1224h936', .36)}
         ${text(['ORANGE PURSE'], 72, 1274, { size: 23, spacing: 1 })}
