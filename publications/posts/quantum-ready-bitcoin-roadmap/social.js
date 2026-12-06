@@ -1,32 +1,83 @@
 window.publicationSocial = {
   "slug": "quantum-ready-bitcoin-roadmap",
+  "theme": "roadmap",
   "cards": [
     {
-      "topic": "Bitcoin today",
+      "topic": "Bitcoin upgrade roadmap",
       "title": [
-        "Fresh keys.",
-        "Less exposure."
+        "Wallets can start",
+        "before Bitcoin."
       ],
-      "detail": "Use a new receiving address and move change to a fresh key. Small wallet habits make an upgrade easier to manage.",
-      "art": "keys"
+      "detail": "Reduce key exposure in wallets now. Follow consensus proposals for new output types and post-quantum spending rules.",
+      "diagram": {
+        "type": "flow",
+        "items": [
+          [
+            "Wallet",
+            "Use fresh keys"
+          ],
+          [
+            "Protocol",
+            "Test proposals"
+          ],
+          [
+            "Migration",
+            "Move funds safely"
+          ]
+        ]
+      }
     },
     {
-      "topic": "Shared cryptography",
+      "topic": "Recovery design",
       "title": [
-        "Build once.",
-        "Upgrade together."
+        "What do 24 words",
+        "actually buy?"
       ],
-      "detail": "Version the cryptographic toolkit so wallets, records, and peer payments can adopt new protections in stages.",
-      "art": "layers"
+      "detail": "More seed entropy strengthens the recovery secret. The signature scheme has its own security properties.",
+      "diagram": {
+        "type": "compare",
+        "items": [
+          [
+            "12 BIP39 words",
+            "128 bits",
+            "Initial entropy"
+          ],
+          [
+            "24 BIP39 words",
+            "256 bits",
+            "Initial entropy"
+          ]
+        ]
+      }
     },
     {
-      "topic": "Open research",
+      "topic": "Orange Frame",
       "title": [
-        "Turn a roadmap",
-        "into evidence."
+        "One toolkit.",
+        "Four projects."
       ],
-      "detail": "Start with a Testnet4 wallet, publish reproducible results, and give every research milestone a concrete deliverable.",
-      "art": "steps"
+      "detail": "A versioned crypto toolkit gives each Orange Frame project a clear place to adopt and test upgrades.",
+      "diagram": {
+        "type": "matrix",
+        "items": [
+          [
+            "People",
+            "Rotate identity keys"
+          ],
+          [
+            "Value Blocks",
+            "Verify contributions"
+          ],
+          [
+            "Orange Purse",
+            "Recover the wallet"
+          ],
+          [
+            "Bubbles",
+            "Encrypt discussions"
+          ]
+        ]
+      }
     }
   ]
 };

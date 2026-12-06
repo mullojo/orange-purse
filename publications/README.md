@@ -16,9 +16,9 @@ Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4,
 4. For custom figures, load a post-local `exhibits.js` before the shared reader. It can style transcript blocks, restore interactive figures, and set chapter labels and shortcuts. For a text-only post, remove its exhibits script and model shortcuts from the HTML shell.
 5. Write the Article view in `article.js` as `window.publicationArticle`. Each section has an `id`, a `title`, and a `parts` array. Use Markdown strings for article prose and `[exchange, block]` pairs for exhibits from the original transcript, using zero-based positions in `turns` and `rendered`. When an exhibits file reconstructs those blocks, use the reader's `fromSource` mapper so both views can resolve them. Link the TL;DR to `#article-<id>` sections and check both reading tabs before publishing.
 
-6. Add `social.js` as `window.publicationSocial` with the post `slug` and a `cards` array. Each card has a `topic`, an array of headline lines in `title`, a short `detail`, and an `art` key from `assets/social.js`. The shared Social tab draws 1080 × 1350 SVG cards and exports both SVG and PNG in the browser.
+6. Add `social.js` as `window.publicationSocial` with the post `slug`, a `theme`, and a `cards` array. Each card has a `topic`, headline lines in `title`, a short `detail`, and a `diagram` with a `type` and `items`. Use the existing cards for examples of flows, comparisons, bar charts, and other figures. The shared Social tab draws 1080 × 1350 SVG cards and exports SVG and PNG in the browser.
 
-Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`.
+Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`. Newer and Older links follow library order and carry the current reading format to the next post.
 
 ## Source and reconstructions
 

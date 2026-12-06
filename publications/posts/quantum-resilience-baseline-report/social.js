@@ -1,32 +1,65 @@
 window.publicationSocial = {
   "slug": "quantum-resilience-baseline-report",
+  "theme": "baseline",
   "cards": [
     {
-      "topic": "Exposure-aware spending",
+      "topic": "Exposure-aware selection",
       "title": [
-        "Spend together.",
+        "Spend siblings.",
         "Retire the key."
       ],
-      "detail": "Spend known sibling outputs as a group and send change to a fresh key. Rehearse that flow on Testnet4.",
-      "art": "keys"
+      "detail": "The prototype groups known outputs by signing key. Spending them together avoids leaving a known sibling funded under the revealed key.",
+      "diagram": {
+        "type": "illustration",
+        "items": [
+          "keys",
+          "Retired key → fresh change key"
+        ]
+      }
     },
     {
-      "topic": "Local recovery",
+      "topic": "Encrypted wallet storage",
       "title": [
-        "Build a vault",
-        "users can recover."
+        "Two routes",
+        "back to the vault."
       ],
-      "detail": "Keep signing material local and test the encrypted recovery path on an independent device.",
-      "art": "vault"
+      "detail": "The passkey and recovery passphrase can each unwrap the same vault key. Rehearse recovery on a separate device.",
+      "diagram": {
+        "type": "illustration",
+        "items": [
+          "vault",
+          "Passkey or recovery passphrase"
+        ]
+      }
     },
     {
-      "topic": "Wallet diagnostics",
+      "topic": "From code to evidence",
       "title": [
-        "Give exposure",
-        "a visible measure."
+        "Show what recovery",
+        "looks like."
       ],
-      "detail": "Track concealed, exposed, and unknown balances. Use each category to learn where wallet behavior can improve.",
-      "art": "bars"
+      "detail": "Phase 1 validation calls for a public Testnet4 rehearsal with receipts, fresh change, and proof that backup recovery works.",
+      "diagram": {
+        "type": "matrix",
+        "items": [
+          [
+            "Receive",
+            "Use a fresh address"
+          ],
+          [
+            "Spend",
+            "Verify sibling selection"
+          ],
+          [
+            "Retire",
+            "Track disclosed keys"
+          ],
+          [
+            "Restore",
+            "Recover from backup"
+          ]
+        ]
+      }
     }
   ]
 };

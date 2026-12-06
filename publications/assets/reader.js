@@ -202,6 +202,34 @@
       </div>`
   };
 
+  const slug = location.pathname.match(/\/posts\/([^/]+)(?:\/index\.html|\/)$/)?.[1];
+  const publications = [...(window.publicationCatalog || [])]
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const position = publications.findIndex(post => post.slug === slug);
+  const neighbors = position < 0 ? [] : [
+    { direction: 'newer', label: 'Newer', post: publications[position - 1] },
+    { direction: 'older', label: 'Older', post: publications[position + 1] }
+  ].filter(item => item.post);
+
+  const publicationNeighbors = {
+    props: { view: String, compact: Boolean },
+    setup(props) {
+      const href = post => '../' + encodeURIComponent(post.slug) + '/index.html' +
+        (props.view === 'chat' ? '' : '#' + props.view);
+      return { href, neighbors };
+    },
+    template: `
+      <nav v-if="neighbors.length" class="publication-neighbors" :class="{ compact }"
+        :aria-label="compact ? 'Browse publications' : 'Adjacent publications'">
+        <a v-for="item in neighbors" :key="item.direction" :class="item.direction" :href="href(item.post)"
+          :rel="item.direction === 'newer' ? 'prev' : 'next'" :aria-label="item.label + ' publication: ' + item.post.title">
+          <span class="neighbor-label"><span v-if="item.direction === 'newer'" aria-hidden="true">←</span>
+            {{ item.label }}<span v-if="item.direction === 'older'" aria-hidden="true">→</span></span>
+          <span v-if="!compact" class="neighbor-title">{{ item.post.title }}</span>
+        </a>
+      </nav>`
+  };
+
   function decorateCode(code) {
     const pre = code.parentElement;
     const original = code.textContent;
@@ -348,6 +376,7 @@
     }
   });
   reader.component('publication-article', article);
+  reader.component('publication-neighbors', publicationNeighbors);
   if (window.publicationSocialStudio) reader.component('publication-social', window.publicationSocialStudio);
   for (const [name, component] of Object.entries(exhibits?.components || {})) reader.component(name, component);
   reader.mount(app);

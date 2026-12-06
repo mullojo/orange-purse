@@ -1,32 +1,93 @@
 window.publicationSocial = {
   "slug": "funding-quantum-layer-2",
+  "theme": "funding",
   "cards": [
     {
-      "topic": "Open-source funding",
+      "topic": "What to fund",
       "title": [
-        "Fund something",
-        "others can use."
+        "Back work others",
+        "can reuse."
       ],
-      "detail": "Wallet migration tools, test vectors, and reviewed libraries give funders concrete public work to support.",
-      "art": "layers"
+      "detail": "A strong proposal names a public deliverable, shows how to test it, and makes independent review possible.",
+      "diagram": {
+        "type": "matrix",
+        "items": [
+          [
+            "Wallets",
+            "Migration tooling"
+          ],
+          [
+            "Protocols",
+            "Witness prototype"
+          ],
+          [
+            "Libraries",
+            "Public test vectors"
+          ],
+          [
+            "Security",
+            "Independent review"
+          ]
+        ]
+      }
     },
     {
-      "topic": "Collaboration",
+      "topic": "A $1M planning scenario",
       "title": [
-        "Make the work",
-        "easy to join."
+        "Where would",
+        "$1 million go?"
       ],
-      "detail": "Define a deliverable, name its dependencies, and publish how others can test it or contribute.",
-      "art": "nodes"
+      "detail": "The illustrative budget divides the work into maintainable projects with explicit costs.",
+      "diagram": {
+        "type": "bars",
+        "items": [
+          [
+            "Orange Grid engineering",
+            300,
+            "$300K"
+          ],
+          [
+            "Wallet and migration",
+            250,
+            "$250K"
+          ],
+          [
+            "Libraries + Satellites",
+            300,
+            "$300K"
+          ],
+          [
+            "Independent review",
+            150,
+            "$150K"
+          ]
+        ]
+      }
     },
     {
-      "topic": "Engineering milestones",
+      "topic": "Applying for support",
       "title": [
-        "Back the next",
-        "testable step."
+        "Make a grant",
+        "easy to evaluate."
       ],
-      "detail": "Build a Testnet4 demonstration, rehearse recovery, then fund independent review against published results.",
-      "art": "steps"
+      "detail": "Ask for support of one milestone that matches the program. Show how success can be checked and shared.",
+      "diagram": {
+        "type": "flow",
+        "items": [
+          [
+            "Match",
+            "Find the program fit"
+          ],
+          [
+            "Scope",
+            "Name one milestone"
+          ],
+          [
+            "Publish",
+            "Share results"
+          ]
+        ]
+      }
     }
   ]
 };

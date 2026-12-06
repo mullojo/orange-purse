@@ -1,32 +1,85 @@
 window.publicationSocial = {
   "slug": "post-quantum-cryptography-your-new-best-friend",
+  "theme": "crypto",
   "cards": [
     {
-      "topic": "Post-quantum tools",
+      "topic": "A practical crypto toolkit",
       "title": [
-        "The tools",
-        "are already here."
+        "Match the tool",
+        "to the job."
       ],
-      "detail": "ML-KEM establishes shared secrets. ML-DSA signs records. SLH-DSA offers an independent hash-based signing option.",
-      "art": "orbit"
+      "detail": "Post-quantum standards cover several distinct tasks. Picking by purpose makes migrations easier to review.",
+      "diagram": {
+        "type": "matrix",
+        "items": [
+          [
+            "ML-KEM",
+            "Establish a shared key"
+          ],
+          [
+            "ML-DSA",
+            "Sign and verify records"
+          ],
+          [
+            "SLH-DSA",
+            "Hash-based signatures"
+          ],
+          [
+            "XChaCha20-Poly1305",
+            "Encrypt local data"
+          ]
+        ]
+      }
     },
     {
-      "topic": "Upgradeable security",
+      "topic": "Signature sizing",
       "title": [
-        "Build for",
-        "algorithm change."
+        "How big is a",
+        "signature?"
       ],
-      "detail": "Version signatures, encryption, and key derivation so teams can test and migrate each primitive independently.",
-      "art": "layers"
+      "detail": "Raw signature bytes vary by algorithm. Choosing how to store and retrieve evidence matters as much as the primitive.",
+      "diagram": {
+        "type": "bars",
+        "items": [
+          [
+            "Ed25519",
+            64,
+            "64 B"
+          ],
+          [
+            "ML-DSA-44",
+            2420,
+            "2,420 B"
+          ],
+          [
+            "ML-DSA-65",
+            3309,
+            "3,309 B"
+          ],
+          [
+            "SLH-DSA-128s",
+            7856,
+            "7,856 B"
+          ]
+        ]
+      }
     },
     {
-      "topic": "Orange Grid design",
+      "topic": "Sizing a payment network",
       "title": [
-        "Size the proofs",
-        "before scaling."
+        "What does a day",
+        "of signatures weigh?"
       ],
-      "detail": "Measure bytes per transaction, then keep full signatures available on demand instead of loading them with every summary.",
-      "art": "bars"
+      "detail": "At 100,000 transactions a day, three ML-DSA-65 signatures per transaction add about 0.993 GB of raw signature data.",
+      "diagram": {
+        "type": "focus",
+        "items": [
+          "0.99 GB",
+          "Illustrative daily total",
+          "Three signatures per transaction.",
+          "Keys and other payloads are separate."
+        ]
+      }
     }
   ]
 };

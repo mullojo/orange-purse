@@ -19,12 +19,13 @@
   <script defer src="transcript.js"></script>
   <script defer src="citations.js"></script>
   <script defer src="exhibits.js?v=article-1"></script>
-  <link rel="stylesheet" href="../../assets/article.css?v=2">
+  <link rel="stylesheet" href="../../assets/article.css?v=3">
   <script defer src="article.js?v=2"></script>
   <link rel="stylesheet" href="../../assets/social.css">
-  <script defer src="social.js"></script>
-  <script defer src="../../assets/social.js?v=2"></script>
-  <script defer src="../../assets/reader.js?v=4"></script>
+  <script defer src="social.js?v=2"></script>
+  <script defer src="../../assets/social.js?v=3"></script>
+  <script defer src="../../catalog.js?v=9"></script>
+  <script defer src="../../assets/reader.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#conversation">Skip to the publication</a>
@@ -71,10 +72,13 @@
         </li>
       </ul>
     </section>
-    <div v-cloak class="shell reading-tabs" v-if="readingTabs.length > 1" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
-      <button v-for="tab in readingTabs" :key="tab.id" type="button" role="tab"
-        :id="tab.id + '-tab'" :aria-selected="view === tab.id" :aria-controls="tab.id + '-panel'"
-        :tabindex="view === tab.id ? 0 : -1" @click="setView(tab.id)">{{ tab.label }}</button>
+    <div v-cloak class="shell reading-toolbar">
+      <div class="reading-tabs" v-if="readingTabs.length > 1" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
+        <button v-for="tab in readingTabs" :key="tab.id" type="button" role="tab"
+          :id="tab.id + '-tab'" :aria-selected="view === tab.id" :aria-controls="tab.id + '-panel'"
+          :tabindex="view === tab.id ? 0 : -1" @click="setView(tab.id)">{{ tab.label }}</button>
+      </div>
+      <publication-neighbors compact :view="view"></publication-neighbors>
     </div>
     <main v-cloak id="conversation">
       <div v-show="view === 'article'" id="article-panel" role="tabpanel" aria-labelledby="article-tab">
@@ -120,6 +124,7 @@
           </div>
         </div>
       </div>
+      <div class="shell publication-pagination"><publication-neighbors :view="view"></publication-neighbors></div>
     </main>
     <noscript><p class="shell">Enable JavaScript to read the publication, or <a href="transcript.js">open the original transcript file</a>.</p></noscript>
   </div>

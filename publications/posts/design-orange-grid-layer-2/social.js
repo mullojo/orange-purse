@@ -1,32 +1,73 @@
 window.publicationSocial = {
   "slug": "design-orange-grid-layer-2",
+  "theme": "grid",
   "cards": [
     {
-      "topic": "Peer-to-peer signing",
+      "topic": "Peer payment records",
       "title": [
-        "Offer. Claim.",
-        "Confirm."
+        "Three messages.",
+        "One receipt."
       ],
-      "detail": "Three linked, signed records give payer and recipient a portable receipt for the same transfer.",
-      "art": "nodes"
+      "detail": "Each signed record refers to the one before it, so payer and recipient can verify what they agreed to.",
+      "diagram": {
+        "type": "flow",
+        "items": [
+          [
+            "Offer",
+            "Payer proposes"
+          ],
+          [
+            "Claim",
+            "Recipient accepts"
+          ],
+          [
+            "Confirm",
+            "Payer confirms"
+          ]
+        ]
+      }
     },
     {
-      "topic": "Witness finality",
+      "topic": "Independent witnesses",
       "title": [
-        "One payment.",
-        "One final outcome."
+        "Settle a conflict",
+        "with a quorum."
       ],
-      "detail": "Independent witnesses agree which transfer consumed an output and give peers evidence of that decision.",
-      "art": "grid"
+      "detail": "A proposed seven-witness configuration illustrates the difference between a signed claim and a finalized transfer.",
+      "diagram": {
+        "type": "focus",
+        "items": [
+          "5 of 7",
+          "Illustrative quorum",
+          "Witnesses agree on one spend.",
+          "Peers can verify a finality receipt."
+        ]
+      }
     },
     {
       "topic": "Bitcoin settlement",
       "title": [
-        "Pay on Grid.",
-        "Settle on Bitcoin."
+        "1,000 grid payments.",
+        "Two on-chain events?"
       ],
-      "detail": "Orange Grid explores keeping routine payments off-chain while Bitcoin handles deposits and redemptions.",
-      "art": "layers"
+      "detail": "In this illustrative cycle, a deposit and a redemption reach Bitcoin while the intervening payments stay on Grid.",
+      "diagram": {
+        "type": "flow",
+        "items": [
+          [
+            "Deposit",
+            "Bitcoin layer"
+          ],
+          [
+            "Pay × 1,000",
+            "Orange Grid"
+          ],
+          [
+            "Redeem",
+            "Bitcoin layer"
+          ]
+        ]
+      }
     }
   ]
 };
