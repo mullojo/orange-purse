@@ -68,8 +68,14 @@
       <g transform="translate(121 92)" fill="none" stroke="currentColor">
         <rect x="0" y="0" width="284" height="258" rx="32" fill="url(#glass)"/>
         <rect x="384" y="0" width="284" height="258" rx="32" fill="url(#glass)"/>
-        <path d="M74 148a49 49 0 1 1 36 33l62 0 42-42h22v-29h-80a49 49 0 0 1-82 38ZM458 110a49 49 0 1 0 36 71h80l28-28h25v-35h-87a49 49 0 0 0-82-8Z" opacity=".88"/>
-        <circle cx="110" cy="132" r="10"/><circle cx="494" cy="132" r="10"/>
+        <g stroke-width="5">
+          <path d="M109 106h115l12 12v15l-13 13h-17v16h-20v-16h-18v16h-20v-10h-39a40 40 0 1 1 0-46Z"/>
+          <circle cx="76" cy="129" r="12"/>
+          <g transform="translate(384 0)">
+            <path d="M109 106h115l12 12v15l-13 13h-19v13h-19v13h-24v-20h-52a40 40 0 1 1 0-46Z"/>
+            <circle cx="76" cy="129" r="12"/>
+          </g>
+        </g>
         <path d="M284 129h100" stroke-dasharray="7 13" opacity=".55"/>
         ${pulse(334,129,12)}
       </g>`,
@@ -89,12 +95,18 @@
         ${pulse(0,199,12)}${pulse(0,279,12)}
       </g>`,
     vault: () => `
-      <g transform="translate(456 230)" fill="none" stroke="currentColor">
-        <rect x="-255" y="-153" width="510" height="306" rx="46" fill="url(#glass)"/>
-        <rect x="-228" y="-127" width="456" height="254" rx="35" opacity=".5"/>
-        <circle r="83" opacity=".8"/><circle r="59" opacity=".36"/>
-        <path d="M0-53v106m-53-53H53m-38-38 76 76m0-76-76 76" transform="translate(-15 0)" opacity=".76"/>
-        <path d="M-181-53v106m362-106v106" stroke-width="9"/>
+      <g transform="translate(456 222)" fill="none" stroke="currentColor">
+        <path d="M-191 148v22h58l8-22m316 0v22h-58l-8-22" fill="url(#glass)"/>
+        <rect x="-255" y="-148" width="510" height="296" rx="36" fill="url(#glass)"/>
+        <rect x="-222" y="-118" width="444" height="236" rx="22" opacity=".63"/>
+        <rect x="200" y="-90" width="42" height="48" rx="8" fill="url(#glass)"/>
+        <rect x="200" y="42" width="42" height="48" rx="8" fill="url(#glass)"/>
+        <path d="M222-90v48m0 84v48" opacity=".64"/>
+        <path d="M-159-41h-12a10 10 0 0 0-10 10v62a10 10 0 0 0 10 10h12" stroke-width="6"/>
+        <circle r="82" opacity=".3"/>
+        <circle r="65" stroke-width="7"/>
+        <path d="M0-17v-48M15 8.5l41.3 24M-15 8.5l-41.3 24" stroke-width="7"/>
+        <circle r="16" fill="url(#glass)" stroke-width="5"/>
         ${pulse(-329,0,10)}${pulse(329,0,10)}
       </g>`,
     filter: () => `
