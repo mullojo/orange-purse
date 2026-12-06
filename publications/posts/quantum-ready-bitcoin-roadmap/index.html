@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The full Quantum Ready Bitcoin Roadmap conversation, with reconstructed diagrams and interactive exhibits.">
+  <title>Quantum Ready Bitcoin Roadmap · Purse Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/publications.css?v=5">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vue@3.5.24/dist/vue.global.prod.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.3.0/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous"></script>
+  <script defer src="transcript.js"></script>
+  <script defer src="citations.js"></script>
+  <script defer src="exhibits.js?v=2"></script>
+  <script defer src="../../assets/reader.js?v=2"></script>
+</head>
+<body>
+  <a class="skip" href="#conversation">Skip to the conversation</a>
+  <div id="app">
+    <header class="masthead">
+      <div class="shell masthead-inner flex items-center justify-between">
+        <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">₿</span><span>Purse Lab<span class="brand-sub"> / Publications</span></span></a>
+        <a class="original" href="https://chatgpt.com/share/6b11e4b6-4fbc-83e8-a4ec-e4391fde61ca" target="_blank" rel="noopener noreferrer">Original chat <i data-lucide="external-link" aria-hidden="true"></i></a>
+      </div>
+    </header>
+    <section class="hero shell" aria-labelledby="title">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <h1 id="title">Quantum Ready <span>Bitcoin Roadmap</span></h1>
+          <p class="hero-meta"><time datetime="2026-12-03">December 3, 2026</time><span aria-hidden="true">·</span><span>ChatGPT conversation</span></p>
+        </div>
+        <div class="hero-art"><img src="../../assets/covers/quantum-ready-bitcoin-roadmap.webp" alt="Three stepping platforms lead from a Bitcoin coin and a signing key to a lattice doorway." width="1200" height="600" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section class="shell post-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="eyebrow">TL;DR</h2>
+      <p class="summary-lead">Orange Purse can prepare for post-quantum Bitcoin in stages, starting with wallet recovery and upgradeable cryptography.</p>
+      <ul class="summary-grid">
+        <li>
+          <span class="summary-icon" aria-hidden="true"><i data-lucide="key-round"></i></span>
+          <div>
+            <h3><a href="#original-orange-purse">Strengthen the wallet today</a></h3>
+            <p>Make recovery repeatable with 24-word BIP39 backups, deterministic addresses, and independently tested restore flows.</p>
+          </div>
+        </li>
+        <li>
+          <span class="summary-icon" aria-hidden="true"><i data-lucide="layers"></i></span>
+          <div>
+            <h3><a href="#go-to-plan">Build a shared crypto toolkit</a></h3>
+            <p>Give Orange Purse, People Records, and Value Blocks a common way to update algorithms and rotate keys.</p>
+          </div>
+        </li>
+        <li>
+          <span class="summary-icon" aria-hidden="true"><i data-lucide="route"></i></span>
+          <div>
+            <h3><a href="#orange-bitcoin-sdk">Prototype the next Bitcoin path</a></h3>
+            <p>Use the Orange Bitcoin SDK to explore new output types, signature sizes, and migration flows in test environments.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <main v-cloak id="conversation" class="shell reader">
+      <aside class="reader-nav">
+        <nav aria-label="In this conversation">
+          <p class="eyebrow">In this conversation</p>
+          <ol>
+            <li v-for="turn in turns" :key="turn.id">
+              <a :href="'#'+turn.id" :aria-current="active === turn.id ? 'location' : undefined"><span>{{ turn.number }}</span>{{ turn.label }}</a>
+            </li>
+          </ol>
+        </nav>
+        <div class="aside-bottom">
+          <a href="#storage-simulator"><i data-lucide="calculator" aria-hidden="true"></i> Storage simulator</a>
+          <a :href="'#'+interactiveId"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Fee simulator</a>
+          <a href="transcript.js" download><i data-lucide="download" aria-hidden="true"></i> Original transcript</a>
+        </div>
+      </aside>
+      <div class="thread">
+        <section v-for="turn in turns" :id="turn.id" :key="turn.id" class="turn" :aria-labelledby="turn.id+'-label'">
+          <div class="turn-label"><h2 :id="turn.id+'-label'" class="eyebrow"><span>{{ turn.number }}</span> {{ turn.label }}</h2><a :href="'#'+turn.id" :aria-label="'Link to '+turn.label"><i data-lucide="link-2" aria-hidden="true"></i></a></div>
+          <div class="prompt"><p class="speaker">You</p><div class="prompt-text">{{ turn.prompt }}</div></div>
+          <div class="answer">
+            <div class="speaker answer-speaker"><span class="spark" aria-hidden="true">✦</span> ChatGPT</div>
+            <div class="prose">
+              <template v-for="(block, index) in turn.blocks" :key="index">
+                <div v-if="block.html" class="transcript-block" :class="block.panel && ['source-panel', block.panel]" v-html="block.html"></div>
+                <component v-else :is="block.widget" v-bind="block.props"></component>
+              </template>
+            </div>
+          </div>
+        </section>
+        <footer class="end"><a href="#title">Back to top <i data-lucide="chevron-up" aria-hidden="true"></i></a></footer>
+      </div>
+    </main>
+    <noscript><p class="shell">Enable JavaScript to read the publication, or <a href="transcript.js">open the original transcript file</a>.</p></noscript>
+  </div>
+</body>
+</html>

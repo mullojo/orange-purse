@@ -1,0 +1,58 @@
+# Purse Lab Publications
+
+Open `index.html` in a browser, or serve this directory with a local static server.
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4, Markdown-it, DOMPurify, Highlight.js, Lucide, and the typefaces load from CDNs.
+
+## Add a publication
+
+1. Create a folder under `posts/` and copy an existing post’s HTML shell. Set the title, date, share link, cover image, TL;DR, and optional shortcuts.
+2. In the new folder, write `transcript.js` as `window.publication`. Its `turns` array holds exchanges in chronological order. Each exchange has the original `prompt` and either the Markdown `response` or a `rendered` array of semantic HTML blocks from the shared conversation.
+3. Add a single record in `catalog.js` with the folder name as the `slug`, plus a title, ISO date, and short preview description. Set `image` to the cover path relative to the library, or omit it for the default Bitcoin cover. Add a `topics` array using the shared topic names in the catalog where they fit. The library and homepage carousel sort the tiles by date automatically, and new topics appear in the homepage filter.
+4. For custom figures, load a post-local `exhibits.js` before the shared reader. It can style transcript blocks, restore interactive figures, and set chapter labels and shortcuts. For a text-only post, remove its exhibits script and model shortcuts from the HTML shell.
+
+## Source and reconstructions
+
+Each post can load a local `citations.js` before the shared reader. Its keys are the zero-based exchange, rendered block, and source-marker positions, separated by dots. The reader uses the source URLs from the original when available. It labels related references and title searches in the expanded list and links back to the shared chat for citation context.
+
+**Quantum Ready Bitcoin Roadmap** combines the ChatGPT export with visible content from the share link. Where the export supplies citation IDs without URLs, the reader displays source markers.
+
+**Assess Bitcoin Resilience** uses the six exchanges and figure values visible in its share link. The calculators, checklists, and charts are local reconstructions. In the signing-performance comparison, sub-second bar lengths are illustrative and the table-based time labels retain the original precision.
+
+**Hybrid Post Quantum Cryptography** uses the six exchanges and exhibit defaults visible in its share link. The notification and recovery controls are local simulations. The JSON button copies the demo settings shown on the page.
+
+**Funding Quantum Layer 2** preserves both exchanges from the share link. The two budget graphics use the original allocations, and the interactive chart supports all three original targets. The post retains the share’s follow-up suggestions as text and links to the original chat for follow-up. The federal market research citation group links to the agency notice and a matching listing.
+
+## Cover image prompts
+
+The covers in `assets/covers/` were generated with the built-in ImageGen tool and exported as WebP.
+
+Create a wide landscape editorial header illustration for Purse Lab, a modern orange-and-white Bitcoin engineering publication. A highly designed, polished 3D editorial illustration like an Orange translucent acrylic and ceramic museum model, soft studio shadows, clean near-white warm background, saturated tangerine #fa540d accents, small charcoal details. Compose the motif centrally, fit the complete silhouette comfortably in the middle 75% of frame with clear spacing and avoid subpixel details, designed to survive responsive cropping. No words, no letters anywhere except optional clean Bitcoin ₿ symbol, no watermark.
+
+**Bitcoin roadmap**
+
+Visual thesis: build a path from today’s Bitcoin wallet to future post-quantum tools. Three wide modular stepping platforms form a clear, ascending route left to right in a single perspective, connected by a simple route line with distinct orange nodes. The first holds a matte orange Bitcoin coin set into the step. The middle holds a small key with a security chip. The final step opens into a luminous orthogonal doorway with a subtle pixel lattice, representing future cryptography. Focus on a clear physical progression. Sharply distinct silhouettes and minimal supporting detail.
+
+**Bitcoin resilience**
+
+Visual thesis: wallet habits protect public keys by keeping signing material concealed and separated. An elegant top-down three-quarter view of a partially exploded circular ceramic vault with a strong solid outer orange shell and three physically separate dark metal key-shaped objects in their own recessed compartments inside, one key partly overlaid by an opaque ceramic shutter. A small Bitcoin token sits sealed in the central compartment. Make it feel like a designer technical cutaway of a compact physical object, clearly showing precisely separated keys with sharp material contrasts. No grids of cards or coin stacks.
+
+**Hybrid authorization**
+
+Visual thesis: two independent authorizations are both required to activate one event. Two clean horizontal translucent acrylic tracks in parallel, one vivid orange and one cool slate blue, each with a different pattern of fine engraved circuitry. A small matching signature token travels on each track toward one common ceramic gate on the right, and a single illuminated orange state tile lies beyond that gate. One elegant isometric system model, focused on the two visibly distinct inputs and the shared gate, no vault, no stairs, no coins, no miscellaneous modules.
+
+**GraphQL Satellite Privacy Design**
+
+Wide 2:1 landscape editorial cover for Purse Lab, modern studio-rendered 3D technical illustration in tangerine acrylic, white ceramic and a small cool slate accent on a clean near-white peach backdrop. Visual thesis: a privacy-aware GraphQL edge gateway returns only the requested, authorized fields while encrypted fields stay in storage. Center a ceramic satellite node and an orange translucent selector gate; on the input side a compact array of differently shaped data tiles, some solid and shuttered; on the output side a small deliberate subset of orange and white tiles continues toward a second node. The sealed dark tiles visibly stop at the gate. Clean, tactile, isometric but simple, with a readable flow from left to right, no rocket or planet, composition fully visible in central 80% for responsive cropping, no words, letters, logos, or watermark.
+
+**Design Orange Grid Layer 2**
+
+Wide landscape 2:1 header for Purse Lab’s engineering article about Orange Grid, a proposed Bitcoin Layer 2 that coordinates signed peer-to-peer receipts and anchors batches to Bitcoin. Contemporary isometric editorial product illustration, warm near-white studio background, saturated tangerine translucent acrylic and white ceramic with small graphite and slate-blue accents. Show a lightweight raised lattice of three distinct peer nodes, a single orange receipt tile traveling along a clear route through two nodes to a confirmed destination, and beneath it a single solid Bitcoin base platform with a precise luminous checkpoint connector from the grid. Communicate browser-local peer collaboration, selected receipt confirmation, and occasional anchoring as one coherent object. Distinct from a vault, staircase, or checkgate. Keep all key shapes within the central 78% for responsive crops. No text or numbers, except one clean Bitcoin ₿ glyph on the base, no watermark.
+
+**Funding Quantum Layer 2**
+
+Wide 2:1 editorial cover artwork for an orange-and-white modern web publication about funding open-source quantum-ready Bitcoin infrastructure. A refined gallery-quality studio photograph of an architectural scale model: translucent vivid tangerine-orange glass interlocking bridges from several separate white plinths into one luminous central square node, a precision-machined satin silver circular disk underneath the center evokes Bitcoin settlement without symbols or lettering, small cooling gray accents, soft directional sunlight and crisp but soft-edged shadows on a warm white backdrop. Modern and optimistic, meticulously tangible materials, clean negative space, project centered in safe crop, architectural and approachable, no text, no labels, no logos, no watermark.

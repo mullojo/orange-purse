@@ -1,0 +1,9 @@
+.DS_Store
+._*
+.env
+.env.*
+*.key
+*.pem
+*.orange-purse.json
+/backups/
+/secrets/

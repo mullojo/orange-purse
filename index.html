@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Orange Purse is a New Web project designing simpler post-quantum self-custody, with quantum resilience on Bitcoin’s base layer and post-quantum Layer 2 research.">
+  <meta name="theme-color" content="#fffaf5">
+  <title>Orange Purse · A New Web project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="publications/assets/publications.css">
+  <link rel="stylesheet" href="assets/home.css?v=2">
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="publications/catalog.js?v=6"></script>
+  <script defer src="publications/assets/library.js?v=4"></script>
+  <script defer src="assets/home.js"></script>
+</head>
+<body class="project-site">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="project-shell header-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">₿</span> Orange Purse</a>
+      <nav aria-label="Main navigation">
+        <a href="#roadmap">Roadmap</a>
+        <a href="publications/index.html">Publications</a>
+        <a href="https://github.com/mullojo/basic-orange-purse">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-shell hero-layout" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="project-kicker"><span aria-hidden="true"></span>A New Web project</p>
+        <h1 id="hero-title">Post-quantum <em>self-custody.</em></h1>
+        <p>We’re designing Orange Purse to keep Bitcoin keys local and handle the complexity of cryptographic upgrades behind familiar backup, recovery, and migration steps.</p>
+        <div class="project-actions">
+          <a class="project-button primary" href="publications/index.html">Explore the research <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          <a class="project-button secondary" href="https://github.com/mullojo/basic-orange-purse">View the prototype <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="project-art">
+        <img src="assets/orange-purse.webp" alt="A translucent orange wallet sculpture with a silver Bitcoin medallion." width="1024" height="1024" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap-section" aria-labelledby="roadmap-title">
+      <div class="project-shell">
+        <div class="section-heading">
+          <h2 id="roadmap-title">What we’re building</h2>
+          <p>The local-first wallet prototype gives us a place to test the everyday experience. The design builds toward quantum resilience on Bitcoin’s base layer and post-quantum payments on Orange Grid.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-meta"><i data-lucide="wallet" aria-hidden="true"></i><span>Prototype</span></div>
+            <h3>Basic Orange Purse</h3>
+            <p>A browser-based Bitcoin purse with passkey access, encrypted recovery exports, and Testnet4 sending.</p>
+            <a href="https://github.com/mullojo/basic-orange-purse">Explore the prototype <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="work-card">
+            <div class="work-meta"><i data-lucide="shield-check" aria-hidden="true"></i><span>Bitcoin base layer · Research</span></div>
+            <h3>Quantum resilience</h3>
+            <p>Reduce public-key exposure where today’s Bitcoin rules allow it, and design recovery and wallet migration flows that can adapt as spending rules evolve.</p>
+            <a href="publications/posts/quantum-ready-bitcoin-roadmap/index.html">Read the readiness roadmap <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="work-card">
+            <div class="work-meta"><i data-lucide="network" aria-hidden="true"></i><span>Bitcoin Layer 2 · Protocol design</span></div>
+            <h3>Post-quantum Orange Grid</h3>
+            <p>Explore a proposed Layer 2 with hybrid signatures, secure peer communication, independent witnesses, and settlement on Bitcoin.</p>
+            <a href="publications/posts/design-orange-grid-layer-2/index.html">Explore the Layer 2 design <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-shell project-publications" aria-labelledby="publications-title">
+      <div class="section-top">
+        <div class="section-heading">
+          <h2 id="publications-title">From Purse Lab</h2>
+          <p>Follow the work through research conversations and interactive models.</p>
+        </div>
+        <a class="text-link" href="publications/index.html">All publications <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="publication-topics" role="group" aria-label="Filter publications by topic" hidden></div>
+      <div id="publication-grid" class="publication-grid" data-carousel data-base="publications/"></div>
+      <div class="publication-controls" hidden>
+        <p id="publication-status" role="status" aria-atomic="true"></p>
+        <div class="publication-arrows" role="group" aria-label="Browse publication pages">
+          <button type="button" data-direction="-1" aria-label="Previous publications" aria-controls="publication-grid"><i data-lucide="chevron-left" aria-hidden="true"></i><span>Previous</span></button>
+          <button type="button" data-direction="1" aria-label="Next publications" aria-controls="publication-grid"><span>Next</span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <template id="publication-tile">
+        <article class="publication-tile">
+          <a class="tile-link">
+            <div class="cover-art" aria-hidden="true"><span class="cover-symbol">₿</span></div>
+            <div class="tile-copy">
+              <time class="eyebrow"></time>
+              <h3></h3>
+              <p></p>
+              <ul class="tile-topics" aria-label="Topics"></ul>
+            </div>
+          </a>
+        </article>
+      </template>
+    </section>
+
+    <section class="project-shell" aria-labelledby="collaboration-title">
+      <div class="collaboration">
+        <div>
+          <h2 id="collaboration-title">Build with us</h2>
+          <p>We’re interested in collaborating on wallet migration tooling, post-quantum libraries, and independent protocol review.</p>
+        </div>
+        <a class="project-button secondary" href="publications/posts/funding-quantum-layer-2/index.html">Explore funding priorities <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="project-shell site-footer">
+    <p>Orange Purse <span>·</span> A New Web project</p>
+    <a href="https://github.com/mullojo/basic-orange-purse">Prototype source code <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+  </footer>
+</body>
+</html>

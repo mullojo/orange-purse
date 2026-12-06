@@ -1,0 +1,50 @@
+window.publicationCatalog = [
+  {
+    slug: 'funding-quantum-layer-2',
+    title: 'Funding Quantum Layer 2',
+    date: '2026-12-05',
+    description: 'Explore funding routes for open-source post-quantum Bitcoin, compare three proposed budgets, and see how Orange Purse and Orange Grid fit into a shared roadmap.',
+    image: 'assets/covers/funding-quantum-layer-2.webp',
+    topics: ['Funding', 'Post-quantum cryptography', 'Layer 2']
+  },
+  {
+    slug: 'design-orange-grid-layer-2',
+    title: 'Design Orange Grid Layer 2',
+    date: '2026-12-05',
+    description: 'Explore browser-local signing, witness finality, and how peer-to-peer payments could settle on Bitcoin in batches.',
+    image: 'assets/covers/design-orange-grid-layer-2.webp',
+    topics: ['Layer 2', 'Post-quantum cryptography', 'Self-custody']
+  },
+  {
+    slug: 'graphql-satellite-privacy-design',
+    title: 'GraphQL Satellite Privacy Design',
+    date: '2026-12-05',
+    description: 'Use field selection, resolver authorization, and paginated summaries to send less data across New Web Satellites and Orange Grid.',
+    image: 'assets/covers/graphql-satellite-privacy-design.webp',
+    topics: ['Privacy', 'Layer 2']
+  },
+  {
+    slug: 'hybrid-post-quantum-cryptography',
+    title: 'Hybrid Post Quantum Cryptography',
+    date: '2026-12-05',
+    description: 'Explore dual authorization, linked ledgers, and how an opt-in Bitcoin vault could detect and recover an unauthorized withdrawal.',
+    image: 'assets/covers/hybrid-post-quantum-cryptography.webp',
+    topics: ['Post-quantum cryptography', 'Self-custody', 'Layer 2']
+  },
+  {
+    slug: 'assess-bitcoin-resilience',
+    title: 'Assess Bitcoin Resilience',
+    date: '2026-12-04',
+    description: 'Which Bitcoin is already exposed? Explore custody, multisig, and how fresh keys can reduce exposure under today’s rules.',
+    image: 'assets/covers/assess-bitcoin-resilience.webp',
+    topics: ['Quantum resilience', 'Self-custody']
+  },
+  {
+    slug: 'quantum-ready-bitcoin-roadmap',
+    title: 'Quantum Ready Bitcoin Roadmap',
+    date: '2026-12-03',
+    description: 'A roadmap for post-quantum Bitcoin, Orange Frame, and the original Orange Purse prototype.',
+    image: 'assets/covers/quantum-ready-bitcoin-roadmap.webp',
+    topics: ['Quantum resilience', 'Post-quantum cryptography', 'Self-custody']
+  }
+];
