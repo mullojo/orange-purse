@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "quantum-ready-future-safety",
+    title: "Quantum Ready Future Safety",
+    date: "2026-12-06",
+    description: "Five reasons to feel optimistic about a quantum-ready future, from cryptography that’s already standardized to phased Bitcoin upgrades and better recovery.",
+    image: "assets/covers/quantum-ready-future-safety.webp",
+    topics: ["Quantum resilience", "Post-quantum cryptography", "Self-custody"]
+  },
+  {
     slug: "quantum-resilience-baseline-report",
     title: "🍊 Basic Orange Purse — Phase 1 Quantum Resilience Baseline",
     date: "2026-12-05",

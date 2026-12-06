@@ -1,0 +1,33 @@
+.prose :is(#post-quantum-standards, #upgrade-phases, #public-message) { scroll-margin-top: 22px; }
+.source-symbol { display: inline-flex; color: var(--accent); }
+.source-symbol svg { display: block; width: 1.4rem; height: 1.4rem; }
+.future-phases > div > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+}
+.future-phases > div > div > .source-symbol { grid-column: 1; grid-row: 1 / span 3; margin-top: 3px; }
+.future-phases > div > div > :not(.source-symbol) { grid-column: 2; }
+.future-phases p:first-child, .future-phases .source-symbol + p { font-weight: 700; }
+.future-architecture figcaption { text-align: center; }
+.future-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 1.1em 0 1.45em;
+}
+.future-project {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--orange-line);
+  border-radius: 11px;
+  background: #fffaf7;
+}
+.future-project img { display: block; width: 100%; height: auto; }
+.future-project h3 { margin: 10px 12px 5px; font-size: 1.02rem; }
+.future-project p { margin: 0; padding: 0 12px 12px; font-size: .86rem; color: var(--muted); }
+.future-project a:focus-visible { outline-offset: -4px; }
+@media (max-width: 650px) {
+  .future-projects { grid-template-columns: minmax(0, 1fr); }
+}
