@@ -114,8 +114,8 @@
     ids: ['post-quantum-conversation'],
     turnLabels: ['The article and the engineering deep dive'],
     interactiveId: 'signature-storage',
-    getBlocks(turn) {
-      return turn.rendered.map((fragment, index) => {
+    getBlocks(turn, _chapter, _render, fromSource) {
+      return fromSource(turn.rendered, (fragment, index) => {
         if (index === 75) return { widget: 'storage-calculator' };
         if (index === 101) return { widget: 'signature-sizes' };
         const html = DOMPurify.sanitize(fragment, { FORBID_TAGS: ['button', 'input', 'select', 'label'] });

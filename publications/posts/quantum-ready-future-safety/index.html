@@ -18,11 +18,13 @@
   <link rel="stylesheet" href="post.css">
   <script defer src="transcript.js"></script>
   <script defer src="citations.js"></script>
-  <script defer src="exhibits.js"></script>
-  <script defer src="../../assets/reader.js?v=2"></script>
+  <script defer src="exhibits.js?v=article-1"></script>
+  <link rel="stylesheet" href="../../assets/article.css">
+  <script defer src="article.js"></script>
+  <script defer src="../../assets/reader.js?v=3"></script>
 </head>
 <body>
-  <a class="skip" href="#conversation">Skip to the conversation</a>
+  <a class="skip" href="#conversation">Skip to the publication</a>
   <div id="app">
     <header class="masthead">
       <div class="shell masthead-inner flex items-center justify-between">
@@ -46,57 +48,70 @@
         <li>
           <span class="summary-icon" aria-hidden="true"><i data-lucide="key-round"></i></span>
           <div>
-            <h3><a href="#post-quantum-standards">Start with standardized tools</a></h3>
+            <h3><a href="#article-tools">Start with standardized tools</a></h3>
             <p>Use established post-quantum building blocks for key exchange and signatures. Multiple mathematical approaches give teams options as they design upgrades.</p>
           </div>
         </li>
         <li>
           <span class="summary-icon" aria-hidden="true"><i data-lucide="layers"></i></span>
           <div>
-            <h3><a href="#upgrade-phases">Prepare in stages</a></h3>
+            <h3><a href="#article-phases">Prepare in stages</a></h3>
             <p>Reduce avoidable key exposure now, plan for migration, and build in independent safeguards and recovery paths.</p>
           </div>
         </li>
         <li>
           <span class="summary-icon" aria-hidden="true"><i data-lucide="globe"></i></span>
           <div>
-            <h3><a href="#public-message">Give people a message they can share</a></h3>
+            <h3><a href="#article-message">Give people a message they can share</a></h3>
             <p>The closing draft explains how open-source engineering, tested recovery, and collaboration can build confidence through preparation.</p>
           </div>
         </li>
       </ul>
     </section>
-    <main v-cloak id="conversation" class="shell reader">
-      <aside class="reader-nav">
-        <nav aria-label="In this conversation">
-          <p class="eyebrow">In this conversation</p>
-          <ol>
-            <li v-for="turn in turns" :key="turn.id">
-              <a :href="'#'+turn.id" :aria-current="active === turn.id ? 'location' : undefined"><span>{{ turn.number }}</span>{{ turn.label }}</a>
-            </li>
-          </ol>
-        </nav>
-        <div class="aside-bottom">
-          <a href="#upgrade-phases"><i data-lucide="list-checks" aria-hidden="true"></i> Upgrade phases</a>
-          <a href="#public-message"><i data-lucide="layers" aria-hidden="true"></i> The public message</a>
-          <a href="transcript.js" download><i data-lucide="download" aria-hidden="true"></i> Original transcript</a>
-        </div>
-      </aside>
-      <div class="thread">
-        <section v-for="turn in turns" :id="turn.id" :key="turn.id" class="turn" :aria-labelledby="turn.id+'-label'">
-          <div class="turn-label"><h2 :id="turn.id+'-label'" class="eyebrow"><span>{{ turn.number }}</span> {{ turn.label }}</h2><a :href="'#'+turn.id" :aria-label="'Link to '+turn.label"><i data-lucide="link-2" aria-hidden="true"></i></a></div>
-          <div class="prompt"><p class="speaker">You</p><div class="prompt-text">{{ turn.prompt }}</div></div>
-          <div class="answer">
-            <div class="speaker answer-speaker"><span class="spark" aria-hidden="true">✦</span> ChatGPT</div>
-            <div class="prose">
-              <template v-for="(block, index) in turn.blocks" :key="index">
-                <div v-if="block.html" class="transcript-block" :class="block.panel && ['source-panel', block.panel]" v-html="block.html"></div>
-                <component v-else :is="block.widget" v-bind="block.props"></component>
-              </template>
+    <div v-cloak class="shell reading-tabs" v-if="articleSections.length" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
+      <button v-for="tab in readingTabs" :key="tab.id" type="button" role="tab"
+        :id="tab.id + '-tab'" :aria-selected="view === tab.id" :aria-controls="tab.id + '-panel'"
+        :tabindex="view === tab.id ? 0 : -1" @click="setView(tab.id)">{{ tab.label }}</button>
+    </div>
+    <main v-cloak id="conversation">
+      <div v-show="view === 'article'" id="article-panel" role="tabpanel" aria-labelledby="article-tab">
+        <publication-article v-if="view === 'article'" :sections="articleSections"></publication-article>
+      </div>
+      <div v-show="view === 'chat'" id="chat-panel" :role="articleSections.length ? 'tabpanel' : undefined"
+        :aria-labelledby="articleSections.length ? 'chat-tab' : undefined">
+        <div v-if="view === 'chat'" class="shell reader">
+          <aside class="reader-nav">
+            <nav aria-label="In this conversation">
+              <p class="eyebrow">In this conversation</p>
+              <ol>
+                <li v-for="turn in turns" :key="turn.id">
+                  <a :href="'#'+turn.id" :aria-current="active === turn.id ? 'location' : undefined"><span>{{ turn.number }}</span>{{ turn.label }}</a>
+                </li>
+              </ol>
+            </nav>
+            <div class="aside-bottom">
+              <a href="#upgrade-phases"><i data-lucide="list-checks" aria-hidden="true"></i> Upgrade phases</a>
+              <a href="#public-message"><i data-lucide="layers" aria-hidden="true"></i> The public message</a>
+              <a href="transcript.js" download><i data-lucide="download" aria-hidden="true"></i> Original transcript</a>
             </div>
+          </aside>
+          <div class="thread">
+            <section v-for="turn in turns" :id="turn.id" :key="turn.id" class="turn" :aria-labelledby="turn.id+'-label'">
+              <div class="turn-label"><h2 :id="turn.id+'-label'" class="eyebrow"><span>{{ turn.number }}</span> {{ turn.label }}</h2><a :href="'#'+turn.id" :aria-label="'Link to '+turn.label"><i data-lucide="link-2" aria-hidden="true"></i></a></div>
+              <div class="prompt"><p class="speaker">You</p><div class="prompt-text">{{ turn.prompt }}</div></div>
+              <div class="answer">
+                <div class="speaker answer-speaker"><span class="spark" aria-hidden="true">✦</span> ChatGPT</div>
+                <div class="prose">
+                  <template v-for="(block, index) in turn.blocks" :key="index">
+                    <div v-if="block.html" class="transcript-block" :class="block.panel && ['source-panel', block.panel]" v-html="block.html"></div>
+                    <component v-else :is="block.widget" v-bind="block.props"></component>
+                  </template>
+                </div>
+              </div>
+            </section>
+            <footer class="end"><a href="#title">Back to top <i data-lucide="chevron-up" aria-hidden="true"></i></a></footer>
           </div>
-        </section>
-        <footer class="end"><a href="#title">Back to top <i data-lucide="chevron-up" aria-hidden="true"></i></a></footer>
+        </div>
       </div>
     </main>
     <noscript><p class="shell">Enable JavaScript to read the publication, or <a href="transcript.js">open the original transcript file</a>.</p></noscript>

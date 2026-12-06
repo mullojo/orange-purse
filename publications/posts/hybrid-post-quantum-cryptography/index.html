@@ -17,11 +17,13 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous"></script>
   <script defer src="transcript.js"></script>
   <script defer src="citations.js"></script>
-  <script defer src="exhibits.js?v=2"></script>
-  <script defer src="../../assets/reader.js?v=2"></script>
+  <script defer src="exhibits.js?v=article-1"></script>
+  <link rel="stylesheet" href="../../assets/article.css">
+  <script defer src="article.js"></script>
+  <script defer src="../../assets/reader.js?v=3"></script>
 </head>
 <body>
-  <a class="skip" href="#conversation">Skip to the conversation</a>
+  <a class="skip" href="#conversation">Skip to the publication</a>
   <div id="app">
     <header class="masthead">
       <div class="shell masthead-inner flex items-center justify-between">
@@ -45,57 +47,70 @@
         <li>
           <span class="summary-icon" aria-hidden="true"><i data-lucide="git-merge"></i></span>
           <div>
-            <h3><a href="#hybrid-security">Make both approvals count</a></h3>
+            <h3><a href="#article-two-approvals">Make both approvals count</a></h3>
             <p>Bind both signatures to the same event and have the verifier enforce them together. Try the simulator to see what happens when one signing system is compromised.</p>
           </div>
         </li>
         <li>
           <span class="summary-icon" aria-hidden="true"><i data-lucide="database"></i></span>
           <div>
-            <h3><a href="#linked-authorization">Keep proofs available</a></h3>
+            <h3><a href="#article-proofs">Keep proofs available</a></h3>
             <p>Store the full post-quantum signatures in the linked layer and anchor batches with a compact commitment.</p>
           </div>
         </li>
         <li>
           <span class="summary-icon" aria-hidden="true"><i data-lucide="timer"></i></span>
           <div>
-            <h3><a href="#quantum-vault">Prototype a monitored vault</a></h3>
+            <h3><a href="#article-vault">Prototype a monitored vault</a></h3>
             <p>Explore an opt-in withdrawal window that gives an independent Satellite time to detect an unexpected withdrawal and initiate recovery.</p>
           </div>
         </li>
       </ul>
     </section>
-    <main v-cloak id="conversation" class="shell reader">
-      <aside class="reader-nav">
-        <nav aria-label="In this conversation">
-          <p class="eyebrow">In this conversation</p>
-          <ol>
-            <li v-for="turn in turns" :key="turn.id">
-              <a :href="'#'+turn.id" :aria-current="active === turn.id ? 'location' : undefined"><span>{{ turn.number }}</span>{{ turn.label }}</a>
-            </li>
-          </ol>
-        </nav>
-        <div class="aside-bottom">
-          <a href="#hybrid-security"><i data-lucide="key-round" aria-hidden="true"></i> Hybrid security simulator</a>
-          <a :href="'#'+interactiveId"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Quantum Vault simulator</a>
-          <a href="transcript.js" download><i data-lucide="download" aria-hidden="true"></i> Original transcript</a>
-        </div>
-      </aside>
-      <div class="thread">
-        <section v-for="turn in turns" :id="turn.id" :key="turn.id" class="turn" :aria-labelledby="turn.id+'-label'">
-          <div class="turn-label"><h2 :id="turn.id+'-label'" class="eyebrow"><span>{{ turn.number }}</span> {{ turn.label }}</h2><a :href="'#'+turn.id" :aria-label="'Link to '+turn.label"><i data-lucide="link-2" aria-hidden="true"></i></a></div>
-          <div class="prompt"><p class="speaker">You</p><div class="prompt-text">{{ turn.prompt }}</div></div>
-          <div class="answer">
-            <div class="speaker answer-speaker"><span class="spark" aria-hidden="true">✦</span> ChatGPT</div>
-            <div class="prose">
-              <template v-for="(block, index) in turn.blocks" :key="index">
-                <div v-if="block.html" class="transcript-block" :class="block.panel && ['source-panel', block.panel]" v-html="block.html"></div>
-                <component v-else :is="block.widget" v-bind="block.props"></component>
-              </template>
+    <div v-cloak class="shell reading-tabs" v-if="articleSections.length" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
+      <button v-for="tab in readingTabs" :key="tab.id" type="button" role="tab"
+        :id="tab.id + '-tab'" :aria-selected="view === tab.id" :aria-controls="tab.id + '-panel'"
+        :tabindex="view === tab.id ? 0 : -1" @click="setView(tab.id)">{{ tab.label }}</button>
+    </div>
+    <main v-cloak id="conversation">
+      <div v-show="view === 'article'" id="article-panel" role="tabpanel" aria-labelledby="article-tab">
+        <publication-article v-if="view === 'article'" :sections="articleSections"></publication-article>
+      </div>
+      <div v-show="view === 'chat'" id="chat-panel" :role="articleSections.length ? 'tabpanel' : undefined"
+        :aria-labelledby="articleSections.length ? 'chat-tab' : undefined">
+        <div v-if="view === 'chat'" class="shell reader">
+          <aside class="reader-nav">
+            <nav aria-label="In this conversation">
+              <p class="eyebrow">In this conversation</p>
+              <ol>
+                <li v-for="turn in turns" :key="turn.id">
+                  <a :href="'#'+turn.id" :aria-current="active === turn.id ? 'location' : undefined"><span>{{ turn.number }}</span>{{ turn.label }}</a>
+                </li>
+              </ol>
+            </nav>
+            <div class="aside-bottom">
+              <a href="#hybrid-security"><i data-lucide="key-round" aria-hidden="true"></i> Hybrid security simulator</a>
+              <a :href="'#'+interactiveId"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Quantum Vault simulator</a>
+              <a href="transcript.js" download><i data-lucide="download" aria-hidden="true"></i> Original transcript</a>
             </div>
+          </aside>
+          <div class="thread">
+            <section v-for="turn in turns" :id="turn.id" :key="turn.id" class="turn" :aria-labelledby="turn.id+'-label'">
+              <div class="turn-label"><h2 :id="turn.id+'-label'" class="eyebrow"><span>{{ turn.number }}</span> {{ turn.label }}</h2><a :href="'#'+turn.id" :aria-label="'Link to '+turn.label"><i data-lucide="link-2" aria-hidden="true"></i></a></div>
+              <div class="prompt"><p class="speaker">You</p><div class="prompt-text">{{ turn.prompt }}</div></div>
+              <div class="answer">
+                <div class="speaker answer-speaker"><span class="spark" aria-hidden="true">✦</span> ChatGPT</div>
+                <div class="prose">
+                  <template v-for="(block, index) in turn.blocks" :key="index">
+                    <div v-if="block.html" class="transcript-block" :class="block.panel && ['source-panel', block.panel]" v-html="block.html"></div>
+                    <component v-else :is="block.widget" v-bind="block.props"></component>
+                  </template>
+                </div>
+              </div>
+            </section>
+            <footer class="end"><a href="#title">Back to top <i data-lucide="chevron-up" aria-hidden="true"></i></a></footer>
           </div>
-        </section>
-        <footer class="end"><a href="#title">Back to top <i data-lucide="chevron-up" aria-hidden="true"></i></a></footer>
+        </div>
       </div>
     </main>
     <noscript><p class="shell">Enable JavaScript to read the publication, or <a href="transcript.js">open the original transcript file</a>.</p></noscript>

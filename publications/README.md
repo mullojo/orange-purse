@@ -14,6 +14,9 @@ Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4,
 2. In the new folder, write `transcript.js` as `window.publication`. Its `turns` array holds exchanges in chronological order. Each exchange has the original `prompt` and either the Markdown `response` or a `rendered` array of semantic HTML blocks from the shared conversation.
 3. Add a single record in `catalog.js` with the folder name as the `slug`, plus a title, ISO date, and short preview description. Set `image` to the cover path relative to the library, or omit it for the default Bitcoin cover. Add a `topics` array using the shared topic names in the catalog where they fit. The library and homepage carousel sort the tiles by date automatically, and new topics appear in the homepage filter.
 4. For custom figures, load a post-local `exhibits.js` before the shared reader. It can style transcript blocks, restore interactive figures, and set chapter labels and shortcuts. For a text-only post, remove its exhibits script and model shortcuts from the HTML shell.
+5. Write the Article view in `article.js` as `window.publicationArticle`. Each section has an `id`, a `title`, and a `parts` array. Use Markdown strings for article prose and `[exchange, block]` pairs for exhibits from the original transcript, using zero-based positions in `turns` and `rendered`. When an exhibits file reconstructs those blocks, use the reader's `fromSource` mapper so both views can resolve them. Link the TL;DR to `#article-<id>` sections and check both reading tabs before publishing.
+
+Posts with an article open in Article view. The Chat tab keeps the original conversation, and links to existing chat sections continue to open Chat directly.
 
 ## Source and reconstructions
 

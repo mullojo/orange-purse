@@ -125,8 +125,8 @@
     ids: ['minimum-disclosure', 'graphql-js', 'orange-grid'],
     turnLabels: ['Minimum disclosure', 'GraphQL.js and Yoga', 'Orange Grid data retrieval'],
     interactiveId: 'orange-grid-simulator',
-    getBlocks(turn, chapter) {
-      return turn.rendered.flatMap((fragment, index) => {
+    getBlocks(turn, chapter, _render, fromSource) {
+      return fromSource(turn.rendered, (fragment, index) => {
         const diagram = diagrams[chapter][index];
         if (diagram) {
           const [name, height, description] = diagram;

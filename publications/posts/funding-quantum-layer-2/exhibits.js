@@ -97,8 +97,8 @@
     ids: ['initial-funding', 'expanded-funding'],
     turnLabels: ['Bitcoin funding targets', 'New funding routes and roadmap'],
     interactiveId: 'funding-budget',
-    getBlocks(turn, index) {
-      return turn.rendered.map((fragment, block) => {
+    getBlocks(turn, index, _render, fromSource) {
+      return fromSource(turn.rendered, (fragment, block) => {
         if (index === 0 && block === 15) return { widget: 'budget-chart' };
         if (index === 1 && block === 27) return { widget: 'budget-chart', props: { interactive: true } };
         if (index === 1 && block === 22) return {

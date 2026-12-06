@@ -95,8 +95,8 @@
     ids: ['baseline-conversation'],
     turnLabels: ['Phase 1 baseline report'],
     interactiveId: 'exposure-dashboard',
-    getBlocks(turn) {
-      return turn.rendered.map((fragment, index) => index === 62
+    getBlocks(turn, _chapter, _render, fromSource) {
+      return fromSource(turn.rendered, (fragment, index) => index === 62
         ? { widget: 'exposure-dashboard' }
         : { html: formatBlock(fragment, index), panel: panels[index] });
     }

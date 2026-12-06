@@ -303,8 +303,8 @@
     return {};
   }
 
-  function getBlocks(turn, chapter) {
-    return turn.rendered.flatMap((html, index) => {
+  function getBlocks(turn, chapter, _render, fromSource) {
+    return fromSource(turn.rendered, (html, index) => {
       const chart = staticCharts[chapter]?.[index];
       if (chart) return [{ widget: 'source-chart', props: chart }];
       const widget = widgets[chapter][index];

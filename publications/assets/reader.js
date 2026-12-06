@@ -149,6 +149,11 @@
     }
   }
 
+  function fromSource(fragments, convert) {
+    return fragments.flatMap((fragment, sourceIndex) =>
+      [convert(fragment, sourceIndex)].flat().map(block => ({ ...block, sourceIndex })));
+  }
+
   const turns = data.turns.map((turn, index) => ({
     id: exhibits?.ids?.[index] || 'turn-' + (index + 1),
     number: String(index + 1).padStart(2, '0'),
@@ -157,10 +162,45 @@
     blocks: exhibits ? exhibits.getBlocks({
       ...turn,
       rendered: turn.rendered?.map((html, block) => inlineCitations(html, index, block))
-    }, index, render) :
-      (turn.rendered || []).length ? turn.rendered.map((html, block) => ({ html: DOMPurify.sanitize(inlineCitations(html, index, block)) })) :
+    }, index, render, fromSource) :
+      (turn.rendered || []).length ? fromSource(turn.rendered, (html, block) => ({
+        html: DOMPurify.sanitize(inlineCitations(html, index, block))
+      })) :
         [{ html: render(turn.response) }]
   }));
+
+  const articleSections = (window.publicationArticle || []).map(section => ({
+    ...section,
+    id: 'article-' + section.id,
+    blocks: section.parts.flatMap(part => {
+      if (typeof part === 'string') return [{ html: render(part) }];
+      const [exchange, sourceIndex] = part;
+      return (turns[exchange]?.blocks || []).filter(block => block.sourceIndex === sourceIndex);
+    })
+  }));
+
+  const article = {
+    props: { sections: Array },
+    template: `
+      <div class="shell article-layout">
+        <aside class="article-sidebar">
+          <nav aria-label="In this article">
+            <p class="eyebrow">In this article</p>
+            <ol><li v-for="section in sections" :key="section.id"><a :href="'#' + section.id">{{ section.title }}</a></li></ol>
+          </nav>
+        </aside>
+        <article class="article-body prose" aria-label="Written article">
+          <section v-for="section in sections" :id="section.id" :key="section.id" :aria-labelledby="section.id + '-title'">
+            <h2 :id="section.id + '-title'">{{ section.title }}</h2>
+            <template v-for="(block, index) in section.blocks" :key="index">
+              <div v-if="block.html" :class="['article-block', block.sourceIndex !== undefined && 'article-source', block.panel && ['source-panel', block.panel]]" v-html="block.html"></div>
+              <component v-else :is="block.widget" v-bind="block.props"></component>
+            </template>
+          </section>
+          <footer class="end"><a href="#title">Back to top</a></footer>
+        </article>
+      </div>`
+  };
 
   function decorateCode(code) {
     const pre = code.parentElement;
@@ -169,7 +209,7 @@
     const wrapper = pre.parentElement;
     const sourceLabel = pre.previousElementSibling;
     // Shared chats put a language-only row directly above the code.
-    if (wrapper.parentElement.matches('.transcript-block') && sourceLabel?.matches('div') &&
+    if (wrapper.parentElement.matches('.transcript-block, .article-source') && sourceLabel?.matches('div') &&
         sourceLabel.children.length === 1 && sourceLabel.firstElementChild.matches('span') &&
         /^[a-z][\w+-]*$/i.test(sourceLabel.textContent.trim())) {
       grammar ||= sourceLabel.textContent.trim();
@@ -219,7 +259,7 @@
 
   function decorate() {
     decorateCitations();
-    for (const heading of app.querySelectorAll('.transcript-block :is(h1,h2,h3,h4,h5,h6)')) {
+    for (const heading of app.querySelectorAll(':is(.transcript-block, .article-source) :is(h1,h2,h3,h4,h5,h6)')) {
       heading.setAttribute('aria-level', Math.min(Number(heading.tagName[1]) + 2, 6));
     }
     for (const table of app.querySelectorAll('.prose table')) {
@@ -240,19 +280,69 @@
   const reader = Vue.createApp({
     setup() {
       const active = Vue.ref(turns[0]?.id);
-      Vue.onMounted(() => {
+      const readingTabs = [{ id: 'article', label: 'Article' }, { id: 'chat', label: 'Chat' }];
+      const sharedAnchors = new Set(['', 'title', 'conversation']);
+      function viewFromLocation(fallback = 'article') {
+        if (!articleSections.length) return 'chat';
+        const anchor = location.hash.slice(1);
+        if (sharedAnchors.has(anchor)) return fallback;
+        return anchor === 'article' || anchor.startsWith('article-') ? 'article' : 'chat';
+      }
+      const view = Vue.ref(viewFromLocation());
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.find(entry => entry.isIntersecting);
+        if (visible) active.value = visible.target.id;
+      }, { rootMargin: '-20% 0px -65% 0px' });
+
+      function refresh() {
+        observer.disconnect();
         decorate();
-        const sections = turns.map(turn => document.getElementById(turn.id));
-        const observer = new IntersectionObserver(entries => {
-          const visible = entries.find(entry => entry.isIntersecting);
-          if (visible) active.value = visible.target.id;
-        }, { rootMargin: '-20% 0px -65% 0px' });
-        sections.forEach(section => observer.observe(section));
-        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        for (const section of app.querySelectorAll('.turn')) observer.observe(section);
+      }
+      function scrollToAnchor() {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+      function setView(next) {
+        if (view.value === next) return;
+        history.pushState(null, '', '#' + next);
+        view.value = next;
+      }
+      function navigateTabs(event) {
+        const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+        if (!keys.includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 'article' : event.key === 'End' ? 'chat' :
+          view.value === 'article' ? 'chat' : 'article';
+        setView(next);
+        Vue.nextTick(() => document.getElementById(next + '-tab')?.focus());
+      }
+      async function followLocation() {
+        const anchor = location.hash.slice(1);
+        const fallback = anchor ? view.value : 'article';
+        const next = viewFromLocation(fallback);
+        if (view.value === next) return;
+        view.value = next;
+        await Vue.nextTick();
+        if (anchor === 'article' || anchor === 'chat') {
+          document.getElementById(anchor + '-tab')?.scrollIntoView({ block: 'nearest' });
+        } else {
+          scrollToAnchor();
+        }
+      }
+      Vue.watch(view, refresh, { flush: 'post' });
+      Vue.onMounted(() => {
+        refresh();
+        scrollToAnchor();
+        window.addEventListener('hashchange', followLocation);
       });
-      return { turns, active, interactiveId: exhibits?.interactiveId };
+      Vue.onUnmounted(() => {
+        observer.disconnect();
+        window.removeEventListener('hashchange', followLocation);
+      });
+      return { turns, active, interactiveId: exhibits?.interactiveId, articleSections, readingTabs, view, setView, navigateTabs };
     }
   });
+  reader.component('publication-article', article);
   for (const [name, component] of Object.entries(exhibits?.components || {})) reader.component(name, component);
   reader.mount(app);
 })();

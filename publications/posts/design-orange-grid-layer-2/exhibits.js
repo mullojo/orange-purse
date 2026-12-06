@@ -137,8 +137,8 @@
     ids: ['grid-architecture','peer-signing'],
     turnLabels: ['Orange Grid architecture', 'New Web peer-to-peer signing'],
     interactiveId: 'settlement-model',
-    getBlocks(turn, chapter) {
-      return turn.rendered.flatMap((fragment, index) => {
+    getBlocks(turn, chapter, _render, fromSource) {
+      return fromSource(turn.rendered, (fragment, index) => {
         const widget = widgets[chapter][index];
         if (widget) return [{ widget, props: {} }];
         const html = DOMPurify.sanitize(fragment, { FORBID_TAGS: ['button', 'input', 'select'] });

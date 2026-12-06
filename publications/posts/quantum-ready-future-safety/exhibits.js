@@ -5,8 +5,8 @@
   window.publicationExhibits = {
     ids: ['quantum-ready-conversation'],
     turnLabels: ['Five reasons for optimism'],
-    getBlocks(turn) {
-      return turn.rendered.flatMap((fragment, index) => {
+    getBlocks(turn, _chapter, _render, fromSource) {
+      return fromSource(turn.rendered, (fragment, index) => {
         if (!fragment || [30, 31, 32, 33].includes(index)) return [];
         if (index === 29) {
           const cards = [29, 31, 33].map(i => turn.rendered[i]).join('');

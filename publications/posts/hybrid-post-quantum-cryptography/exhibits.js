@@ -316,8 +316,8 @@
     ids: ['linked-authorization', 'vault-design', 'protective-monitoring', 'withdrawal-and-recovery', 'storage-vault', 'readiness-phases'],
     turnLabels: ['Linked authorization layers', 'The Quantum Vault', 'Protective monitoring', 'Withdrawal and recovery', 'Storage vault architecture', 'Three readiness phases'],
     interactiveId: 'quantum-vault',
-    getBlocks(turn, chapter) {
-      return turn.rendered.flatMap((fragment, index) => {
+    getBlocks(turn, chapter, _render, fromSource) {
+      return fromSource(turn.rendered, (fragment, index) => {
         const widget = widgets[chapter][index];
         if (widget) return [{ widget, props: widget === 'hybrid-chart' ? charts[index] : {} }];
         const html = DOMPurify.sanitize(fragment, { FORBID_TAGS: ['button', 'input', 'select'] });

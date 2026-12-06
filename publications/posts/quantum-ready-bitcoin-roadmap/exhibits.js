@@ -221,9 +221,9 @@
     return { caption: title, groups };
   }
 
-  function getBlocks(turn, chapter, render) {
+  function getBlocks(turn, chapter, render, fromSource) {
     if (!turn.rendered) return [{ html: render(turn.response) }];
-    return turn.rendered.flatMap((html, index) => {
+    return fromSource(turn.rendered, (html, index) => {
       if (chapter === 4 && index === 26) {
         const originalList = turn.response.split('\n\n').find(block => block.includes('264 encoded bits in total.'));
         return [{ html: render(originalList) }];
