@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "quantum-resilience-baseline-report",
+    title: "🍊 Basic Orange Purse — Phase 1 Quantum Resilience Baseline",
+    date: "2026-12-05",
+    description: "A v0.2.0 baseline for exposure-aware coin selection, encrypted recovery, and the next Testnet4 milestones. Explore the interactive exposure dashboard.",
+    image: "assets/covers/quantum-resilience-baseline-report.webp",
+    topics: ["Quantum resilience", "Self-custody"]
+  },
+  {
     slug: "post-quantum-cryptography-your-new-best-friend",
     title: "Post-Quantum Cryptography: Your New Best Friend 🧡",
     date: "2026-12-05",
