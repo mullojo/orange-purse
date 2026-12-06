@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "post-quantum-cryptography-your-new-best-friend",
+    title: "Post-Quantum Cryptography: Your New Best Friend 🧡",
+    date: "2026-12-05",
+    description: "From NIST’s finalized standards to Orange Purse, post-quantum Orange Grid, and possible Bitcoin upgrades. Compare signature sizes and calculate Orange Grid storage.",
+    image: "assets/covers/post-quantum-cryptography-your-new-best-friend.webp",
+    topics: ["Post-quantum cryptography", "Quantum resilience", "Self-custody", "Layer 2"]
+  },
+  {
     slug: 'funding-quantum-layer-2',
     title: 'Funding Quantum Layer 2',
     date: '2026-12-05',
