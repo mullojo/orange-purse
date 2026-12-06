@@ -3,7 +3,7 @@ window.publicationArticle = [
     "id": "foundations",
     "title": "A practical reason to welcome new cryptography",
     "parts": [
-      "Quantum computing changes what some algorithms can safely promise, and it has prompted years of work on alternatives. The conversation’s central observation is that an engineering team can already choose standardized signatures and key establishment, pair them with established symmetric encryption, and build interoperable prototypes today.",
+      "Quantum computing changes what some algorithms can safely promise, and it has prompted years of work on alternatives. Engineering teams can already combine standardized signatures and key establishment with established symmetric encryption and build interoperable prototypes.",
       [
         0,
         11
@@ -44,7 +44,7 @@ window.publicationArticle = [
         0,
         51
       ],
-      "The conversation points to Noble’s JavaScript libraries, Cloudflare Workers Web Crypto, Open Quantum Safe, and OpenSSL for experiments. Pin dependencies, check official vectors, test interoperability in both browsers and Satellites, and review the implementation before protecting real funds.",
+      "Noble’s JavaScript libraries, Cloudflare Workers Web Crypto, Open Quantum Safe, and OpenSSL offer practical starting points. Pin dependencies, check official vectors, test interoperability in both browsers and Satellites, and review the implementation before protecting real funds.",
       [
         0,
         123

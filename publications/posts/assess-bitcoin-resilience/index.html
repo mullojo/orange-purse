@@ -18,8 +18,8 @@
   <script defer src="transcript.js"></script>
   <script defer src="citations.js"></script>
   <script defer src="exhibits.js?v=article-1"></script>
-  <link rel="stylesheet" href="../../assets/article.css">
-  <script defer src="article.js"></script>
+  <link rel="stylesheet" href="../../assets/article.css?v=2">
+  <script defer src="article.js?v=2"></script>
   <script defer src="../../assets/reader.js?v=3"></script>
 </head>
 <body>
@@ -35,7 +35,7 @@
       <div class="hero-card">
         <div class="hero-copy">
           <h1 id="title">Assess Bitcoin <span>Resilience</span></h1>
-          <p class="hero-meta"><time datetime="2026-12-04">December 4, 2026</time><span aria-hidden="true">·</span><span>ChatGPT conversation</span></p>
+          <p class="hero-meta"><time datetime="2026-12-04">December 4, 2026</time><span aria-hidden="true">·</span><span v-text="view === 'chat' ? 'ChatGPT conversation' : 'Purse Lab article'"></span></p>
         </div>
         <div class="hero-art"><img src="../../assets/covers/assess-bitcoin-resilience.webp" alt="A circular vault cutaway shows separate signing keys in individual compartments." width="1200" height="800" fetchpriority="high"></div>
       </div>

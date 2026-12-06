@@ -6,6 +6,10 @@ window.publicationArticle = [
       "Orange Grid is a proposed Bitcoin Layer 2 for routine peer-to-peer payments. Orange Purse remains the browser-local wallet. Grid nodes maintain the shared spend state and issue finality evidence. A Bitcoin Bridge handles deposits, redemptions, and the reserve policy. The design applies post-quantum signatures to Grid events and keeps Bitcoin settlement subject to Bitcoin’s current rules.",
       [
         0,
+        7
+      ],
+      [
+        0,
         13
       ],
       "The same browser can hold an encrypted IndexedDB vault, sign locally, and cache receipts. It should keep Bitcoin reserve authority separate from ordinary Grid keys. The proposed New Web profile uses ML-DSA-65 for signatures, hybrid key establishment with ML-KEM-768 for encrypted sessions, authenticated symmetric encryption for private records, and domain-separated hashes over canonical transaction bytes. Those tools protect messages and signatures. They leave shared transaction ordering to the witness network."
@@ -15,16 +19,10 @@ window.publicationArticle = [
     "id": "peer-signing",
     "title": "Reuse the offer, claim, and confirmation flow",
     "parts": [
-      "New Web’s earlier Gratitude design gives Orange Grid a useful pattern. Bob signs an offer and binds it to the ownership record being spent. Alice signs a claim for that exact offer. Bob confirms the claim. Each later message refers to the prior signed message, giving the participants a portable receipt that records what they each agreed to.",
-      [
-        1,
-        8
-      ],
-      "If Bob offers the same coins to both Alice and Eve, both offers and both claims could be correctly signed. A witness finality receipt has to name one accepted confirmation and consume the underlying output. The rejected peer can receive evidence that the output was already claimed. That same offer–claim–confirmation envelope can work for currencies beyond Orange Grid, while each currency retains its own rules for issuance and finality.",
-      [
-        1,
-        19
-      ]
+      "New Web’s earlier Gratitude design gives Orange Grid a useful pattern. Every transfer creates three linked records. The payer signs an offer tied to the output being spent. The recipient signs a claim for that exact offer. The payer then confirms the claim. Together, those records form a portable receipt that shows what each party agreed to.",
+      "| Signed record | Signer | What the record binds |\n| --- | --- | --- |\n| Offer | Payer | The amount, recipient, and previous output |\n| Claim | Recipient | The exact offer being accepted |\n| Confirmation | Payer | The specific claim to finalize |",
+      "Two recipients could hold correctly signed claims against the same output. Independent witnesses issue a finality receipt for one accepted confirmation and mark the output spent. The other recipient can receive evidence that the output was already claimed. When the accepted output is spent again, the next offer links back to that new ownership record.",
+      "The same envelope can serve currencies beyond Orange Grid. Each currency can define its own source of value, issuance rules, and finality checks while reusing the signed peer-to-peer exchange."
     ]
   },
   {

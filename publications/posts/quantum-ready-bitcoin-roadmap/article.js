@@ -40,7 +40,7 @@ window.publicationArticle = [
         0,
         118
       ],
-      "Orange Grid can upgrade its own authorization and encrypted peer communications while the Bitcoin Bridge follows base-layer settlement rules. The conversation draws on Lightning as a lesson in frequent off-chain interaction and comparatively infrequent settlement. Orange Purse and New Web can share libraries and conventions while keeping each system’s actual authority and recovery policy explicit."
+      "Orange Grid can upgrade its own authorization and encrypted peer communications while the Bitcoin Bridge follows base-layer settlement rules. Lightning offers one example of frequent off-chain interaction and comparatively infrequent settlement. Orange Purse and New Web can share libraries and conventions while keeping each system’s actual authority and recovery policy explicit."
     ]
   },
   {

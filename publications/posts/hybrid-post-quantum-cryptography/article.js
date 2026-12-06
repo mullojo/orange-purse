@@ -36,7 +36,7 @@ window.publicationArticle = [
         1,
         62
       ],
-      "The discussion evaluates hash-based experimental Bitcoin signing alongside proposed network upgrades. Until the relevant checks can be enforced, treat a Satellite’s post-quantum approval as an application or signer requirement. A separate recovery key and a tested safe destination remain important even if the wallet includes better approvals or monitoring."
+      "Experimental hash-based Bitcoin signatures and proposed network upgrades offer ways to make more of the authorization policy enforceable. Until the relevant checks can be enforced, treat a Satellite’s post-quantum approval as an application or signer requirement. A separate recovery key and a tested safe destination remain important even if the wallet includes better approvals or monitoring."
     ]
   },
   {
@@ -55,7 +55,7 @@ window.publicationArticle = [
     "id": "recovery",
     "title": "Separate consensus rules from fee policy",
     "parts": [
-      "The withdrawal delay determines when the ordinary withdrawal is valid under consensus. A fee strategy can help get a valid recovery transaction confirmed, but it cannot guarantee priority. Relative time locks encoded in time units use 512-second granularity. The conversation distinguishes fee replacement, child-pays-for-parent, and package relay from the stronger protection of a script rule that makes ordinary withdrawal premature.",
+      "The withdrawal delay determines when the ordinary withdrawal is valid under consensus. A fee strategy can help get a valid recovery transaction confirmed, but it cannot guarantee priority. Relative time locks encoded in time units use 512-second granularity. Fee replacement, child-pays-for-parent, and package relay can help get recovery confirmed. A script rule is what makes an ordinary withdrawal invalid before the delay expires.",
       [
         3,
         8
@@ -64,7 +64,7 @@ window.publicationArticle = [
         3,
         76
       ],
-      "Design the wallet and Satellite to agree on the outpoint, safe destination, delay, and pending status. Test what happens when the monitor is offline, a fee spike delays confirmation, or a signer is unavailable. The simulator lets readers explore the interaction between the chosen response window and monitoring assumptions.",
+      "Design the wallet and Satellite to agree on the outpoint, safe destination, delay, and pending status. Test what happens when the monitor is offline, a fee spike delays confirmation, or a signer is unavailable. The simulator shows how monitoring assumptions change the time available to respond.",
       [
         3,
         95

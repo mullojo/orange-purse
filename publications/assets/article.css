@@ -1,21 +1,24 @@
 .reading-tabs {
   display: flex;
-  gap: 4px;
+  justify-content: flex-start;
+  gap: 6px;
   margin-top: 25px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--orange-line);
 }
 .reading-tabs button {
   min-width: 95px;
-  padding: 11px 15px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: var(--paper);
-  color: var(--muted);
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--orange-line);
+  border-radius: 9px;
+  background: var(--orange-soft);
+  color: var(--accent);
   font-size: .93rem;
-  font-weight: 650;
+  font-weight: 700;
 }
-.reading-tabs button:hover { color: var(--accent); }
-.reading-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+.reading-tabs button:hover { border-color: var(--accent); }
+.reading-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); }
 .article-layout {
   display: grid;
   grid-template-columns: minmax(160px, 210px) minmax(0, 790px);

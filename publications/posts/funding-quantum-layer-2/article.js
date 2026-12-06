@@ -8,47 +8,29 @@ window.publicationArticle = [
         0,
         11
       ],
-      "The conversation is a funding snapshot from December 2026. It distinguishes open calls, corporate commitments, research partnerships, infrastructure credits, venture financing, and proposed outreach asks. These support different kinds of work and should be verified against the linked program before applying."
+      "This December 2026 funding snapshot distinguishes open calls, corporate commitments, research partnerships, infrastructure credits, venture financing, and proposed outreach asks. These support different kinds of work and should be verified against the linked program before applying."
     ]
   },
   {
     "id": "bitcoin-funders",
     "title": "Start with Bitcoin and open-source funding",
     "parts": [
-      "The first pass groups several types of potential backers. Galaxy’s initiative fits wallet migration and Bitcoin security. Maelstrom, OpenSats, Spiral, and the Human Rights Foundation have Bitcoin development or public-interest angles. The Bitcoin Security Consortium and NLnet are relevant for shared security infrastructure. Fulgur Ventures, Project Eleven, Castle Island Ventures, and the Bitcoin Design Foundation present different possibilities for investment, technical collaboration, or design support.",
+      "Bitcoin-focused grants and partnerships can support work that produces code, testing evidence, and tools other wallet teams can adopt. Different funders are a better match for different deliverables.",
       [
         0,
         3
       ],
-      [
-        0,
-        7
-      ],
-      "The later exchange adds Binance’s support announcement, an OKX pledge, Bitget’s research lab, and strategic outreach to Coinbase. The underlying opportunity is to make a tractable ask with a clearly scoped public deliverable. A dedicated grant application, a partnership discussion, and a pledge toward an industry initiative each need their own follow-up.",
-      [
-        1,
-        8
-      ]
+      "| Funding or collaboration route | Potential fit |\n| --- | --- |\n| [Galaxy](https://www.galaxy.com/newsroom/galaxy-launches-bitcoin-quantum-readiness-initiative), Bitcoin Security Consortium | Bitcoin security and wallet migration tooling |\n| [Maelstrom](https://maelstrom.fund/bitcoin-grant-program/), [OpenSats](https://opensats.org/apply), [Spiral](https://spiral.xyz/grants/) | Open-source Bitcoin development |\n| [Human Rights Foundation](https://hrf.org/program/financial-freedom/bitcoin-development-fund/), [NLnet](https://nlnet.nl/funding/), [Bitcoin Design Foundation](https://bitcoindesignfoundation.org/apply) | Public-interest infrastructure and wallet usability |\n| Fulgur Ventures, Castle Island Ventures, Project Eleven | Venture conversations or technical collaboration |",
+      "The December 2026 review also identified [Binance’s support announcement](https://www.binance.com/en/support/announcement/detail/b22b2ee7892c40daa7033f7c9298955a), an OKX pledge, Bitget’s research lab, and potential strategic outreach to Coinbase. A support announcement, a pledge, and a research partnership each call for a different next step."
     ]
   },
   {
     "id": "ecosystem-funders",
     "title": "Make a case beyond Bitcoin",
     "parts": [
-      "The conversation links an accelerated government transition and technology-company statements to a wider need for upgradeable security. For Big Tech, the most useful framing is shared open-source infrastructure, practical testing, and tooling that can support other maintainers. The OpenAI, Anthropic, Cloudflare, Linux Foundation, and GitHub options discussed here range from grants to technical assistance and infrastructure support.",
-      [
-        1,
-        4
-      ],
-      [
-        1,
-        12
-      ],
-      "Academic partnerships may fit Google or AWS research programs. Government and independent routes include NSF’s seed funding, the Sovereign Tech Agency, the Open Technology Fund, QRL, philanthropic programs, and federal market research. A strong application matches eligibility to the right deliverable and keeps the outreach amount separate from a program’s published limits.",
-      [
-        1,
-        19
-      ]
+      "The [December industry statement on recent cryptographic advances](https://openai.com/index/joint-statement-recent-advances-cryptography/) points to demand beyond Bitcoin for open, upgradeable security. Shared libraries and verification tooling can benefit other maintainers, while academic partnerships can help evaluate protocols and migration strategies.",
+      "| Funding or partnership route | Potential fit |\n| --- | --- |\n| [OpenAI Daybreak](https://openai.com/index/daybreak-for-frontline-defenders/), [Anthropic Cyber Mission](https://www.anthropic.com/news/anthropic-cyber-mission) | Technical support and security tooling |\n| [Cloudflare’s open-source infrastructure program](https://www.cloudflare.com/lp/project-alexandria/), [Alpha-Omega](https://alpha-omega.dev/grants/how-to-apply/), [GitHub Secure Open Source Fund](https://github.com/open-source/github-secure-open-source-fund) | Infrastructure credits, maintenance, and supply-chain security |\n| [NSF America’s Seed Fund](https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510), [Sovereign Tech Agency](https://www.sovereign.tech/programs/resilience), [Open Technology Fund](https://www.opentech.fund/funds/internet-freedom-fund/) | Applied research, public digital infrastructure, and internet freedom |\n| [Quantum Resistant Ledger](https://www.theqrl.org/contributions/), [Interledger Foundation](https://www.interledger.org/grant/innovation/financial-services/) | Post-quantum implementation or accessible payments |",
+      "Google and AWS also offer academic research routes, and US federal market research can signal future procurement interests. Program eligibility and application windows vary. Each proposal should identify the specific support it needs, whether that is a grant, technical review, or infrastructure."
     ]
   },
   {
@@ -71,7 +53,7 @@ window.publicationArticle = [
     "id": "budget",
     "title": "Compare budgets across the readiness phases",
     "parts": [
-      "The initial proposal is a twelve-month, $500,000 plan covering wallet engineering, Layer 2 research, shared libraries, security review, and education. The updated model lets a reader compare $500,000, $1 million, and $2 million allocations across wallet migration, Grid engineering, shared libraries, Satellites, and independent review.",
+      "The initial proposal is a twelve-month, $500,000 plan covering wallet engineering, Layer 2 research, shared libraries, security review, and education. The interactive model compares $500,000, $1 million, and $2 million allocations across wallet migration, Grid engineering, shared libraries, Satellites, and independent review.",
       [
         0,
         15
@@ -91,7 +73,7 @@ window.publicationArticle = [
     "id": "outreach",
     "title": "Lead with a specific invitation",
     "parts": [
-      "Use the existing six-month Orange Purse proposal as a compact starting point. Pick a funder and tie the ask to their public goals, a testable milestone, a budget, and an open deliverable. Outreach to a Bitcoin sponsor can emphasize migration and Testnet4 validation. A larger infrastructure partner can support upgradeable cryptography, verification, and a documented collaboration between human engineers and AI tools. The numbers in the original outreach list are proposed asks from the conversation.",
+      "Use the existing six-month Orange Purse proposal as a compact starting point. Pick a funder and tie the ask to their public goals, a testable milestone, a budget, and an open deliverable. Outreach to a Bitcoin sponsor can emphasize migration and Testnet4 validation. A larger infrastructure partner can support upgradeable cryptography, verification, and a documented collaboration between human engineers and AI tools. The outreach amounts in the table are planning estimates.",
       [
         1,
         32

@@ -8,7 +8,7 @@ window.publicationArticle = [
         0,
         34
       ],
-      "Early pay-to-public-key outputs and bare multisig publish public keys at rest. Pay-to-public-key-hash and SegWit public-key-hash outputs can conceal the key until spending. P2WSH can conceal the whole witness script until it is first revealed. Taproot publishes a tweaked output key, making key-path authorization a different quantum-exposure case, even when a wallet offers strong everyday security. The conversation’s scoring scale makes these distinctions visible as an engineering comparison.",
+      "Early pay-to-public-key outputs and bare multisig publish public keys at rest. Pay-to-public-key-hash and SegWit public-key-hash outputs can conceal the key until spending. P2WSH can conceal the whole witness script until it is first revealed. Taproot publishes a tweaked output key, making key-path authorization a different quantum-exposure case, even when a wallet offers strong everyday security. The comparison uses an illustrative engineering scale to show how each policy handles exposure.",
       [
         0,
         19
@@ -39,7 +39,7 @@ window.publicationArticle = [
     "id": "research",
     "title": "What the experimental Bitcoin signatures show",
     "parts": [
-      "The research discussion traces a shared problem. Bitcoin must bind a signature to the exact spend it approves. Binohash and related introspection techniques explore how to reuse existing script and ECDSA verification machinery to make hash-based authorization meaningful under current consensus. StarkWare’s QSB, Fireblocks’ PQB, and Espresso’s PQSB compare distinct ways to make such a spend practical, including one-time secrets, precomputation, hybrid authorization, and formal verification.",
+      "These research projects address a shared problem. Bitcoin must bind a signature to the exact spend it approves. Binohash and related introspection techniques explore how to reuse existing script and ECDSA verification machinery to make hash-based authorization meaningful under current consensus. StarkWare’s QSB, Fireblocks’ PQB, and Espresso’s PQSB compare distinct ways to make such a spend practical, including one-time secrets, precomputation, hybrid authorization, and formal verification.",
       [
         1,
         150
@@ -51,12 +51,12 @@ window.publicationArticle = [
     "id": "practical-threat",
     "title": "Separate measurable exposure from practical attack risk",
     "parts": [
-      "An exposed public key identifies a theoretical opportunity. Turning that into theft would require a fault-tolerant machine capable of executing the relevant computation, access to it, time, and a motive. Costs, availability, watchful custodians, and the visibility of large movements on Bitcoin can change the practical incentives. They provide no replacement for reducing exposure. The conversation treats hardware estimates and threat stages as planning inputs, with the defensive response changing as credible capabilities emerge.",
+      "An exposed public key identifies a theoretical opportunity. Turning that into theft would require a fault-tolerant machine capable of executing the relevant computation, access to it, time, and a motive. Costs, availability, watchful custodians, and the visibility of large movements on Bitcoin can change the practical incentives. They provide no replacement for reducing exposure. Hardware estimates and threat stages are useful for planning when defensive priorities are tied to demonstrated capabilities.",
       [
         2,
         93
       ],
-      "The exposure figures in the chat distinguish balances with exposed keys at rest from balances that reveal their keys only when spent. Much of the modeled at-rest exposure comes from operational reuse. Historical outputs and output formats that inherently expose keys require different remedies. Wallet vendors and large operators can reduce reuse while developers evaluate migration paths for harder cases.",
+      "The exposure model distinguishes balances with exposed keys at rest from balances that reveal their keys only when spent. Much of the modeled at-rest exposure comes from operational reuse. Historical outputs and output formats that inherently expose keys require different remedies. Wallet vendors and large operators can reduce reuse while developers evaluate migration paths for harder cases.",
       [
         2,
         66
@@ -67,7 +67,7 @@ window.publicationArticle = [
     "id": "custody",
     "title": "Custody concentration makes remediation matter",
     "parts": [
-      "Exchanges can concentrate many customers’ funds under common signing policies and operational dependencies. The conversation estimates about 2.33 million BTC of exchange-related exposure in one dated scenario. That is a model based on on-chain classification and custody assumptions. It does not imply that exchanges account for all exposure, or that moving coins off an exchange automatically makes the new custody policy safer.",
+      "Exchanges can concentrate many customers’ funds under common signing policies and operational dependencies. One scenario estimates about 2.33 million BTC of exchange-related exposure. That is a model based on on-chain classification and custody assumptions. It does not imply that exchanges account for all exposure, or that moving coins off an exchange automatically makes the new custody policy safer.",
       [
         3,
         16
@@ -88,7 +88,7 @@ window.publicationArticle = [
         4,
         32
       ],
-      "The Muun comparison illustrates why wallet branding alone cannot answer the exposure question. P2WSH can hide the script at rest, whereas a Taproot key-path output exposes an output key. An address format can narrow down which policy is in use, and the actual spending path determines what becomes visible. The Orange Purse alpha in the conversation already generated fresh change. The next wallet improvements were exposure-aware coin selection, backup rediscovery, and an explicit lifecycle for receiving, exposed, and retired policies."
+      "The Muun comparison illustrates why wallet branding alone cannot answer the exposure question. P2WSH can hide the script at rest, whereas a Taproot key-path output exposes an output key. An address format can narrow down which policy is in use, and the actual spending path determines what becomes visible. The Orange Purse alpha already generated fresh change. The next wallet improvements were exposure-aware coin selection, backup rediscovery, and an explicit lifecycle for receiving, exposed, and retired policies."
     ]
   },
   {
