@@ -1,10 +1,34 @@
 # Orange Purse
 
-Orange Purse is a New Web project designing simpler post-quantum self-custody.
-The work spans quantum resilience on Bitcoin’s base layer and post-quantum
-Layer 2 research with Orange Grid. This repository contains the
-project homepage and Purse Lab publications. The wallet prototype lives in
-[basic-orange-purse](https://github.com/mullojo/basic-orange-purse).
+Orange Purse is a New Web project designing simpler post-quantum Bitcoin
+self-custody. Our goal is to keep keys local and handle the complexity of
+cryptographic upgrades behind familiar backup, recovery, and migration steps.
+
+[Project website](https://mullojo.github.io/orange-purse/) ·
+[Purse Lab publications](https://mullojo.github.io/orange-purse/publications/) ·
+[Wallet prototype](https://github.com/mullojo/basic-orange-purse)
+
+## What we're building
+
+- **Basic Orange Purse** is our local-first wallet prototype, with passkey
+  access, encrypted recovery exports, and Testnet4 sending.
+- **Bitcoin base-layer resilience** explores how to reduce public-key exposure
+  under today's Bitcoin rules and make wallet migration easier as those rules evolve.
+  [Read the quantum readiness roadmap](https://mullojo.github.io/orange-purse/publications/posts/quantum-ready-bitcoin-roadmap/).
+- **Post-quantum Orange Grid** is a proposed Bitcoin Layer 2. We're exploring
+  hybrid signatures, secure peer communication, and settlement on Bitcoin.
+  [Read the Orange Grid design](https://mullojo.github.io/orange-purse/publications/posts/design-orange-grid-layer-2/).
+
+## Team, funding, and collaboration
+
+We're a two-person team, Bob & Lindsay, seeking funding for our open-source
+work. With substantial funding, we'll expand the team and increase the work we
+can take on, including wallet migration tooling, post-quantum libraries, and
+independent protocol review.
+
+If you're interested in funding the work or have skills you'd like to bring to
+the team, email [orange.purse@fastmail.com](mailto:orange.purse@fastmail.com).
+[Read the funding research](https://mullojo.github.io/orange-purse/publications/posts/funding-quantum-layer-2/).
 
 ## Preview locally
 
@@ -25,18 +49,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Edit `index.html` for changes to the project overview and roadmap.
 For a new article, use the [publication instructions](publications/README.md)
-and add it to `publications/catalog.js`. The library and homepage carousel use that same catalog. Add a `topics` list to
-each new entry and reuse existing topic names where they fit.
+and add it to `publications/catalog.js`. The library and homepage carousel use
+the same catalog. Add a `topics` list to each entry and reuse existing names
+where they fit.
 
 ## Publish with GitHub Pages
 
-1. In GitHub Desktop, create the local `orange-purse` repository at this folder
-   and review the initial commit, including the copied transcripts.
-2. Publish the repository to GitHub under your account. For a public project
-   site on GitHub Free, publish the repository as public.
-3. On GitHub, open **Settings → Pages**. Choose **Deploy from a branch**,
-   select **main** and **/(root)**, then save. The root `.nojekyll` file makes
-   Pages serve the static files directly.
-4. Open the URL shown in Pages and check the library and a direct article link.
-
-See [GitHub's publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+GitHub Pages serves the static site from the root of `main` using `.nojekyll`.
+Preview changes locally before pushing, then check the [live site](https://mullojo.github.io/orange-purse/)
+once the Pages deployment finishes.

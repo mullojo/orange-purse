@@ -126,7 +126,7 @@
   border-radius: 20px;
   background: var(--orange-soft);
 }
-.collaboration .project-button { flex: none; }
+.collaboration-links { display: grid; justify-items: start; gap: 10px; flex: none; }
 .site-footer {
   justify-content: space-between;
   flex-wrap: wrap;
