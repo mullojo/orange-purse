@@ -280,13 +280,17 @@
   const reader = Vue.createApp({
     setup() {
       const active = Vue.ref(turns[0]?.id);
-      const readingTabs = [{ id: 'article', label: 'Article' }, { id: 'chat', label: 'Chat' }];
+      const socialCards = window.publicationSocial?.cards || [];
+      const readingTabs = [{ id: 'chat', label: 'Chat' }];
+      if (articleSections.length) readingTabs.push({ id: 'article', label: 'Article' });
+      if (socialCards.length) readingTabs.push({ id: 'social', label: 'Social' });
       const sharedAnchors = new Set(['', 'title', 'conversation']);
-      function viewFromLocation(fallback = 'article') {
-        if (!articleSections.length) return 'chat';
+      function viewFromLocation(fallback = 'chat') {
         const anchor = location.hash.slice(1);
         if (sharedAnchors.has(anchor)) return fallback;
-        return anchor === 'article' || anchor.startsWith('article-') ? 'article' : 'chat';
+        if (anchor === 'social' && socialCards.length) return 'social';
+        if (articleSections.length && (anchor === 'article' || anchor.startsWith('article-'))) return 'article';
+        return 'chat';
       }
       const view = Vue.ref(viewFromLocation());
       const observer = new IntersectionObserver(entries => {
@@ -300,7 +304,9 @@
         for (const section of app.querySelectorAll('.turn')) observer.observe(section);
       }
       function scrollToAnchor() {
-        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        const anchor = location.hash.slice(1);
+        const target = document.getElementById(anchor) || document.getElementById(anchor + '-tab');
+        target?.scrollIntoView();
       }
       function setView(next) {
         if (view.value === next) return;
@@ -311,23 +317,22 @@
         const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
         if (!keys.includes(event.key)) return;
         event.preventDefault();
-        const next = event.key === 'Home' ? 'article' : event.key === 'End' ? 'chat' :
-          view.value === 'article' ? 'chat' : 'article';
+        const current = readingTabs.findIndex(tab => tab.id === view.value);
+        const direction = event.key === 'ArrowLeft' ? -1 : 1;
+        const index = event.key === 'Home' ? 0 : event.key === 'End' ? readingTabs.length - 1 :
+          (current + direction + readingTabs.length) % readingTabs.length;
+        const next = readingTabs[index].id;
         setView(next);
         Vue.nextTick(() => document.getElementById(next + '-tab')?.focus());
       }
       async function followLocation() {
         const anchor = location.hash.slice(1);
-        const fallback = anchor ? view.value : 'article';
+        const fallback = anchor ? view.value : 'chat';
         const next = viewFromLocation(fallback);
         if (view.value === next) return;
         view.value = next;
         await Vue.nextTick();
-        if (anchor === 'article' || anchor === 'chat') {
-          document.getElementById(anchor + '-tab')?.scrollIntoView({ block: 'nearest' });
-        } else {
-          scrollToAnchor();
-        }
+        scrollToAnchor();
       }
       Vue.watch(view, refresh, { flush: 'post' });
       Vue.onMounted(() => {
@@ -343,6 +348,7 @@
     }
   });
   reader.component('publication-article', article);
+  if (window.publicationSocialStudio) reader.component('publication-social', window.publicationSocialStudio);
   for (const [name, component] of Object.entries(exhibits?.components || {})) reader.component(name, component);
   reader.mount(app);
 })();

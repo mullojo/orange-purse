@@ -20,7 +20,10 @@
   <script defer src="exhibits.js?v=article-1"></script>
   <link rel="stylesheet" href="../../assets/article.css?v=2">
   <script defer src="article.js?v=2"></script>
-  <script defer src="../../assets/reader.js?v=3"></script>
+  <link rel="stylesheet" href="../../assets/social.css">
+  <script defer src="social.js"></script>
+  <script defer src="../../assets/social.js"></script>
+  <script defer src="../../assets/reader.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#conversation">Skip to the publication</a>
@@ -35,7 +38,7 @@
       <div class="hero-card">
         <div class="hero-copy">
           <h1 id="title">Hybrid Post Quantum <span>Cryptography</span></h1>
-          <p class="hero-meta"><time datetime="2026-12-05">December 5, 2026</time><span aria-hidden="true">·</span><span v-text="view === 'chat' ? 'ChatGPT conversation' : 'Purse Lab article'"></span></p>
+          <p class="hero-meta"><time datetime="2026-12-05">December 5, 2026</time><span aria-hidden="true">·</span><span v-text="view === 'chat' ? 'ChatGPT conversation' : view === 'social' ? 'Purse Lab social cards' : 'Purse Lab article'"></span></p>
         </div>
         <div class="hero-art"><img src="../../assets/covers/hybrid-post-quantum-cryptography.webp" alt="Classical and post-quantum tracks carry separate tokens toward a shared approval gate." width="1200" height="614" fetchpriority="high"></div>
       </div>
@@ -67,7 +70,7 @@
         </li>
       </ul>
     </section>
-    <div v-cloak class="shell reading-tabs" v-if="articleSections.length" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
+    <div v-cloak class="shell reading-tabs" v-if="readingTabs.length > 1" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
       <button v-for="tab in readingTabs" :key="tab.id" type="button" role="tab"
         :id="tab.id + '-tab'" :aria-selected="view === tab.id" :aria-controls="tab.id + '-panel'"
         :tabindex="view === tab.id ? 0 : -1" @click="setView(tab.id)">{{ tab.label }}</button>
@@ -76,8 +79,11 @@
       <div v-show="view === 'article'" id="article-panel" role="tabpanel" aria-labelledby="article-tab">
         <publication-article v-if="view === 'article'" :sections="articleSections"></publication-article>
       </div>
-      <div v-show="view === 'chat'" id="chat-panel" :role="articleSections.length ? 'tabpanel' : undefined"
-        :aria-labelledby="articleSections.length ? 'chat-tab' : undefined">
+      <div v-show="view === 'social'" id="social-panel" role="tabpanel" aria-labelledby="social-tab">
+        <publication-social v-if="view === 'social'"></publication-social>
+      </div>
+      <div v-show="view === 'chat'" id="chat-panel" :role="readingTabs.length > 1 ? 'tabpanel' : undefined"
+        :aria-labelledby="readingTabs.length > 1 ? 'chat-tab' : undefined">
         <div v-if="view === 'chat'" class="shell reader">
           <aside class="reader-nav">
             <nav aria-label="In this conversation">
