@@ -18,6 +18,8 @@ Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4,
 
 6. Add `social.js` as `window.publicationSocial` with the post `slug`, a `theme`, and a `cards` array. Each card has a `topic`, headline lines in `title`, a short `detail`, and a `diagram` with a `type` and `items`. Use the existing cards for examples of flows, comparisons, bar charts, and other figures. The shared Social tab draws 1080 × 1350 SVG cards and exports SVG and PNG in the browser.
 
+7. Add a 1200 × 630 JPEG preview to `../assets/share/` and update the static Open Graph and X card tags in the page’s `<head>` with the new title, description, and image alt text. Point the canonical link and `og:url` to the publication’s public GitHub Pages URL. Use the absolute HTTPS URL for both image tags so preview crawlers can fetch it directly.
+
 Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`. Next and Last links follow library order, wrap at both ends, and carry the current reading format to the destination.
 
 Vary the visual approach across a series. Use photos when they give a story a setting, a tangible subject, or a useful mood. Use SVG diagrams, Lucide icons, and charts when a reader needs to follow a process, understand a relationship, or compare numbers. Let the story determine how often photographs appear and where they go. Review the same layout people will download.
