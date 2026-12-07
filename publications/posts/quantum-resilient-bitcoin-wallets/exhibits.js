@@ -187,11 +187,16 @@
       <section id="test-catalog" class="exhibit wallet-exhibit">
         <h3>Proposed conformance test catalog</h3>
         <p class="exhibit-subtitle">16 foundational wallet scenarios</p>
-        <label class="wallet-search">Search test scenarios <input v-model="query" type="search" placeholder="Search test scenarios…"></label>
+        <label class="wallet-search">
+          <span>Search test scenarios</span>
+          <input v-model="query" type="search" placeholder="Try “late deposit”">
+        </label>
         <p v-if="!filtered.length" role="status">No matching scenarios.</p>
         <ul class="wallet-test-cards" role="list">
           <li v-for="[title, example, expected] in filtered" :key="title">
-            <strong>{{ title }}</strong><span>{{ example }}</span><p>{{ expected }}</p>
+            <h4>{{ title }}</h4>
+            <p class="wallet-test-example">{{ example }}</p>
+            <p class="wallet-test-expected"><strong>Expected</strong>{{ expected.replace(/^Expected: /, '') }}</p>
           </li>
         </ul>
         <div class="wallet-controls"><button type="button" @click="copy">Copy test scenario catalog as JSON</button></div>
