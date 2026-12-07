@@ -3,45 +3,72 @@ window.publicationSocial = {
   theme: 'playground',
   cards: [
     {
-      topic: 'A plan for a browser cryptography lab',
+      topic: 'From plan to live browser lab',
       title: ['Try it. Measure it.', 'Open the code.'],
-      detail: 'The proposed playground uses sample data to teach cryptography. See a result, compare it with another algorithm, then read the JavaScript.',
-      diagram: { type: 'orbit', items: [], icons: ['FlaskConical', 'ChartNoAxesColumnIncreasing', 'CodeXml'] }
+      detail: 'The original plan is now a live browser lab. Change the sample, compare the output, and inspect the JavaScript that ran.',
+      diagram: {
+        type: 'orbit',
+        items: [],
+        icons: ['FlaskConical', 'ChartNoAxesColumnIncreasing', 'CodeXml']
+      },
+      photo: {
+        file: 'oscilloscope-workbench.jpg',
+        creator: 'Ludovic Delot',
+        source: 'https://www.pexels.com/photo/a-digital-oscilloscope-on-a-table-with-a-keyboard-18471567/'
+      }
     },
     {
       topic: 'Two ways to sign a message',
       title: ['Same job.', 'Different footprint.'],
-      detail: 'Both signatures let a verifier check a message. Their different sizes matter when a wallet or payment system stores millions of them.',
+      detail: 'The live lab compares the raw signatures below. Check their encoded size too, then change the sample and verify again.',
       diagram: {
-        type: 'budget', maximum: 3309,
-        items: [['Ed25519 raw signature', 64, '64 bytes'], ['ML-DSA-65 raw signature', 3309, '3,309 bytes']]
+        type: 'budget',
+        maximum: 3309,
+        items: [
+          ['Bitcoin Schnorr raw signature', 64, '64 bytes'],
+          ['ML-DSA-65 raw signature', 3309, '3,309 bytes']
+        ]
       }
     },
     {
       topic: 'Selective disclosure with Merkle proofs',
-      title: ['Share one record.', 'Prove it belongs.'],
-      detail: 'A Merkle proof lets someone verify one record against a shared fingerprint while the other records stay out of view.',
+      title: ['Share one field.', 'Prove it belongs.'],
+      detail: 'Reveal one field and its sibling hashes. Rebuild the root and compare it with a trusted one, keeping other field values private.',
       diagram: {
-        type: 'rows', icons: ['FileText', 'GitBranch', 'CircleCheck'],
-        items: [['Reveal a record', 'Share the one entry the verifier needs.'], ['Include sibling hashes', 'Supply fingerprints along its path.'], ['Check the root', 'Rebuild and compare the known fingerprint.']]
+        type: 'proof',
+        items: [
+          ['Trusted root', 'Compare the rebuilt root with a trusted one.'],
+          ['One field', 'Reveal its value.'],
+          ['Sibling hashes', 'Rebuild the path.'],
+          ['Other fields', 'Keep values private.']
+        ],
+        icons: ['Fingerprint', 'FileText', 'GitBranch', 'EyeOff']
       }
     },
     {
-      topic: 'Independent checks for the same message',
-      title: ['Two signatures.', 'Both must pass.'],
-      detail: 'A hybrid policy can require a classical signature and a post-quantum signature. Changing the message should fail verification.',
+      topic: 'The live key exchange experiments',
+      title: ['Same secret.', 'Different exchange.'],
+      detail: 'The browser lab lets you inspect what goes over the wire. Both parties should end up with the same shared secret.',
       diagram: {
-        type: 'sequence', icons: ['Signature', 'ShieldCheck', 'CircleCheck'],
-        items: [['Classical check', 'Verify the first signature'], ['Quantum-ready check', 'Verify the second signature'], ['Accept', 'Require both checks']]
+        type: 'tiles',
+        items: [
+          ['X25519', 'Both parties send a public key.'],
+          ['ML-KEM-768', 'One sends a public key, the other sends ciphertext.']
+        ],
+        icons: ['ArrowRightLeft', 'LockKeyhole']
       }
     },
     {
       topic: 'Benchmarking in the browser',
       title: ['Measure the work', 'you actually do.'],
-      detail: 'Keep cryptographic timing separate from formatting. Measure several runs and use the full workflow to estimate storage.',
+      detail: 'Measure the cryptographic operation apart from setup and formatting. Use the actual record sizes to model storage at scale.',
       diagram: {
-        type: 'tiles', icons: ['Timer', 'Database'],
-        items: [['Timing', 'Report the median and slower runs.'], ['Storage', 'Count bytes per record and multiply by volume.']]
+        type: 'tiles',
+        icons: ['Timer', 'Database'],
+        items: [
+          ['Timing', 'Report the median and slower runs.'],
+          ['Storage', 'Count bytes per record and multiply by volume.']
+        ]
       }
     }
   ]

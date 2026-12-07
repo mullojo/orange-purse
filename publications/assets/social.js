@@ -293,9 +293,10 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
   function describeDiagram({ type, items }) {
     if (type === 'illustration') return items[1];
     if (type === 'focus') return items.join('. ');
-    if (type === 'rows' || type === 'tiles' || type === 'sequence') {
+    if (['rows', 'tiles', 'sequence', 'keyFamilies', 'proof'].includes(type)) {
       return items.map(([name, detail]) => `${name}. ${detail}`).join(' ');
     }
+    if (type === 'metric') return items.join('. ');
     return items.map(item => (type === 'bars' || type === 'budget' ? [item[0], item[2]] : item).join(', ')).join('. ');
   }
 
@@ -439,10 +440,12 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
 
   function editorialBudget({ items, maximum = Math.max(...items.map(([, value]) => value)) }) {
     const [panel, badge, border] = editorialStyle.rows;
+    const stride = items.length < 4 ? 112 : 86;
+    const start = items.length < 4 ? (464 - (items.length - 1) * stride) / 2 - 16 : 61;
     return `
       <rect width="936" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".5"/>
       ${items.map(([name, value, formatted], i) => {
-        const y = 61 + i * 86;
+        const y = start + i * stride;
         return `
           ${text([name], 42, y, { size: 32, weight: 750 })}
           ${text([formatted], 894, y, { size: 32, weight: 800, fill: accent, anchor: 'end' })}
@@ -451,17 +454,93 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       }).join('')}`;
   }
 
-  const coverIllustrations = { horizon: futureHorizon, walletPrototype, orbit, pathway, pairedApproval };
-  const editorialDiagrams = { rows: editorialRows, tiles: editorialTiles, sequence: editorialSequence, budget: editorialBudget };
+  function photoPanel(image, photo) {
+    const credit = 'Photo by ' + photo.creator + ' · Pexels';
+    const fontSize = fit([credit], 864, 20, 600);
+    const pillWidth = Math.ceil(measure.measureText(credit).width) + 32;
+    return `
+      <clipPath id="photo-frame"><rect width="936" height="464" rx="34"/></clipPath>
+      <g clip-path="url(#photo-frame)">
+        <image width="936" height="464" preserveAspectRatio="${esc(photo.crop || 'xMidYMid')} slice" href="${image}"/>
+        <rect x="20" y="408" width="${pillWidth}" height="38" rx="19" fill="#151827" fill-opacity=".87"/>
+        ${text([credit], 36, 434, { size: fontSize, weight: 600, fill: '#fff8ed' })}
+      </g>
+      <rect class="poster-photo-outline" width="936" height="464" rx="34" fill="none" stroke="#fff8ed" stroke-opacity=".33"/>`;
+  }
 
-  function editorialPoster(card, index) {
-    const { diagram } = card;
+  function editorialMetric({ items: [value, label, detail], percent, icons = [] }) {
+    const [panel, badge, border] = editorialStyle.rows;
+    const circumference = 2 * Math.PI * 136;
+    return `
+      <rect width="936" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".50"/>
+      <circle cx="225" cy="232" r="136" fill="none" stroke="${badge}" stroke-width="20"/>
+      <circle cx="225" cy="232" r="136" fill="none" stroke="${accent}" stroke-width="20" stroke-linecap="round"
+        transform="rotate(-90 225 232)" stroke-dasharray="${circumference * percent / 100} ${circumference}"/>
+      ${text([value], 225, 253, { size: fit([value], 220, 77, 800), weight: 800, fill: accent, anchor: 'middle' })}
+      ${icon(icons[0], 444, 110, 52)}
+      ${text(wrap(label, 425, 44), 444, 220, { size: 44, gap: 49, weight: 800 })}
+      ${text(wrap(detail, 425, 33), 444, 333, { size: 33, gap: 43, weight: 500, fill: muted })}`;
+  }
+
+  function editorialKeyFamilies({ items, icons }) {
+    const [panel, badge, border] = editorialStyle.rows;
+    return `
+      ${items.map(([label, detail], i) => {
+        const x = i * 480;
+        return `<g transform="translate(${x} 0)">
+          <rect width="456" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".5"/>
+          ${text([label], 228, 69, { size: 36, weight: 800, anchor: 'middle' })}
+          <path d="M228 208v28H94v29m134-29v29m0-29h134v29" fill="none" stroke="${accent}" stroke-opacity=".55" stroke-width="3"/>
+          <circle cx="228" cy="155" r="55" fill="${badge}"/>
+          ${icon(icons[i], 201, 128, 54)}
+          ${[94, 228, 362].map(cx => `<circle cx="${cx}" cy="298" r="32" fill="${badge}"/>${icon('KeyRound', cx - 16, 282, 32)}`).join('')}
+          ${text(wrap(detail, 372, 32), 228, 388, { size: 32, gap: 40, weight: 500, fill: muted, anchor: 'middle' })}
+        </g>`;
+      }).join('')}`;
+  }
+
+  function editorialProof({ items, icons }) {
+    const [panel, badge, border] = editorialStyle.rows;
+    return `
+      <rect width="936" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".5"/>
+      <path d="M468 138v24H324v27m144-27h144v27M324 236v24H180v25m144-25h144v25"
+        fill="none" stroke="${accent}" stroke-opacity=".75" stroke-width="3"/>
+      <path d="M612 236v24h-48v25m48-25h144v25" fill="none" stroke="${border}" stroke-dasharray="5 8" stroke-width="3"/>
+      <circle cx="468" cy="93" r="45" fill="${badge}"/>
+      ${icon(icons[0], 446, 71, 44)}
+      ${text([items[0][0]], 532, 107, { size: 36, weight: 800 })}
+      <circle cx="324" cy="213" r="24" fill="${badge}" stroke="${accent}"/>
+      <circle cx="612" cy="213" r="24" fill="${panel}" stroke="${border}" stroke-dasharray="4 5"/>
+      <circle cx="180" cy="285" r="6" fill="${accent}"/>
+      <circle cx="468" cy="285" r="6" fill="${accent}"/>
+      <circle cx="564" cy="285" r="6" fill="${border}"/>
+      <circle cx="756" cy="285" r="6" fill="${border}"/>
+      ${items.slice(1).map(([label, detail], i) => {
+        const x = 180 + i * 288;
+        return `
+          ${icon(icons[i + 1], x - 18, 319, 36)}
+          ${text([label], x, 394, { size: 31, weight: 800, anchor: 'middle' })}
+          ${text([detail], x, 431, { size: 25, weight: 500, fill: muted, anchor: 'middle' })}`;
+      }).join('')}`;
+  }
+
+  const coverIllustrations = { horizon: futureHorizon, walletPrototype, orbit, pathway, pairedApproval };
+  const editorialDiagrams = {
+    rows: editorialRows, tiles: editorialTiles, sequence: editorialSequence, budget: editorialBudget,
+    metric: editorialMetric, keyFamilies: editorialKeyFamilies, proof: editorialProof
+  };
+
+  function editorialPoster(card, index, image) {
+    const { diagram, photo } = card;
+    const photoFirst = image && photo.placement !== 'below';
     const cover = coverIllustrations[diagram.type];
     const [paper, paperEnd, foreground, secondary, highlight] = cover ?
       editorialStyle.cover : [background, gradient, ink, muted, accent];
-    const artwork = cover ? cover(diagram.icons) : editorialDiagrams[diagram.type](diagram);
+    const artwork = image ? photoPanel(image, photo) : cover ? cover(diagram.icons) : editorialDiagrams[diagram.type](diagram);
     const description = [card.detail, describeDiagram(diagram)].filter(Boolean).join(' ');
-    const credit = artwork.includes('social-lucide') ? `<metadata>${esc(iconNotice)}</metadata>` : '';
+    const attribution = image ? `Photo by ${photo.creator} · Pexels. ${photo.source} · https://www.pexels.com/license/` :
+      artwork.includes('social-lucide') ? iconNotice : '';
+    const credit = attribution ? `<metadata>${esc(attribution)}</metadata>` : '';
     const titleSize = fit(card.title, 936, 120, 800);
     const titleGap = Math.ceil(titleSize * 1.02);
     let bodySize = 42;
@@ -489,18 +568,18 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
         ${text([`${index + 1} / ${cards.length}`], 1008, 97, { size: 26, anchor: 'end', fill: secondary })}
         <path d="M72 135h936M72 1224h936" fill="none" stroke="${foreground}" stroke-opacity=".28" stroke-width="2"/>
         <g class="poster-topic">${text([card.topic.toUpperCase()], 72, 216, { size: 29, spacing: 3, fill: highlight })}</g>
-        <g class="poster-headline">${text(card.title, 72, 349, { size: titleSize, weight: 800, spacing: -4, gap: titleGap, fill: foreground })}</g>
-        <g class="poster-copy">${text(body, 73, 553, { size: bodySize, weight: 500, gap: 53, fill: secondary })}</g>
-        <g class="poster-figure" transform="translate(72 709)">${artwork}</g>
+        <g class="poster-headline">${text(card.title, 72, photoFirst ? 860 : 349, { size: titleSize, weight: 800, spacing: -4, gap: titleGap, fill: foreground })}</g>
+        <g class="poster-copy">${text(body, 73, photoFirst ? 1064 : 553, { size: bodySize, weight: 500, gap: 53, fill: secondary })}</g>
+        <g class="poster-figure" transform="translate(72 ${photoFirst ? 248 : 709})">${artwork}</g>
         ${text([editorialStyle.footer], 72, 1283, { size: 22, spacing: 1, fill: foreground })}
         ${text(['mullojo.github.io/orange-purse'], 1008, 1283, { size: 23, anchor: 'end', fill: secondary })}
       </g>
     </svg>`;
   }
 
-  function poster(card, index) {
+  function poster(card, index, image) {
     if (editorialStyle && (coverIllustrations[card.diagram.type] || editorialDiagrams[card.diagram.type])) {
-      return editorialPoster(card, index);
+      return editorialPoster(card, index, image);
     }
 
     const position = String(index + 1).padStart(2, '0');
@@ -566,6 +645,30 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
 
+  const photoCache = new Map();
+
+  function loadPhoto(filename) {
+    if (!photoCache.has(filename)) {
+      const resource = fetch('../../assets/social-images/' + encodeURIComponent(filename))
+        .then(response => {
+          if (!response.ok) throw new Error('Card photo unavailable');
+          return response.blob();
+        })
+        .then(blob => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        }))
+        .catch(() => {
+          photoCache.delete(filename);
+          return null;
+        });
+      photoCache.set(filename, resource);
+    }
+    return photoCache.get(filename);
+  }
+
   async function savePng(card) {
     const image = new Image();
     image.src = card.url;
@@ -591,10 +694,21 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
           filename: slug + '-' + String(index + 1).padStart(2, '0'),
           svg,
           url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+          loadingPhoto: Boolean(card.photo),
           busy: false,
           status: ''
         };
       }));
+      cards.forEach(async (card, index) => {
+        if (!card.photo) return;
+        const image = await loadPhoto(card.photo.file);
+        const preview = previews[index];
+        if (image) {
+          preview.svg = poster(card, index, image);
+          preview.url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(preview.svg);
+        }
+        preview.loadingPhoto = false;
+      });
 
       async function downloadPng(card) {
         card.busy = true;
@@ -628,8 +742,8 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
             <figcaption>
               <h3>{{ card.title }}</h3>
               <div class="social-downloads">
-                <button class="social-primary" type="button" :disabled="card.busy" :aria-label="'Download PNG: ' + card.title" @click="downloadPng(card)">{{ card.busy ? 'Preparing PNG…' : 'Download PNG' }}</button>
-                <button type="button" :disabled="card.busy" :aria-label="'Download SVG: ' + card.title" @click="downloadSvg(card)">SVG</button>
+                <button class="social-primary" type="button" :disabled="card.busy || card.loadingPhoto" :aria-label="'Download PNG: ' + card.title" @click="downloadPng(card)">{{ card.busy ? 'Preparing PNG…' : 'Download PNG' }}</button>
+                <button type="button" :disabled="card.busy || card.loadingPhoto" :aria-label="'Download SVG: ' + card.title" @click="downloadSvg(card)">SVG</button>
               </div>
               <p class="social-feedback" role="status">{{ card.status }}</p>
             </figcaption>

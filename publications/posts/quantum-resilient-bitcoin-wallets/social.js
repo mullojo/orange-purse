@@ -5,28 +5,35 @@ window.publicationSocial = {
     {
       topic: 'Bitcoin wallet design',
       title: ['Better defaults.', 'Less key exposure.'],
-      detail: 'Bitcoin wallets can reduce public-key exposure today while sending and receiving still feel familiar.',
+      detail: 'Wallet software can make receiving, spending, and recovery safer under today’s Bitcoin rules. The original chat lays out four defaults.',
       diagram: {
         type: 'orbit',
         items: [],
         icons: ['KeyRound', 'Coins', 'Wallet']
+      },
+      photo: {
+        file: 'bitcoin-keyboard.jpg',
+        creator: 'Kaboompics.com',
+        source: 'https://www.pexels.com/photo/selective-focus-of-a-bitcoin-on-laptop-computer-5980739/',
+        placement: 'below',
+        crop: 'xMidYMax'
       }
     },
     {
-      topic: 'Two deposits under one key',
+      topic: '1 of 4 · Select coins with the key in view',
       title: ['See what a spend', 'leaves behind.'],
-      detail: 'Spending one deposit can reveal the public key for both. If fees and privacy allow, a wallet can spend both and send change to a fresh address.',
+      detail: 'In the chat’s example, adding one input costs an estimated 136 sats. It also clears the old key once the spend confirms.',
       diagram: {
         type: 'tiles',
         items: [
-          ['200,000 sats left', 'Spending one deposit leaves the other under the known key.'],
-          ['0 sats left', 'Spending both clears the old key’s balance once confirmed.']
+          ['Spend one', '200,000 sats remain under the revealed key.'],
+          ['Spend both', '0 sats remain. Change goes to a fresh address.']
         ],
         icons: ['KeyRound', 'CircleCheck']
       }
     },
     {
-      topic: 'Keep address history through recovery',
+      topic: '2 of 4 · Retire addresses across devices',
       title: ['Retire the address.', 'Remember it.'],
       detail: 'Retiring an address means the wallet stops handing it out. Its history needs to survive a phone replacement or a restore from backup.',
       diagram: {
@@ -40,7 +47,7 @@ window.publicationSocial = {
       }
     },
     {
-      topic: 'When someone pays an old address',
+      topic: '3 of 4 · Handle late deposits',
       title: ['An old address', 'gets paid. Now what?'],
       detail: 'A friend may still have an old address saved. Your wallet can catch the payment and show what it would cost to move it to a fresh address.',
       diagram: {
@@ -54,9 +61,9 @@ window.publicationSocial = {
       }
     },
     {
-      topic: 'Illustrative Bitcoin wallet balance',
+      topic: '4 of 4 · Show exposure and uncertainty',
       title: ['Show what the', 'wallet knows.'],
-      detail: 'An exposure indicator tells you which public keys are known to be visible and where the wallet lacks evidence. Teams can use it to measure their progress.',
+      detail: 'A wallet can report confirmed exposure and make gaps in its evidence visible. This example uses a simulated balance.',
       diagram: {
         type: 'budget',
         maximum: 100,

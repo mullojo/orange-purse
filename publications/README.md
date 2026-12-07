@@ -20,6 +20,8 @@ Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4,
 
 Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`. Next and Last links follow library order, wrap at both ends, and carry the current reading format to the destination.
 
+The [social image library](assets/social-images/README.md) collects free editorial photos and their sources. A card can use a local photo by adding a `photo` object with its `file`, `creator`, and `source`. Set `placement: 'below'` to put it below the card copy, and use an SVG alignment such as `crop: 'xMidYMax'` to adjust the crop. The Social tab embeds the image and credit in both downloads and uses the card’s diagram when the photo is unavailable.
+
 Social diagrams can add an `icons` array using PascalCase names from the existing [Lucide](https://lucide.dev/) library. Icons appear inline in both export formats. SVG exports include the [license notice for the pinned Lucide version](https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE). Labels and diagrams still render if the icon library is unavailable.
 
 ## Source and reconstructions
