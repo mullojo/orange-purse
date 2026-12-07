@@ -206,10 +206,11 @@
   const publications = [...(window.publicationCatalog || [])]
     .sort((a, b) => b.date.localeCompare(a.date));
   const position = publications.findIndex(post => post.slug === slug);
-  const neighbors = position < 0 ? [] : [
-    { direction: 'newer', label: 'Newer', post: publications[position - 1] },
-    { direction: 'older', label: 'Older', post: publications[position + 1] }
-  ].filter(item => item.post);
+  const count = publications.length;
+  const neighbors = position < 0 || count < 2 ? [] : [
+    { direction: 'newer', label: 'Next', post: publications[(position + count - 1) % count] },
+    { direction: 'older', label: 'Last', post: publications[(position + 1) % count] }
+  ];
 
   const publicationNeighbors = {
     props: { view: String, compact: Boolean },
@@ -222,7 +223,7 @@
       <nav v-if="neighbors.length" class="publication-neighbors" :class="{ compact }"
         :aria-label="compact ? 'Browse publications' : 'Adjacent publications'">
         <a v-for="item in neighbors" :key="item.direction" :class="item.direction" :href="href(item.post)"
-          :rel="item.direction === 'newer' ? 'prev' : 'next'" :aria-label="item.label + ' publication: ' + item.post.title">
+          :rel="item.direction === 'newer' ? 'next' : 'prev'" :aria-label="item.label + ' publication: ' + item.post.title">
           <span class="neighbor-label"><span v-if="item.direction === 'newer'" aria-hidden="true">←</span>
             {{ item.label }}<span v-if="item.direction === 'older'" aria-hidden="true">→</span></span>
           <span v-if="!compact" class="neighbor-title">{{ item.post.title }}</span>

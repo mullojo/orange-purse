@@ -18,7 +18,7 @@ Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4,
 
 6. Add `social.js` as `window.publicationSocial` with the post `slug`, a `theme`, and a `cards` array. Each card has a `topic`, headline lines in `title`, a short `detail`, and a `diagram` with a `type` and `items`. Use the existing cards for examples of flows, comparisons, bar charts, and other figures. The shared Social tab draws 1080 × 1350 SVG cards and exports SVG and PNG in the browser.
 
-Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`. Newer and Older links follow library order and carry the current reading format to the next post.
+Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`. Next and Last links follow library order, wrap at both ends, and carry the current reading format to the destination.
 
 ## Source and reconstructions
 
