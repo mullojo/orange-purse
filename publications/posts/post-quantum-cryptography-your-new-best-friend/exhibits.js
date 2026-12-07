@@ -118,7 +118,9 @@
       return fromSource(turn.rendered, (fragment, index) => {
         if (index === 75) return { widget: 'storage-calculator' };
         if (index === 101) return { widget: 'signature-sizes' };
-        const html = DOMPurify.sanitize(fragment, { FORBID_TAGS: ['button', 'input', 'select', 'label'] });
+        // The source export includes empty connector rows between the numbered steps.
+        const content = index === 89 ? fragment.replaceAll('<div><div><div></div></div></div>', '') : fragment;
+        const html = DOMPurify.sanitize(content, { FORBID_TAGS: ['button', 'input', 'select', 'label'] });
         const id = anchors[index];
         return {
           html: id ? html.replace(/^<([a-z0-9]+)(?=[\s>])/, '<$1 id="' + id + '"') : html,
