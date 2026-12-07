@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "quantum-resilient-key-pools",
+    title: "Quantum-Resilient Key Pools",
+    date: "2026-12-06",
+    description: "From independent hardened key families to just-in-time Bitcoin vaults. Explore backup-before-funding, storage scale, and the fee cost of splitting funds.",
+    image: "assets/covers/quantum-resilient-key-pools.jpg",
+    topics: ["Quantum resilience", "Self-custody", "Post-quantum cryptography"]
+  },
+  {
     slug: "quantum-resilient-bitcoin-wallets",
     title: "Quantum-Resilient Bitcoin Wallets",
     date: "2026-12-06",

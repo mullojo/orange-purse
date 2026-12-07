@@ -1,0 +1,29 @@
+.keypool-exhibit h3 { margin-top: 0; }
+.keypool-exhibit fieldset { padding: 0; margin: .8rem 0 1rem; border: 0; min-width: 0; }
+.keypool-exhibit legend { margin-bottom: .35rem; font-weight: 650; }
+.keypool-exhibit .choice-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.keypool-exhibit .chart-options label span { min-width: 3rem; text-align: center; }
+.keypool-slider { margin-block: 1rem; }
+.keypool-diagram img, .keypool-models img { display: block; height: auto; width: 100%; margin: .65rem auto; }
+.keypool-diagram img { max-width: 460px; }
+.keypool-models img { max-width: 360px; }
+.keypool-models > div > div { padding-block: .75rem; }
+.keypool-models > div > div > p:first-child, .keypool-community > div > div > p:first-child { font-weight: 750; }
+.keypool-models > div > div > p:first-child span, .keypool-community > div > div > p:first-child span { color: inherit; font-size: inherit; }
+.keypool-package-list > div > div, .keypool-roadmap > div > div { padding-block: .7rem; }
+.keypool-roadmap > div > div p, .keypool-package-list > div > div p { margin-block: .15rem .4rem; }
+.keypool-steps li p > span { display: block; }
+.keypool-steps li p > span:first-child { color: var(--ink); font-size: inherit; font-weight: 700; }
+.keypool-example { margin-block: .95rem; }
+.keypool-example h4 { margin: 0 0 .4rem; }
+.keypool-example p { margin: .35rem 0 0; }
+.keypool-units { display: flex; flex-wrap: wrap; gap: 3px; }
+.keypool-units span, .keypool-legend i {
+  display: inline-block; width: 18px; height: 18px; border: 1px solid #a3beb4; border-radius: 4px; background: #e0eee8;
+}
+.keypool-units .keypool-exposed, .keypool-legend .keypool-exposed { background: #f6b789; border-color: #c0542e; }
+.keypool-units.keypool-dense { display: grid; grid-template-columns: repeat(20, minmax(3px, 12px)); }
+.keypool-units.keypool-dense span { width: 100%; height: auto; aspect-ratio: 1; border-radius: 3px; }
+.keypool-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.keypool-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.keypool-legend i { width: .8rem; height: .8rem; }

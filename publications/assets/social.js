@@ -17,10 +17,17 @@
     crypto: ['#fff5f4', '#f5e1ea', '#41263d', '#62445a', '#8a3767', '#ed9cbf'],
     baseline: ['#f5f8fa', '#dce8ee', '#172f3d', '#354d59', '#9a371b', '#f4a063'],
     future: ['#fff8e9', '#f7e7c9', '#23352b', '#445349', '#a13c1c', '#ffac68'],
+    keyPools: ['#f6f6fa', '#e7edf3', '#212e3b', '#425464', '#974321', '#f4a878'],
     wallets: ['#fff8ec', '#f5e3d6', '#382822', '#5d473c', '#9b3c21', '#efaa79']
   };
   const [background, gradient, ink, muted, accent, glow] = themes[themeName] || themes.roadmap;
   const editorialStyles = {
+    keyPools: {
+      footer: 'QUANTUM-RESILIENT KEY POOLS',
+      cover: ['#17283c', '#2f475d', '#fff5e9', '#deebf2', '#ffb783'],
+      rows: ['#fcfdff', '#f7dfcc', '#889aac'],
+      tiles: ['#fff7ed', '#edf5fa', '#f7dece', '#d9e8f0', '#889aac', '#285b77']
+    },
     wallets: {
       footer: 'QUANTUM-RESILIENT BITCOIN WALLETS',
       cover: ['#3e241d', '#653c2d', '#fff6e7', '#f5e0d1', '#ffb17e'],
