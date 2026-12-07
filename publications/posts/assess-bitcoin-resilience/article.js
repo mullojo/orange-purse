@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "What does it mean to expose a key?",
+    "parts": [
+      "Imagine getting paid twice at the same address and spending just one payment. Depending on the address type, that spend can publish a public key that also controls the funds left behind. The article follows that everyday scenario into bigger questions about how exchanges and individuals can reduce exposure.\n\nA **public key** is the value used to check a payment approval. Revealing it does not reveal the private key today. The concern is that a sufficiently capable future quantum computer could use a visible public key to try to recover that secret. A **multisignature wallet** can spread the authority to pay across separate devices or people."
+    ]
+  },
+  {
     "id": "key-exposure",
     "title": "Start by asking how long the key is visible",
     "parts": [

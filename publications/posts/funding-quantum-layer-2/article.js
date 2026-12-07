@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "What would someone actually pay to build?",
+    "parts": [
+      "A grant application is easier to evaluate when it names a practical result. One funder could support a tool that helps people move to new wallet software. Another could pay for an outside security review or a public test of recovery after a device is lost.\n\nThis piece maps possible funding routes to those kinds of results. **Open-source work** means publishing code that others can inspect and reuse. The budgets are examples for planning. A funder’s announcement or pledge has to be checked before treating it as a grant you can apply for."
+    ]
+  },
+  {
     "id": "opportunity",
     "title": "Fund deliverables that other teams can use",
     "parts": [

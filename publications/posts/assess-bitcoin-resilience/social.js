@@ -3,35 +3,35 @@ window.publicationSocial = {
   "theme": "resilience",
   "cards": [
     {
-      "topic": "Bitcoin output types",
+      "topic": "Bitcoin key exposure",
       "title": [
         "When does a",
         "key become visible?"
       ],
-      "detail": "Choose outputs according to what they publish while funds are still unspent, and check where earlier spends revealed a key.",
+      "detail": "Spending can reveal the public key that Bitcoin uses to check signatures. Some address types reveal a public key while the funds are still sitting there.",
       "diagram": {
         "type": "compare",
         "items": [
           [
-            "Taproot output",
+            "Taproot",
             "Key visible",
             "The output commits to a tweaked public key."
           ],
           [
-            "Fresh P2WSH",
+            "Fresh script-hash address",
             "Script hidden",
-            "The output commits to a script hash."
+            "Bitcoin records a fingerprint of the spending rules."
           ]
         ]
       }
     },
     {
-      "topic": "Independent signing",
+      "topic": "Bitcoin wallet recovery",
       "title": [
         "Plan for a lost",
         "signing device."
       ],
-      "detail": "Independent roots and backups matter in both setups. The signature threshold determines which losses the wallet can tolerate.",
+      "detail": "A wallet can require two devices to sign a spend. If it accepts any two of three devices, the owner can still pay after losing one.",
       "diagram": {
         "type": "compare",
         "items": [
@@ -53,27 +53,27 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Exposure reduction model",
+      "topic": "Bitcoin exposure model",
       "title": [
-        "How much can",
-        "migration change?"
+        "What if wallets",
+        "stop reusing keys?"
       ],
-      "detail": "In this illustrative model, reducing operational exposure changes the share of all BTC with public keys already exposed.",
+      "detail": "This model estimates how much Bitcoin would still sit under visible public keys after wallets fix practices such as address reuse.",
       "diagram": {
         "type": "bars",
         "items": [
           [
-            "No operational improvement",
+            "Exposure before changes",
             35.4,
             "35.4%"
           ],
           [
-            "75% of operational exposure removed",
+            "Fix 75% of avoidable exposure",
             16.05,
             "16.1%"
           ],
           [
-            "All modeled operational exposure removed",
+            "Fix all modeled avoidable exposure",
             9.6,
             "9.6%"
           ]

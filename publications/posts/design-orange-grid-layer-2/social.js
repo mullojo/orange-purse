@@ -3,26 +3,26 @@ window.publicationSocial = {
   "theme": "grid",
   "cards": [
     {
-      "topic": "Peer payment records",
+      "topic": "How a Grid payment works",
       "title": [
         "Three messages.",
         "One receipt."
       ],
-      "detail": "Each signed record refers to the one before it, so payer and recipient can verify what they agreed to.",
+      "detail": "Orange Grid is a proposed Bitcoin payment network. The sender offers a payment, the receiver claims it, and the sender confirms the claim.",
       "diagram": {
         "type": "flow",
         "items": [
           [
             "Offer",
-            "Payer proposes"
+            "Sender proposes"
           ],
           [
             "Claim",
-            "Recipient accepts"
+            "Receiver accepts"
           ],
           [
             "Confirm",
-            "Payer confirms"
+            "Sender confirms"
           ]
         ],
         "icons": [
@@ -33,19 +33,19 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Independent witnesses",
+      "topic": "Preventing duplicate payments",
       "title": [
-        "Settle a conflict",
-        "with a quorum."
+        "What decides which",
+        "payment goes through?"
       ],
-      "detail": "A proposed seven-witness configuration illustrates the difference between a signed claim and a finalized transfer.",
+      "detail": "If two payments try to spend the same funds, independent participants agree which one counts. In this proposal, five out of seven must agree.",
       "diagram": {
         "type": "focus",
         "items": [
           "5 of 7",
-          "Illustrative quorum",
-          "Witnesses agree on one spend.",
-          "Peers can verify a finality receipt."
+          "Proposed agreement rule",
+          "Five participants agree on one spend.",
+          "Peers can check the signed decision."
         ],
         "icons": [
           "Network"
@@ -53,12 +53,12 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Bitcoin settlement",
+      "topic": "How Orange Grid uses Bitcoin",
       "title": [
-        "1,000 grid payments.",
-        "Two on-chain events?"
+        "1,000 payments.",
+        "Two entries on Bitcoin?"
       ],
-      "detail": "In this illustrative cycle, a deposit and a redemption reach Bitcoin while the intervening payments stay on Grid.",
+      "detail": "In this simplified example, people make 1,000 payments on Orange Grid. Bitcoin records the initial deposit and the final withdrawal.",
       "diagram": {
         "type": "flow",
         "items": [

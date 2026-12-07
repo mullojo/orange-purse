@@ -3,12 +3,12 @@ window.publicationSocial = {
   "theme": "roadmap",
   "cards": [
     {
-      "topic": "Bitcoin upgrade roadmap",
+      "topic": "Preparing Bitcoin wallets",
       "title": [
-        "Wallets can start",
-        "before Bitcoin."
+        "Wallets can",
+        "prepare now."
       ],
-      "detail": "Reduce key exposure in wallets now. Follow consensus proposals for new output types and post-quantum spending rules.",
+      "detail": "A wallet can use a fresh address for each payment today. Changing the kinds of signatures Bitcoin accepts takes a network-wide upgrade.",
       "diagram": {
         "type": "flow",
         "items": [
@@ -28,35 +28,35 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Recovery design",
+      "topic": "Wallet backups",
       "title": [
         "What do 24 words",
         "actually buy?"
       ],
-      "detail": "More seed entropy strengthens the recovery secret. The signature scheme has its own security properties.",
+      "detail": "The words encode the secret that restores a wallet. A longer random backup is harder to guess. Bitcoin still checks the same kind of signature.",
       "diagram": {
         "type": "compare",
         "items": [
           [
-            "12 BIP39 words",
+            "12 backup words",
             "128 bits",
-            "Initial entropy"
+            "Randomness in the backup"
           ],
           [
-            "24 BIP39 words",
+            "24 backup words",
             "256 bits",
-            "Initial entropy"
+            "Randomness in the backup"
           ]
         ]
       }
     },
     {
-      "topic": "Orange Frame",
+      "topic": "Orange Frame collaboration",
       "title": [
-        "One toolkit.",
+        "One security toolkit.",
         "Four projects."
       ],
-      "detail": "A versioned crypto toolkit gives each Orange Frame project a clear place to adopt and test upgrades.",
+      "detail": "Orange Frame brings together identity, contribution records, payments, and discussion. Shared tools help all four projects upgrade as standards change.",
       "diagram": {
         "type": "matrix",
         "items": [
@@ -70,10 +70,10 @@ window.publicationSocial = {
           ],
           [
             "Orange Purse",
-            "Recover the wallet"
+            "Hold and send Bitcoin"
           ],
           [
-            "Bubbles",
+            "Bubbles chat",
             "Encrypt discussions"
           ]
         ],

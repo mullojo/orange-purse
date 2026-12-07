@@ -3,12 +3,12 @@ window.publicationSocial = {
   "theme": "hybrid",
   "cards": [
     {
-      "topic": "Hybrid authorization",
+      "topic": "Two approvals for one action",
       "title": [
         "Give both signatures",
         "a say."
       ],
-      "detail": "A verifier can require independent classical and post-quantum approvals of the same event before accepting it.",
+      "detail": "Require two proofs before approving a payment or record change. One uses today’s signing method. The other uses a method designed for quantum resistance.",
       "diagram": {
         "type": "matrix",
         "items": [
@@ -17,12 +17,12 @@ window.publicationSocial = {
             "Accept under the policy"
           ],
           [
-            "Classical only",
-            "Needs PQ approval"
+            "Current method only",
+            "Needs quantum-resistant approval"
           ],
           [
-            "PQ only",
-            "Needs classical approval"
+            "Quantum-resistant only",
+            "Needs approval using today’s method"
           ],
           [
             "Neither",
@@ -32,37 +32,37 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Linked evidence",
+      "topic": "Verifiable payment records",
       "title": [
         "Keep the receipt.",
-        "Anchor the evidence."
+        "Save its fingerprint."
       ],
-      "detail": "A compact commitment can link to a larger proof. Keep the proof retrievable and bind it to the right keys and event.",
+      "detail": "Save a short fingerprint of the signed receipt. Later, anyone with the receipt can check that it matches what was recorded.",
       "diagram": {
         "type": "flow",
         "items": [
           [
-            "Authorize",
-            "Sign one event"
+            "Sign",
+            "Approve one action"
           ],
           [
-            "Commit",
-            "Anchor a hash"
+            "Record",
+            "Store its fingerprint"
           ],
           [
-            "Verify",
-            "Fetch full proof"
+            "Check",
+            "Compare the receipt"
           ]
         ]
       }
     },
     {
-      "topic": "Monitored vaults",
+      "topic": "Monitored Bitcoin vaults",
       "title": [
-        "Rehearse the",
-        "recovery window."
+        "Give recovery",
+        "time to work."
       ],
-      "detail": "A useful drill covers the full spend path, a separate recovery signer, and what happens when monitoring goes offline.",
+      "detail": "A delayed withdrawal gives a separate recovery signer time to respond. Test the full process, including what happens if the alert service goes offline.",
       "diagram": {
         "type": "flow",
         "items": [

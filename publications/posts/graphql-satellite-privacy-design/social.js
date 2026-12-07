@@ -3,12 +3,12 @@ window.publicationSocial = {
   "theme": "privacy",
   "cards": [
     {
-      "topic": "Selective disclosure",
+      "topic": "Personal data privacy",
       "title": [
         "What should a",
         "profile card fetch?"
       ],
-      "detail": "Return the fields needed for the screen. Fetch private fields only when the request is authorized.",
+      "detail": "A profile card needs a name and photo. Leave private fields in storage unless a person asks for them and has permission to see them.",
       "diagram": {
         "type": "matrix",
         "items": [
@@ -38,37 +38,37 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Worker architecture",
+      "topic": "Requesting only the data needed",
       "title": [
-        "Start with",
-        "GraphQL.js."
+        "Ask for just",
+        "the fields you need."
       ],
-      "detail": "Share schema, resolvers, and field policies across a Worker, local storage, and authenticated peer transport.",
+      "detail": "GraphQL lets an app name the fields it wants. A small service can check permission before reading each private field from storage.",
       "diagram": {
         "type": "flow",
         "items": [
           [
-            "Select",
-            "Parse the fields"
+            "Choose",
+            "Name the fields"
           ],
           [
-            "Authorize",
-            "Check field scope"
+            "Check",
+            "Verify permission"
           ],
           [
-            "Fetch",
-            "Read what is needed"
+            "Read",
+            "Fetch those fields"
           ]
         ]
       }
     },
     {
-      "topic": "Orange Grid receipts",
+      "topic": "Payment history privacy",
       "title": [
-        "Load history.",
-        "Verify on demand."
+        "Show the history.",
+        "Load proof on demand."
       ],
-      "detail": "A payment list needs four small fields. The full receipt becomes useful when a payment is opened or verified.",
+      "detail": "A wallet can show the amount and status first, then fetch the signed receipt when someone opens a payment to check it.",
       "diagram": {
         "type": "compare",
         "items": [

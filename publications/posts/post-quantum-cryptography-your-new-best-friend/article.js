@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "What are these security tools for?",
+    "parts": [
+      "Imagine two devices making a private connection. They need a way to establish a shared secret. When one device approves a payment, it also needs a way to prove who approved it. Cryptography gives those two jobs different tools, and quantum computing affects the choices for each.\n\n**ML-KEM** helps devices establish a shared secret. **ML-DSA** and **SLH-DSA** help verify who approved a record. The article shows where those tools fit in wallets and payment networks, and why a larger proof can change how a network stores payment records."
+    ]
+  },
+  {
     "id": "foundations",
     "title": "A practical reason to welcome new cryptography",
     "parts": [

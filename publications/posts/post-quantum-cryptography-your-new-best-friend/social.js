@@ -3,12 +3,12 @@ window.publicationSocial = {
   "theme": "crypto",
   "cards": [
     {
-      "topic": "A practical crypto toolkit",
+      "topic": "Quantum-resistant security tools",
       "title": [
         "Match the tool",
         "to the job."
       ],
-      "detail": "Post-quantum standards cover several distinct tasks. Picking by purpose makes migrations easier to review.",
+      "detail": "Cryptography helps devices agree on a secret, prove who approved something, or keep a record private. Each tool has a different job.",
       "diagram": {
         "type": "matrix",
         "items": [
@@ -38,12 +38,12 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Signature sizing",
+      "topic": "Digital signature sizes",
       "title": [
-        "How big is a",
-        "signature?"
+        "How much space",
+        "does a signature use?"
       ],
-      "detail": "Raw signature bytes vary by algorithm. Choosing how to store and retrieve evidence matters as much as the primitive.",
+      "detail": "A digital signature is a small proof of who approved a record. Newer quantum-resistant methods can produce bigger proofs, which wallets need to store and send.",
       "diagram": {
         "type": "bars",
         "items": [
@@ -71,12 +71,12 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Sizing a payment network",
+      "topic": "Storage for Orange Grid",
       "title": [
-        "What does a day",
-        "of signatures weigh?"
+        "What would a day",
+        "of signatures take?"
       ],
-      "detail": "At 100,000 transactions a day, three ML-DSA-65 signatures per transaction add about 0.993 GB of raw signature data.",
+      "detail": "At 100,000 payments a day, saving three ML-DSA-65 signatures per payment would use about 1 GB daily, before any other payment data.",
       "diagram": {
         "type": "focus",
         "items": [

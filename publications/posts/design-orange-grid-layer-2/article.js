@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "How can two people tell whether a payment is settled?",
+    "parts": [
+      "A payment app should be able to show what the sender offered, what the receiver accepted, and whether that payment is final. Orange Grid explores how to record those steps so people can make routine payments without recording every one on Bitcoin.\n\nA **Layer 2** is a separate payment system that uses Bitcoin for tasks such as deposits and withdrawals. A **witness** checks a proposed payment as part of the group that decides which spend counts. **Finality** is the point when the system treats the result as settled under its rules."
+    ]
+  },
+  {
     "id": "architecture",
     "title": "Give each layer a clear job",
     "parts": [

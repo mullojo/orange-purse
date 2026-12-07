@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "What can people do while the technology changes?",
+    "parts": [
+      "People don’t need to know exactly when a quantum computer will become powerful enough to threaten today’s security to start preparing. There are already new cryptographic standards, and there are familiar wallet improvements that can be tested today.\n\n**Quantum readiness** means having a way to upgrade, move funds safely, and recover if something breaks. The most useful signs of progress are things people can repeat and check, such as restoring a backup on another device or running a public test."
+    ]
+  },
+  {
     "id": "tools",
     "title": "The tools already exist",
     "parts": [

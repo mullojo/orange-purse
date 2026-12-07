@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "Why send a whole record for a profile picture?",
+    "parts": [
+      "Opening a profile usually takes only a name and a picture. Sending someone’s encrypted contacts or date of birth along with those fields still wastes bandwidth and exposes information about what the system stores. The proposed design keeps those details separate and checks permission before fetching them.\n\n**GraphQL** lets an app list the exact fields it wants. A **Satellite** is a service that stores or serves data for a person or project. The same approach can give a wallet a short payment history and fetch the proof only when someone opens a receipt."
+    ]
+  },
+  {
     "id": "minimum-disclosure",
     "title": "Encryption and selective delivery do different jobs",
     "parts": [

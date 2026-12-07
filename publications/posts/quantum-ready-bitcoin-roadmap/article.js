@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "What can a wallet change today?",
+    "parts": [
+      "A Bitcoin wallet can change how it handles addresses, keys, and backups today. It takes a network-wide change to accept a new kind of signature. This roadmap separates those jobs so a wallet team can make progress without waiting for Bitcoin to change.\n\nA **private key** is the secret that lets a wallet approve a payment. A **digital signature** is the proof Bitcoin checks. **Post-quantum cryptography** is designed to keep that kind of proof secure against known attacks from a sufficiently capable quantum computer."
+    ]
+  },
+  {
     "id": "bitcoin",
     "title": "Give Bitcoin and its wallets separate upgrade paths",
     "parts": [

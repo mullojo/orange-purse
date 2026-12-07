@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "What does the wallet prototype already do?",
+    "parts": [
+      "A wallet can look simple while making important choices about where change goes and how backups work. This review walks through what the Basic Orange Purse prototype does in those moments and what still needs a hands-on demonstration.\n\n**Testnet4** is a Bitcoin practice network where software can be tested with no real funds. A **sibling output** is another piece of Bitcoin controlled by the same key. Spending those pieces together and sending change to a fresh address is one behavior the team can check in a public test."
+    ]
+  },
+  {
     "id": "baseline",
     "title": "A baseline for the Testnet4 prototype",
     "parts": [

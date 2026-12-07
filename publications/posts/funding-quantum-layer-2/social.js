@@ -3,12 +3,12 @@ window.publicationSocial = {
   "theme": "funding",
   "cards": [
     {
-      "topic": "What to fund",
+      "topic": "Funding public Bitcoin research",
       "title": [
         "Back work others",
         "can reuse."
       ],
-      "detail": "A strong proposal names a public deliverable, shows how to test it, and makes independent review possible.",
+      "detail": "An open-source grant can pay for wallet migration tools, shared security tests, or a public demonstration that other teams can run.",
       "diagram": {
         "type": "matrix",
         "items": [
@@ -34,10 +34,10 @@ window.publicationSocial = {
     {
       "topic": "A $1M planning scenario",
       "title": [
-        "Where would",
+        "Where could",
         "$1 million go?"
       ],
-      "detail": "The illustrative budget divides the work into maintainable projects with explicit costs.",
+      "detail": "This proposed budget funds wallet work, the Orange Grid payment network, shared tools, and outside security review.",
       "diagram": {
         "type": "bars",
         "items": [
@@ -65,12 +65,12 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Applying for support",
+      "topic": "Applying for open-source grants",
       "title": [
         "Make a grant",
         "easy to evaluate."
       ],
-      "detail": "Ask for support of one milestone that matches the program. Show how success can be checked and shared.",
+      "detail": "Ask for funding for one result someone can check, such as a public test showing that a wallet recovers after a device is lost.",
       "diagram": {
         "type": "flow",
         "items": [

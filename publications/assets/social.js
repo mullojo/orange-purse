@@ -150,7 +150,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       return items.map(([name, detail], i) => {
         const x = 37 + i * 294;
         return box(x, 93, 257, 264) +
-          (icon(icons[i], x + 22, 120, 43) ||
+          (icon(icons[i], x + 22, 120, 36) ||
             text([String(i + 1).padStart(2, '0')], x + 22, 149, { size: 24, fill: accent, spacing: 2 })) +
           label(name, x + 22, 207, 213) + supporting(detail, x + 22, 259, 213) +
           (i < items.length - 1 ? path(`M${x + 264} 226h23m-8-8 8 8-8 8`) : '');
@@ -159,8 +159,8 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
     compare(items, icons) {
       return items.map(([name, value, detail], i) => {
         const x = 44 + 444 * i;
-        const badge = icon(icons[i], x + 29, 105, 34);
-        const inset = badge ? 76 : 28;
+        const badge = icon(icons[i], x + 29, 106, 30);
+        const inset = badge ? 80 : 28;
         return box(x, 75, 400, 294, 21) + badge +
           label(name, x + inset, 132, 372 - inset) +
           text([value], x + 28, 226, { size: fit([value], 345, 77, 800), weight: 800, fill: accent, spacing: -1 }) +
@@ -172,9 +172,9 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
         const x = 44 + 444 * (i % 2);
         const y = 53 + 174 * Math.floor(i / 2);
         return box(x, y, 400, 156) +
-          (icon(icons[i], x + 22, y + 33, 28) ||
+          (icon(icons[i], x + 24, y + 33, 26) ||
             `<circle cx="${x + 33}" cy="${y + 48}" r="8" fill="${accent}"/>`) +
-          label(name, x + 56, y + 58, 320) + supporting(detail, x + 26, y + 103, 347);
+          label(name, x + 68, y + 58, 302) + supporting(detail, x + 26, y + 103, 347);
       }).join('');
     },
     bars(items) {
@@ -193,7 +193,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
     focus([value, title, first, second], icons) {
       return `<circle cx="252" cy="225" r="157" fill="url(#glass)" stroke="${accent}" stroke-width="3"/>
         <circle cx="252" cy="225" r="137" fill="none" stroke="${accent}" stroke-opacity=".44" stroke-dasharray="6 9"/>` +
-        icon(icons[0], 228, 122, 48) +
+        icon(icons[0], 231, 116, 42) +
         text([value], 252, 246, { size: fit([value], 254, 90, 800), weight: 800, anchor: 'middle', fill: accent, spacing: -2 }) +
         label(title, 473, 153, 390) +
         path('M472 178h350', .4) +
@@ -236,13 +236,18 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       <defs>
         <linearGradient id="background" x2="0" y2="1"><stop stop-color="${background}"/><stop offset="1" stop-color="${gradient}"/></linearGradient>
         <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="${glow}" stop-opacity=".25"/><stop offset="1" stop-color="${accent}" stop-opacity=".035"/></linearGradient>
+        <linearGradient id="orange-mark" x2=".8" y2="1"><stop stop-color="#ffb765"/><stop offset="1" stop-color="#f47730"/></linearGradient>
         <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="${accent}" opacity=".2"/></pattern>
       </defs>
       <rect width="${width}" height="${height}" fill="url(#background)"/>
       <g font-family="${font}" color="${accent}">
-        <circle cx="84" cy="84" r="17" fill="${accent}"/>
-        <path d="M77 85c6 0 13-6 16-12-8 0-13 5-16 12Z" fill="${background}"/>
-        ${text(['PURSE LAB'], 114, 93, { size: 23, spacing: 4 })}
+        <g class="purse-orange-mark" transform="translate(67 61)" aria-hidden="true">
+          <path d="M19 14c8-7 21 0 21 12 0 11-8 18-19 18S2 37 2 26c0-12 10-19 17-12Z" fill="url(#orange-mark)"/>
+          <path d="M20 14 18 7" fill="none" stroke="#824616" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M20 11C23 3 30 0 39 2c-3 8-9 12-19 9Z" fill="#6b9b44"/>
+          <path d="M9 24c0-3 2-6 5-8" fill="none" stroke="#ffdd9a" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+        ${text(['PURSE LAB'], 123, 93, { size: 23, spacing: 4 })}
         ${text([position + ' / ' + String(cards.length).padStart(2, '0')], 1004, 92, { size: 22, fill: muted, anchor: 'end' })}
         ${path('M72 121h936', .36)}
         <g class="poster-topic">${text(topic, 72, topicY, { size: topicSize, spacing: 3, fill: accent })}</g>
@@ -255,7 +260,6 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
         </g>
         ${path('M72 1224h936', .36)}
         ${text(['ORANGE PURSE'], 72, 1274, { size: 23, spacing: 1 })}
-        ${credit ? text(['ICONS BY LUCIDE'], 540, 1274, { size: 18, fill: muted, anchor: 'middle' }) : ''}
         ${text(['mullojo.github.io/orange-purse'], 1008, 1274, { size: 22, fill: muted, anchor: 'end' })}
       </g>
     </svg>`;

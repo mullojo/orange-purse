@@ -3,27 +3,27 @@ window.publicationSocial = {
   "theme": "baseline",
   "cards": [
     {
-      "topic": "Exposure-aware selection",
+      "topic": "Safer Bitcoin change",
       "title": [
-        "Spend siblings.",
-        "Retire the key."
+        "Spend coins that",
+        "share a key together."
       ],
-      "detail": "The prototype groups known outputs by signing key. Spending them together avoids leaving a known sibling funded under the revealed key.",
+      "detail": "Spending one coin can reveal its public key. The test wallet groups coins that share a key and sends any change to a fresh address.",
       "diagram": {
         "type": "illustration",
         "items": [
           "keys",
-          "Retired key → fresh change key"
+          "Old key retired. Change gets a new key."
         ]
       }
     },
     {
-      "topic": "Encrypted wallet storage",
+      "topic": "Getting back into a wallet",
       "title": [
-        "Two routes",
-        "back to the vault."
+        "Two ways back",
+        "into the vault."
       ],
-      "detail": "The passkey and recovery passphrase can each unwrap the same vault key. Rehearse recovery on a separate device.",
+      "detail": "Open the encrypted wallet with a passkey or a recovery passphrase. Practice the recovery route on another device before you need it.",
       "diagram": {
         "type": "illustration",
         "items": [
@@ -33,26 +33,26 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "From code to evidence",
+      "topic": "A public wallet test",
       "title": [
         "Show what recovery",
         "looks like."
       ],
-      "detail": "Phase 1 validation calls for a public Testnet4 rehearsal with receipts, fresh change, and proof that backup recovery works.",
+      "detail": "Testnet4 is a practice Bitcoin network. Use it to show that a wallet can receive, pay, use fresh change, and recover from a backup.",
       "diagram": {
         "type": "matrix",
         "items": [
           [
             "Receive",
-            "Use a fresh address"
+            "Create a fresh address"
           ],
           [
             "Spend",
-            "Verify sibling selection"
+            "Group coins by key"
           ],
           [
             "Retire",
-            "Track disclosed keys"
+            "Stop reusing the old key"
           ],
           [
             "Restore",

@@ -1,5 +1,12 @@
 window.publicationArticle = [
   {
+    "id": "start-here",
+    "title": "Why ask for two kinds of approval?",
+    "parts": [
+      "Think of a payment that needs two separate approvals. If one approval method becomes easy to forge, the other can still protect the payment when the system checks both. That is the idea behind combining today’s cryptography with a quantum-resistant method.\n\nA **hybrid signature policy** combines two methods of verifying approval. A **vault** is a wallet design that adds rules for withdrawals and recovery. A waiting period only helps if the part of the system that actually controls the money enforces it."
+    ]
+  },
+  {
     "id": "two-approvals",
     "title": "Give the second signature real authority",
     "parts": [

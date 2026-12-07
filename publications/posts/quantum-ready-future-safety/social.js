@@ -3,12 +3,12 @@ window.publicationSocial = {
   "theme": "future",
   "cards": [
     {
-      "topic": "Five reasons for optimism",
+      "topic": "Quantum preparedness",
       "title": [
-        "What progress",
-        "can look like."
+        "What progress can",
+        "you see today?"
       ],
-      "detail": "Confidence comes from observing useful work. Try a wallet, inspect the code, and look for tests other teams can reproduce.",
+      "detail": "Look for wallet backups you can restore, code other teams can inspect, and test results they can reproduce. These are concrete signs of preparation.",
       "diagram": {
         "type": "matrix",
         "items": [
@@ -37,7 +37,7 @@ window.publicationSocial = {
         "Make the transition",
         "manageable."
       ],
-      "detail": "A phased roadmap gives teams room to validate today’s protections while planning for changes that need new protocol support.",
+      "detail": "Wallets can reduce key exposure now, move to new security methods as standards and networks support them, and keep rehearsing recovery.",
       "diagram": {
         "type": "flow",
         "items": [
@@ -62,12 +62,12 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Independent protection",
+      "topic": "Wallet protection in layers",
       "title": [
-        "Build with layers",
+        "Build protections",
         "you can test."
       ],
-      "detail": "Local custody, upgradeable cryptography, and independent recovery each address a different kind of failure.",
+      "detail": "Keep signing keys on your device, make room for cryptography upgrades, and test a separate way back in. Each protects against a different failure.",
       "diagram": {
         "type": "compare",
         "items": [
