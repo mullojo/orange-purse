@@ -72,6 +72,17 @@
 .playground-demo fieldset { margin: .85rem 0; padding: 0; border: 0; }
 .playground-demo legend { margin-bottom: .35rem; font-weight: 650; }
 .playground-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.playground-demo fieldset .playground-options { gap: .25rem 1rem; margin: .1rem 0 0; }
+.playground-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: 0;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.playground-options input[type="radio"] { flex: none; margin: 0; }
 .playground-options button {
   min-height: 38px; padding: .35rem .7rem; border: 1px solid var(--orange-line); border-radius: 8px;
   color: var(--accent); background: var(--paper); font-weight: 650;
