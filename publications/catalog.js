@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "post-quantum-playground",
+    title: "Orange Purse Post-Quantum Playground",
+    date: "2026-12-06",
+    description: "A plan for a local cryptography lab. Compare signatures, explore Merkle proofs, and see what raw bytes mean for storage.",
+    image: "assets/covers/post-quantum-playground.jpg",
+    topics: ["Post-quantum cryptography", "Quantum resilience", "Layer 2"]
+  },
+  {
     slug: "quantum-resilient-key-pools",
     title: "Quantum-Resilient Key Pools",
     date: "2026-12-06",

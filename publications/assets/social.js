@@ -17,11 +17,18 @@
     crypto: ['#fff5f4', '#f5e1ea', '#41263d', '#62445a', '#8a3767', '#ed9cbf'],
     baseline: ['#f5f8fa', '#dce8ee', '#172f3d', '#354d59', '#9a371b', '#f4a063'],
     future: ['#fff8e9', '#f7e7c9', '#23352b', '#445349', '#a13c1c', '#ffac68'],
+    playground: ['#fff6f3', '#efe1f2', '#39263e', '#59435c', '#873b64', '#e98da6'],
     keyPools: ['#f6f6fa', '#e7edf3', '#212e3b', '#425464', '#974321', '#f4a878'],
     wallets: ['#fff8ec', '#f5e3d6', '#382822', '#5d473c', '#9b3c21', '#efaa79']
   };
   const [background, gradient, ink, muted, accent, glow] = themes[themeName] || themes.roadmap;
   const editorialStyles = {
+    playground: {
+      footer: 'ORANGE PURSE POST-QUANTUM PLAYGROUND',
+      cover: ['#302139', '#573956', '#fff4e9', '#f2e0ef', '#ffbc91'],
+      rows: ['#fffafd', '#f5dce6', '#a77d96'],
+      tiles: ['#fff7ee', '#f3eefb', '#f6dfc9', '#e7ddf4', '#a77d96', '#655088']
+    },
     keyPools: {
       footer: 'QUANTUM-RESILIENT KEY POOLS',
       cover: ['#17283c', '#2f475d', '#fff5e9', '#deebf2', '#ffb783'],

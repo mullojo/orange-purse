@@ -1,0 +1,36 @@
+.playbook-diagram-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.playbook-diagram img, .playbook-chart img { width: 100%; max-width: 640px; height: auto; margin: .6rem auto; display: block; }
+.playbook-diagram h4 { margin: 0 0 .6rem; }
+.playbook-catalog > div > div { padding-block: .65rem; }
+.playbook-catalog > div > div > p { margin: .25rem 0; }
+.playground-code summary { cursor: pointer; padding: .45rem 0; color: var(--accent); font-weight: 650; }
+.playground-demo h3 { margin-top: 0; }
+.playground-demo fieldset { margin: .85rem 0; padding: 0; border: 0; }
+.playground-demo legend { margin-bottom: .35rem; font-weight: 650; }
+.playground-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.playground-options button {
+  min-height: 38px; padding: .35rem .7rem; border: 1px solid var(--orange-line); border-radius: 8px;
+  color: var(--accent); background: var(--paper); font-weight: 650;
+}
+.playground-options button[aria-pressed="true"] { color: white; border-color: var(--accent); background: var(--accent); }
+.playground-field { display: grid; gap: .25rem; max-width: 24rem; margin-bottom: .75rem; font-weight: 650; }
+.playground-field :is(select,input) {
+  min-width: 0; min-height: 44px; padding: .4rem .65rem; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--orange-line); border-radius: 8px; font: inherit; font-weight: 400;
+}
+.playground-tree { display: block; width: 100%; height: auto; max-width: 590px; margin: .9rem auto; }
+.playground-tree path { fill: none; stroke: #b3a2a5; }
+.playground-tree rect { fill: var(--paper); stroke: #b3a2a5; }
+.playground-tree .sibling rect { fill: #fff0df; stroke: #bd6139; stroke-width: 2; }
+.playground-tree .selected rect { fill: #e9e5fa; stroke: #684e9a; stroke-width: 2; }
+.playground-tree text { font: 650 13px var(--sans); fill: var(--ink); text-anchor: middle; }
+.playground-switches label { display: flex; align-items: center; gap: .55rem; margin: .4rem 0; }
+.playground-switches input { accent-color: var(--accent); }
+.playground-verdict { padding: .7rem .9rem; border-radius: 8px; background: #e4f3ea; color: #20563d; }
+.playground-verdict.rejected { background: #fff0e4; color: #7f2e15; }
+.playground-verdict strong { display: block; }
+@media (max-width: 620px) { .playbook-diagram-pair { grid-template-columns: minmax(0, 1fr); } }
