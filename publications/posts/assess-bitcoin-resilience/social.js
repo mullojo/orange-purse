@@ -3,47 +3,69 @@ window.publicationSocial = {
   "theme": "resilience",
   "cards": [
     {
-      "topic": "Bitcoin key exposure",
+      "topic": "Assess Bitcoin resilience",
       "title": [
-        "When does a",
+        "When does your",
         "key become visible?"
       ],
-      "detail": "Spending can reveal the public key that Bitcoin uses to check signatures. Some address types reveal a public key while the funds are still sitting there.",
+      "detail": "Some Bitcoin outputs publish a public key up front. Others can keep it hidden until spending reveals it.",
       "diagram": {
-        "type": "compare",
-        "items": [
-          [
-            "Taproot",
-            "Key visible",
-            "The output commits to a tweaked public key."
-          ],
-          [
-            "Fresh script-hash address",
-            "Script hidden",
-            "Bitcoin records a fingerprint of the spending rules."
-          ]
+        "type": "orbit",
+        "items": [],
+        "icons": [
+          "Search",
+          "EyeOff",
+          "KeyRound"
         ]
       }
     },
     {
-      "topic": "Bitcoin wallet recovery",
+      "topic": "Address reuse",
       "title": [
-        "Plan for a lost",
-        "signing device."
+        "One spend can",
+        "expose the rest."
       ],
-      "detail": "A wallet can require two devices to sign a spend. If it accepts any two of three devices, the owner can still pay after losing one.",
+      "detail": "If two payments share an address, spending one can reveal the public key controlling the other.",
       "diagram": {
-        "type": "compare",
+        "type": "sequence",
         "items": [
           [
-            "2-of-2",
-            "0 keys",
-            "Can be lost while retaining access."
+            "Receive twice",
+            "Two deposits use one address."
           ],
           [
-            "2-of-3",
-            "1 key",
-            "Can be lost while retaining access."
+            "Spend one",
+            "The spend can reveal the public key."
+          ],
+          [
+            "Check the rest",
+            "The other deposit still uses that key."
+          ]
+        ],
+        "icons": [
+          "Inbox",
+          "Send",
+          "Eye"
+        ]
+      }
+    },
+    {
+      "topic": "Independent multisig",
+      "title": [
+        "Plan for a",
+        "missing signer."
+      ],
+      "detail": "Separate signing roots, devices, and backups so one failure is less likely to affect multiple signers.",
+      "diagram": {
+        "type": "tiles",
+        "items": [
+          [
+            "2 of 2",
+            "Both signers are required. Losing one can lock the funds."
+          ],
+          [
+            "2 of 3",
+            "Two signatures can still authorize after one loss."
           ]
         ],
         "icons": [
@@ -53,30 +75,62 @@ window.publicationSocial = {
       }
     },
     {
-      "topic": "Bitcoin exposure model",
+      "topic": "Exposure and custody",
       "title": [
-        "What if wallets",
-        "stop reusing keys?"
+        "Look past the",
+        "wallet label."
       ],
-      "detail": "This model estimates how much Bitcoin would still sit under visible public keys after wallets fix practices such as address reuse.",
+      "detail": "An exposure estimate is only as good as its evidence. Look at the actual output type and how the keys are used.",
       "diagram": {
-        "type": "bars",
+        "type": "rows",
         "items": [
           [
-            "Exposure before changes",
-            35.4,
-            "35.4%"
+            "Output type",
+            "Check what it publishes before spending."
           ],
           [
-            "Fix 75% of avoidable exposure",
-            16.05,
-            "16.1%"
+            "Key reuse",
+            "Check what remains under a revealed key."
           ],
           [
-            "Fix all modeled avoidable exposure",
-            9.6,
-            "9.6%"
+            "Custody",
+            "Check how signing authority is shared."
           ]
+        ],
+        "icons": [
+          "FileSearch",
+          "Repeat2",
+          "Network"
+        ]
+      }
+    },
+    {
+      "topic": "What wallets can do now",
+      "title": [
+        "Give keys a",
+        "fresh start."
+      ],
+      "detail": "Wallets can reduce avoidable exposure today by using fresh addresses and tracking what happens to old keys.",
+      "diagram": {
+        "type": "sequence",
+        "items": [
+          [
+            "Receive fresh",
+            "Issue a new address for payments."
+          ],
+          [
+            "Group spends",
+            "Spend known funds that share a key."
+          ],
+          [
+            "Track old keys",
+            "Watch retired addresses for late deposits."
+          ]
+        ],
+        "icons": [
+          "QrCode",
+          "Layers3",
+          "ListChecks"
         ]
       }
     }

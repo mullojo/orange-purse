@@ -3,77 +3,134 @@ window.publicationSocial = {
   "theme": "grid",
   "cards": [
     {
-      "topic": "How a Grid payment works",
+      "topic": "Orange Grid · Layer 2 design",
       "title": [
-        "Three messages.",
-        "One receipt."
+        "Make payments.",
+        "Settle in batches."
       ],
-      "detail": "Orange Grid is a proposed Bitcoin payment network. The sender offers a payment, the receiver claims it, and the sender confirms the claim.",
+      "detail": "Orange Grid proposes browser-local payments with independent witnesses and a bridge for deposits and withdrawals.",
       "diagram": {
-        "type": "flow",
+        "type": "pathway",
+        "items": [],
+        "icons": [
+          "Wallet",
+          "Network",
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "topic": "A portable payment receipt",
+      "title": [
+        "Three records",
+        "tell the story."
+      ],
+      "detail": "Each record links to the one before it. Together they show what the payer offered and what the recipient accepted.",
+      "diagram": {
+        "type": "sequence",
         "items": [
           [
             "Offer",
-            "Sender proposes"
+            "Payer names the amount and recipient."
           ],
           [
             "Claim",
-            "Receiver accepts"
+            "Recipient accepts that offer."
           ],
           [
             "Confirm",
-            "Sender confirms"
+            "Payer signs the matching claim."
           ]
         ],
         "icons": [
           "Send",
-          "HandCoins",
-          "BadgeCheck"
+          "Inbox",
+          "FileCheck"
         ]
       }
     },
     {
-      "topic": "Preventing duplicate payments",
+      "topic": "Witness finality",
       "title": [
-        "What decides which",
-        "payment goes through?"
+        "Who decides",
+        "which spend counts?"
       ],
-      "detail": "If two payments try to spend the same funds, independent participants agree which one counts. In this proposal, five out of seven must agree.",
+      "detail": "Witnesses check that funds are unspent and agree on one result when competing payments try to use the same funds.",
       "diagram": {
-        "type": "focus",
+        "type": "tiles",
         "items": [
-          "5 of 7",
-          "Proposed agreement rule",
-          "Five participants agree on one spend.",
-          "Peers can check the signed decision."
+          [
+            "Check the spend",
+            "Verify who signed and which funds it uses."
+          ],
+          [
+            "Agree on one result",
+            "Issue a receipt for the accepted spend."
+          ]
         ],
         "icons": [
-          "Network"
+          "ListChecks",
+          "ShieldCheck"
         ]
       }
     },
     {
-      "topic": "How Orange Grid uses Bitcoin",
+      "topic": "Deposits and withdrawals",
       "title": [
-        "1,000 payments.",
-        "Two entries on Bitcoin?"
+        "Batch settlement",
+        "on Bitcoin."
       ],
-      "detail": "In this simplified example, people make 1,000 payments on Orange Grid. Bitcoin records the initial deposit and the final withdrawal.",
+      "detail": "The proposed bridge lets payments circulate on the Grid while Bitcoin handles deposits and batched withdrawals.",
       "diagram": {
-        "type": "flow",
+        "type": "rows",
         "items": [
           [
             "Deposit",
-            "Bitcoin layer"
+            "Credit Grid funds after Bitcoin confirmation."
           ],
           [
-            "Pay × 1,000",
-            "Orange Grid"
+            "Pay on the Grid",
+            "Use receipts and witness finality."
           ],
           [
             "Redeem",
-            "Bitcoin layer"
+            "Batch withdrawals under the reserve policy."
           ]
+        ],
+        "icons": [
+          "ArrowDownToLine",
+          "Repeat2",
+          "Layers3"
+        ]
+      }
+    },
+    {
+      "topic": "The first prototype",
+      "title": [
+        "Start small.",
+        "Test the hard part."
+      ],
+      "detail": "Use simulated payments to see how independent witnesses handle conflicting spends, then test the bridge on Testnet4.",
+      "diagram": {
+        "type": "sequence",
+        "items": [
+          [
+            "Sign",
+            "Use a browser-local wallet."
+          ],
+          [
+            "Disagree",
+            "Try two competing spends."
+          ],
+          [
+            "Settle",
+            "Test deposits and exits."
+          ]
+        ],
+        "icons": [
+          "Wallet",
+          "Split",
+          "FlaskConical"
         ]
       }
     }

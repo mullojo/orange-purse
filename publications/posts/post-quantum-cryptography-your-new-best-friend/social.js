@@ -3,87 +3,129 @@ window.publicationSocial = {
   "theme": "crypto",
   "cards": [
     {
-      "topic": "Quantum-resistant security tools",
+      "topic": "Post-quantum cryptography",
       "title": [
-        "Match the tool",
-        "to the job."
+        "Meet your new",
+        "security toolkit."
       ],
-      "detail": "Cryptography helps devices agree on a secret, prove who approved something, or keep a record private. Each tool has a different job.",
+      "detail": "Private connections and verified approvals need different tools. Post-quantum standards give builders options for both.",
       "diagram": {
-        "type": "matrix",
+        "type": "orbit",
+        "items": [],
+        "icons": [
+          "ShieldCheck",
+          "LockKeyhole",
+          "Signature"
+        ]
+      }
+    },
+    {
+      "topic": "Start with the right primitive",
+      "title": [
+        "Give each tool",
+        "one clear job."
+      ],
+      "detail": "A shared secret helps two devices communicate privately. A digital signature lets others verify an approval.",
+      "diagram": {
+        "type": "rows",
         "items": [
           [
             "ML-KEM",
-            "Establish a shared key"
+            "Establish a shared secret."
           ],
           [
             "ML-DSA",
-            "Sign and verify records"
+            "Sign with a lattice-based scheme."
           ],
           [
             "SLH-DSA",
-            "Hash-based signatures"
-          ],
-          [
-            "XChaCha20-Poly1305",
-            "Encrypt local data"
+            "Sign with a hash-based scheme."
           ]
         ],
         "icons": [
           "KeyRound",
           "Signature",
-          "Fingerprint",
-          "LockKeyhole"
+          "Fingerprint"
         ]
       }
     },
     {
-      "topic": "Digital signature sizes",
+      "topic": "Orange Purse and Orange Grid",
       "title": [
-        "How much space",
-        "does a signature use?"
+        "Start where you",
+        "can set the rules."
       ],
-      "detail": "A digital signature is a small proof of who approved a record. Newer quantum-resistant methods can produce bigger proofs, which wallets need to store and send.",
+      "detail": "Wallet apps and payment systems can adopt new checks in their own workflows. Bitcoin sets the rules for its base layer.",
       "diagram": {
-        "type": "bars",
+        "type": "tiles",
         "items": [
           [
-            "Ed25519",
-            64,
-            "64 B"
+            "Orange Purse",
+            "Strengthen local storage and recovery."
           ],
           [
-            "ML-DSA-44",
-            2420,
-            "2,420 B"
-          ],
-          [
-            "ML-DSA-65",
-            3309,
-            "3,309 B"
-          ],
-          [
-            "SLH-DSA-128s",
-            7856,
-            "7,856 B"
+            "Orange Grid",
+            "Design transfers around new signatures."
           ]
+        ],
+        "icons": [
+          "Wallet",
+          "Network"
         ]
       }
     },
     {
-      "topic": "Storage for Orange Grid",
+      "topic": "Signature storage",
       "title": [
-        "What would a day",
-        "of signatures take?"
+        "Bigger proofs.",
+        "Smaller receipts."
       ],
-      "detail": "At 100,000 payments a day, saving three ML-DSA-65 signatures per payment would use about 1 GB daily, before any other payment data.",
+      "detail": "The article models nearly 1 GB a day for signatures alone at 100,000 transfers and three ML-DSA-65 signatures each.",
       "diagram": {
-        "type": "focus",
+        "type": "tiles",
         "items": [
-          "0.99 GB",
-          "Illustrative daily total",
-          "Three signatures per transaction.",
-          "Keys and other payloads are separate."
+          [
+            "Keep lists light",
+            "Show amount, time, and status first."
+          ],
+          [
+            "Fetch full proof",
+            "Load signed evidence on demand."
+          ]
+        ],
+        "icons": [
+          "List",
+          "FileCheck"
+        ]
+      }
+    },
+    {
+      "topic": "From standards to software",
+      "title": [
+        "Make the next",
+        "upgrade easier."
+      ],
+      "detail": "Give each version of the cryptography profile a name so implementations can agree on what they are using.",
+      "diagram": {
+        "type": "sequence",
+        "items": [
+          [
+            "Version",
+            "Name the algorithms."
+          ],
+          [
+            "Test",
+            "Use official test vectors."
+          ],
+          [
+            "Verify",
+            "Check that implementations agree."
+          ]
+        ],
+        "icons": [
+          "Tags",
+          "TestTube",
+          "ShieldCheck"
         ]
       }
     }

@@ -3,85 +3,134 @@ window.publicationSocial = {
   "theme": "roadmap",
   "cards": [
     {
-      "topic": "Preparing Bitcoin wallets",
+      "topic": "Quantum Ready Bitcoin Roadmap",
       "title": [
-        "Wallets can",
-        "prepare now."
+        "One future.",
+        "Two upgrade paths."
       ],
-      "detail": "A wallet can use a fresh address for each payment today. Changing the kinds of signatures Bitcoin accepts takes a network-wide upgrade.",
+      "detail": "Wallets can improve addresses, keys, and backups now. Bitcoin needs network-wide adoption to verify new kinds of signatures.",
       "diagram": {
-        "type": "flow",
-        "items": [
-          [
-            "Wallet",
-            "Use fresh keys"
-          ],
-          [
-            "Protocol",
-            "Test proposals"
-          ],
-          [
-            "Migration",
-            "Move funds safely"
-          ]
+        "type": "pathway",
+        "items": [],
+        "icons": [
+          "Wallet",
+          "Milestone",
+          "Bitcoin"
         ]
       }
     },
     {
-      "topic": "Wallet backups",
+      "topic": "Where upgrades happen",
       "title": [
-        "What do 24 words",
-        "actually buy?"
+        "Build now.",
+        "Prepare to migrate."
       ],
-      "detail": "The words encode the secret that restores a wallet. A longer random backup is harder to guess. Bitcoin still checks the same kind of signature.",
+      "detail": "The roadmap gives wallet teams work they can test today and tracks the protocol research needed for future Bitcoin spending.",
       "diagram": {
-        "type": "compare",
+        "type": "tiles",
         "items": [
           [
-            "12 backup words",
-            "128 bits",
-            "Randomness in the backup"
+            "Wallets today",
+            "Use fresh addresses and test restores."
           ],
           [
-            "24 backup words",
-            "256 bits",
-            "Randomness in the backup"
-          ]
-        ]
-      }
-    },
-    {
-      "topic": "Orange Frame collaboration",
-      "title": [
-        "One security toolkit.",
-        "Four projects."
-      ],
-      "detail": "Orange Frame brings together identity, contribution records, payments, and discussion. Shared tools help all four projects upgrade as standards change.",
-      "diagram": {
-        "type": "matrix",
-        "items": [
-          [
-            "People",
-            "Rotate identity keys"
-          ],
-          [
-            "Value Blocks",
-            "Verify contributions"
-          ],
-          [
-            "Orange Purse",
-            "Hold and send Bitcoin"
-          ],
-          [
-            "Bubbles chat",
-            "Encrypt discussions"
+            "Bitcoin proposals",
+            "Explore key concealment and new signatures."
           ]
         ],
         "icons": [
-          "Fingerprint",
-          "Blocks",
-          "WalletCards",
-          "MessagesSquare"
+          "Wallet",
+          "Network"
+        ]
+      }
+    },
+    {
+      "topic": "A shared crypto profile",
+      "title": [
+        "Make upgrades",
+        "explicit."
+      ],
+      "detail": "Version the toolkit so a signing upgrade can be tested without unexpectedly changing how old backups are unlocked.",
+      "diagram": {
+        "type": "rows",
+        "items": [
+          [
+            "Identify the version",
+            "Name each algorithm and its purpose."
+          ],
+          [
+            "Separate the jobs",
+            "Keep signing and recovery distinct."
+          ],
+          [
+            "Verify interoperability",
+            "Run shared test vectors before deployment."
+          ]
+        ],
+        "icons": [
+          "Tags",
+          "KeyRound",
+          "TestTube"
+        ]
+      }
+    },
+    {
+      "topic": "Upgrade the systems separately",
+      "title": [
+        "Keep each layer",
+        "ready to evolve."
+      ],
+      "detail": "Orange Purse, Orange Grid, and New Web can share tools while setting their own authorization and recovery rules.",
+      "diagram": {
+        "type": "rows",
+        "items": [
+          [
+            "Orange Purse",
+            "Test migration from older wallet backups."
+          ],
+          [
+            "Orange Grid",
+            "Upgrade payment authorization and peer sessions."
+          ],
+          [
+            "New Web",
+            "Keep identities stable while keys rotate."
+          ]
+        ],
+        "icons": [
+          "Wallet",
+          "Network",
+          "Globe"
+        ]
+      }
+    },
+    {
+      "topic": "A public starting point",
+      "title": [
+        "Prove the",
+        "migration path."
+      ],
+      "detail": "Use the original Orange Purse prototype to check that users can keep access as vault and wallet profiles evolve.",
+      "diagram": {
+        "type": "sequence",
+        "items": [
+          [
+            "Export",
+            "Save a recovery backup."
+          ],
+          [
+            "Restore",
+            "Check old and new backup formats."
+          ],
+          [
+            "Publish",
+            "Share tests others can repeat."
+          ]
+        ],
+        "icons": [
+          "Archive",
+          "RotateCcw",
+          "BookOpenCheck"
         ]
       }
     }

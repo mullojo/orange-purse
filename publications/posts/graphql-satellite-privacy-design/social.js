@@ -3,85 +3,129 @@ window.publicationSocial = {
   "theme": "privacy",
   "cards": [
     {
-      "topic": "Personal data privacy",
+      "topic": "GraphQL Satellite privacy",
       "title": [
-        "What should a",
-        "profile card fetch?"
+        "Ask for less.",
+        "Share less."
       ],
-      "detail": "A profile card needs a name and photo. Leave private fields in storage unless a person asks for them and has permission to see them.",
+      "detail": "A profile preview needs a name and avatar. A Satellite can send those fields while keeping private details separate.",
       "diagram": {
-        "type": "matrix",
-        "items": [
-          [
-            "Display name",
-            "Requested"
-          ],
-          [
-            "Avatar",
-            "Requested"
-          ],
-          [
-            "Birth data",
-            "Separate permission"
-          ],
-          [
-            "Private contacts",
-            "Separate permission"
-          ]
-        ],
+        "type": "orbit",
+        "items": [],
         "icons": [
-          "ContactRound",
+          "Satellite",
           "Image",
-          "CalendarDays",
           "LockKeyhole"
         ]
       }
     },
     {
-      "topic": "Requesting only the data needed",
+      "topic": "Field-level authorization",
       "title": [
-        "Ask for just",
-        "the fields you need."
+        "Check permission",
+        "before fetching."
       ],
-      "detail": "GraphQL lets an app name the fields it wants. A small service can check permission before reading each private field from storage.",
+      "detail": "Give protected fields their own access rules. Apply those rules even when a request renames or nests a field.",
       "diagram": {
-        "type": "flow",
+        "type": "sequence",
         "items": [
           [
-            "Choose",
-            "Name the fields"
+            "Identify",
+            "Authenticate the caller."
           ],
           [
-            "Check",
-            "Verify permission"
+            "Authorize",
+            "Check the grant for the field."
           ],
           [
-            "Read",
-            "Fetch those fields"
+            "Retrieve",
+            "Fetch the permitted data."
           ]
+        ],
+        "icons": [
+          "UserRound",
+          "ShieldCheck",
+          "Database"
         ]
       }
     },
     {
-      "topic": "Payment history privacy",
+      "topic": "Storage layout",
       "title": [
-        "Show the history.",
-        "Load proof on demand."
+        "Smaller replies.",
+        "Fewer reads."
       ],
-      "detail": "A wallet can show the amount and status first, then fetch the signed receipt when someone opens a payment to check it.",
+      "detail": "GraphQL can trim a response. Storing fields separately can also save storage reads when only a few fields are requested.",
       "diagram": {
-        "type": "compare",
+        "type": "tiles",
         "items": [
           [
-            "Payment list",
-            "Summary",
-            "Amount, ID, timestamp, and status."
+            "Whole record",
+            "Load the full object before picking fields."
           ],
           [
-            "Receipt view",
-            "Evidence",
-            "Signed offer, claim, confirmation, and proof."
+            "Separate objects",
+            "Load only the selected parts."
           ]
+        ],
+        "icons": [
+          "FileJson",
+          "Boxes"
+        ]
+      }
+    },
+    {
+      "topic": "Orange Grid receipts",
+      "title": [
+        "Show the summary.",
+        "Fetch proof on tap."
+      ],
+      "detail": "A payment list can stay small while full signed evidence is available when an authorized user opens a receipt.",
+      "diagram": {
+        "type": "tiles",
+        "items": [
+          [
+            "In the list",
+            "Show amount, time, and status."
+          ],
+          [
+            "In the receipt",
+            "Load signatures and verification proof."
+          ]
+        ],
+        "icons": [
+          "List",
+          "FileCheck"
+        ]
+      }
+    },
+    {
+      "topic": "Prototype and measure",
+      "title": [
+        "Measure where",
+        "the savings are."
+      ],
+      "detail": "Compare whole records, filtered replies, and selective reads on the same dataset to see where costs change.",
+      "diagram": {
+        "type": "rows",
+        "items": [
+          [
+            "Network",
+            "Count the bytes sent to the browser."
+          ],
+          [
+            "Storage",
+            "Count the objects read for each request."
+          ],
+          [
+            "Runtime",
+            "Compare latency, CPU, and memory."
+          ]
+        ],
+        "icons": [
+          "ArrowDownUp",
+          "Database",
+          "Timer"
         ]
       }
     }

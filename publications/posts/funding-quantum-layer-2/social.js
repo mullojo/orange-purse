@@ -3,43 +3,61 @@ window.publicationSocial = {
   "theme": "funding",
   "cards": [
     {
-      "topic": "Funding public Bitcoin research",
+      "topic": "Funding quantum Layer 2",
       "title": [
-        "Back work others",
-        "can reuse."
+        "Fund work others",
+        "can build on."
       ],
-      "detail": "An open-source grant can pay for wallet migration tools, shared security tests, or a public demonstration that other teams can run.",
+      "detail": "The proposal makes open-source Bitcoin research tangible through wallet migration tools, shared libraries, and public tests.",
       "diagram": {
-        "type": "matrix",
-        "items": [
-          [
-            "Wallets",
-            "Migration tooling"
-          ],
-          [
-            "Protocols",
-            "Witness prototype"
-          ],
-          [
-            "Libraries",
-            "Public test vectors"
-          ],
-          [
-            "Security",
-            "Independent review"
-          ]
+        "type": "pathway",
+        "items": [],
+        "icons": [
+          "HandCoins",
+          "PackageOpen",
+          "GitBranch"
         ]
       }
     },
     {
-      "topic": "A $1M planning scenario",
+      "topic": "What a grant could build",
+      "title": [
+        "Give every grant",
+        "a concrete result."
+      ],
+      "detail": "A wallet team can reuse migration tools. A protocol team can rerun a test. Give sponsors a result they can inspect.",
+      "diagram": {
+        "type": "rows",
+        "items": [
+          [
+            "Wallet migration",
+            "Publish tooling and a Testnet4 demo."
+          ],
+          [
+            "Orange Grid",
+            "Prototype transfers and independent witnesses."
+          ],
+          [
+            "Shared cryptography",
+            "Release libraries and test vectors."
+          ]
+        ],
+        "icons": [
+          "Wallet",
+          "Network",
+          "ClipboardCheck"
+        ]
+      }
+    },
+    {
+      "topic": "Illustrative budget · USD",
       "title": [
         "Where could",
         "$1 million go?"
       ],
-      "detail": "This proposed budget funds wallet work, the Orange Grid payment network, shared tools, and outside security review.",
+      "detail": "The article’s $1 million planning scenario splits the budget across five workstreams.",
       "diagram": {
-        "type": "bars",
+        "type": "budget",
         "items": [
           [
             "Orange Grid engineering",
@@ -47,44 +65,75 @@ window.publicationSocial = {
             "$300K"
           ],
           [
-            "Wallet and migration",
+            "Orange Purse and migration",
             250,
             "$250K"
           ],
           [
-            "Libraries + Satellites",
-            300,
-            "$300K"
+            "Shared cryptography libraries",
+            150,
+            "$150K"
+          ],
+          [
+            "New Web and Satellites",
+            150,
+            "$150K"
           ],
           [
             "Independent review",
             150,
             "$150K"
           ]
+        ],
+        "icons": []
+      }
+    },
+    {
+      "topic": "Independent verification",
+      "title": [
+        "Budget for",
+        "outside review."
+      ],
+      "detail": "Public code lets others inspect the work. Budget time for reviewers to probe assumptions and teams to reproduce the results.",
+      "diagram": {
+        "type": "tiles",
+        "items": [
+          [
+            "Review the design",
+            "Check the security assumptions."
+          ],
+          [
+            "Reproduce the test",
+            "Share test cases and results."
+          ]
+        ],
+        "icons": [
+          "SearchCheck",
+          "FlaskConical"
         ]
       }
     },
     {
-      "topic": "Applying for open-source grants",
+      "topic": "A focused funding ask",
       "title": [
-        "Make a grant",
-        "easy to evaluate."
+        "Make the next",
+        "milestone clear."
       ],
-      "detail": "Ask for funding for one result someone can check, such as a public test showing that a wallet recovers after a device is lost.",
+      "detail": "Match one sponsor’s goals to a defined budget and a public deliverable, such as a wallet recovery demonstration.",
       "diagram": {
-        "type": "flow",
+        "type": "sequence",
         "items": [
           [
             "Match",
-            "Find the program fit"
+            "Find the program fit."
           ],
           [
             "Scope",
-            "Name one milestone"
+            "Name one testable result."
           ],
           [
             "Publish",
-            "Share results"
+            "Share what others can reuse."
           ]
         ],
         "icons": [

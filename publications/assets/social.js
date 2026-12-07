@@ -8,17 +8,74 @@
   const measure = document.createElement('canvas').getContext('2d');
   // Background, gradient end, headline, body, annotation, diagram glow.
   const themes = {
-    roadmap: ['#fff3df', '#f4c997', '#2b1930', '#593e4b', '#922f0e', '#ffad62'],
-    resilience: ['#192537', '#142e33', '#f1fff4', '#c6e5da', '#9ce5bf', '#358f84'],
-    hybrid: ['#211934', '#442451', '#fff2ff', '#e9cee8', '#efaaf5', '#b867d6'],
-    privacy: ['#eef8f4', '#ccece3', '#113936', '#365551', '#0e6c60', '#75d2b9'],
-    grid: ['#132637', '#133b54', '#f2faff', '#c7e7f6', '#8ee7ff', '#4b9fd7'],
-    funding: ['#352219', '#583224', '#fff5df', '#ffe0b7', '#ffca77', '#dd7f40'],
-    crypto: ['#fff1f2', '#eddaff', '#391a47', '#573e65', '#86156f', '#d68be8'],
-    baseline: ['#332010', '#6d2916', '#fff6e8', '#ffdbbc', '#ffc079', '#ff763d'],
-    future: ['#f6f5dc', '#dcecbb', '#243916', '#465936', '#486823', '#adce6c']
+    roadmap: ['#fff9ed', '#f5e6cb', '#33291f', '#534738', '#9d3d15', '#ffbd70'],
+    resilience: ['#f9f9ed', '#e7ecd5', '#293b24', '#495545', '#486126', '#b8cc83'],
+    hybrid: ['#fbf6ff', '#ebe2f5', '#31223e', '#544763', '#714181', '#c997d9'],
+    privacy: ['#f1fbf8', '#d7eee7', '#113936', '#365551', '#0e6c60', '#75d2b9'],
+    grid: ['#f3f8fe', '#ddebf7', '#192f48', '#40546b', '#305da5', '#7caee9'],
+    funding: ['#fff8ee', '#f5e2cb', '#3f2b20', '#5e493a', '#9b4322', '#f5a469'],
+    crypto: ['#fff5f4', '#f5e1ea', '#41263d', '#62445a', '#8a3767', '#ed9cbf'],
+    baseline: ['#f5f8fa', '#dce8ee', '#172f3d', '#354d59', '#9a371b', '#f4a063'],
+    future: ['#fff8e9', '#f7e7c9', '#23352b', '#445349', '#a13c1c', '#ffac68']
   };
   const [background, gradient, ink, muted, accent, glow] = themes[themeName] || themes.roadmap;
+  const editorialStyles = {
+    future: {
+      footer: 'QUANTUM READY FUTURE SAFETY',
+      cover: ['#143226', '#27513b', '#fff8e7', '#e2ebdc', '#ffc38d'],
+      rows: ['#fffcf4', '#f8e1ce', '#b17450'],
+      tiles: ['#fcf8ee', '#edf2df', '#f8e1ce', '#d8e4c3', '#838451', '#3f613e']
+    },
+    baseline: {
+      footer: 'QUANTUM RESILIENCE BASELINE',
+      cover: ['#102935', '#214455', '#fff7e9', '#d9e8ec', '#ffb580'],
+      rows: ['#fbfdff', '#f9e2d3', '#6d8795'],
+      tiles: ['#fff8ef', '#edf5f8', '#f9e2d3', '#d5e7ef', '#6d8795', '#2a566c']
+    },
+    crypto: {
+      footer: 'POST-QUANTUM CRYPTOGRAPHY',
+      cover: ['#38203d', '#583352', '#fff3f4', '#f2dce8', '#ffb8cf'],
+      rows: ['#fffafb', '#f6dbe7', '#996d87'],
+      tiles: ['#fff6ef', '#f6e9f6', '#f8ddce', '#eddaef', '#996d87', '#764179']
+    },
+    funding: {
+      footer: 'FUNDING QUANTUM LAYER 2',
+      cover: ['#382519', '#684029', '#fff4e1', '#f6e1cc', '#ffbe7c'],
+      rows: ['#fffaf2', '#f7ddc6', '#a57855'],
+      tiles: ['#fff8ea', '#f1ecda', '#f8dfbc', '#e5dec5', '#a57855', '#5e5635']
+    },
+    grid: {
+      footer: 'DESIGN ORANGE GRID LAYER 2',
+      cover: ['#162c48', '#274e74', '#f5f9ff', '#d9e9f7', '#9ecbff'],
+      rows: ['#fcfdff', '#dbe9fa', '#7995b2'],
+      tiles: ['#faf4eb', '#eff6fc', '#f7dfc5', '#d5e7f9', '#7995b2', '#2c5f8f']
+    },
+    privacy: {
+      footer: 'GRAPHQL SATELLITE PRIVACY',
+      cover: ['#123833', '#215b50', '#effbf5', '#d5eee5', '#8ee3c9'],
+      rows: ['#fbfdfa', '#d5eee4', '#6b9d90'],
+      tiles: ['#fff7ed', '#e9f7f1', '#f7e3ce', '#cfece0', '#6b9d90', '#246959']
+    },
+    hybrid: {
+      footer: 'HYBRID POST-QUANTUM CRYPTOGRAPHY',
+      cover: ['#2d2140', '#503962', '#fff6fc', '#eddef5', '#e5b8f2'],
+      rows: ['#fffbfe', '#ebdbf3', '#987aa3'],
+      tiles: ['#fff5ed', '#f5edf9', '#f6dfcd', '#ead9f3', '#987aa3', '#6c4481']
+    },
+    resilience: {
+      footer: 'ASSESS BITCOIN RESILIENCE',
+      cover: ['#263720', '#475838', '#faf9ea', '#e6edd7', '#d3e5a0'],
+      rows: ['#fdfdf6', '#e8eed5', '#8a9c76'],
+      tiles: ['#faf4e9', '#f1f5e8', '#f2e0bd', '#e1ebce', '#8a9c76', '#496338']
+    },
+    roadmap: {
+      footer: 'QUANTUM READY BITCOIN ROADMAP',
+      cover: ['#37271d', '#664838', '#fff7e9', '#f6e7d1', '#ffc387'],
+      rows: ['#fffcf6', '#f8e4cb', '#a18264'],
+      tiles: ['#fff7e9', '#f7eee7', '#fae2bc', '#eddecf', '#a18264', '#79543d']
+    }
+  };
+  const editorialStyle = editorialStyles[themeName];
   const esc = value => String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
   })[char]);
@@ -100,14 +157,14 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
 
-  function icon(name, x, y, size) {
+  function icon(name, x, y, size, stroke = accent) {
     const lucide = window.lucide;
     const node = name && lucide?.icons?.[name];
     if (!node || !lucide.createElement) return '';
     const [tag, attrs, children] = node;
     const svg = lucide.createElement([tag, {
       ...attrs, x, y, width: size, height: size,
-      stroke: accent, 'stroke-width': 1.75, class: 'social-lucide', 'aria-hidden': 'true'
+      stroke, 'stroke-width': 1.75, class: 'social-lucide', 'aria-hidden': 'true'
     }, children]);
     return new XMLSerializer().serializeToString(svg);
   }
@@ -208,10 +265,217 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
   function describeDiagram({ type, items }) {
     if (type === 'illustration') return items[1];
     if (type === 'focus') return items.join('. ');
-    return items.map(item => (type === 'bars' ? [item[0], item[2]] : item).join(', ')).join('. ');
+    if (type === 'rows' || type === 'tiles' || type === 'sequence') {
+      return items.map(([name, detail]) => `${name}. ${detail}`).join(' ');
+    }
+    return items.map(item => (type === 'bars' || type === 'budget' ? [item[0], item[2]] : item).join(', ')).join('. ');
+  }
+
+  function futureHorizon([bitcoin, sparkles]) {
+    return `
+      <clipPath id="horizon-frame"><rect width="936" height="464" rx="36"/></clipPath>
+      <g clip-path="url(#horizon-frame)">
+        <rect width="936" height="464" fill="#183c30"/>
+        <path d="M0 464V383Q220 301 468 362T936 328V464Z" fill="#245442"/>
+        <path d="M0 464V430Q240 364 468 425T936 393V464Z" fill="#2f624a"/>
+        <g fill="none" stroke="#f1cc98">
+          <path d="M218 464V280a250 250 0 0 1 500 0v184" opacity=".28" stroke-width="2"/>
+          <path d="M258 464V280a210 210 0 0 1 420 0v184" opacity=".48" stroke-width="2"/>
+          <path d="M302 464V280a166 166 0 0 1 332 0v184" opacity=".85" stroke-width="3"/>
+        </g>
+        <circle cx="468" cy="260" r="116" fill="#fbb777"/>
+        <circle cx="468" cy="260" r="100" fill="none" stroke="#9c481f" stroke-opacity=".50" stroke-width="2"/>
+        ${icon(bitcoin, 398, 190, 140, '#26382c') ||
+          text(['₿'], 468, 303, { size: 122, fill: '#26382c', anchor: 'middle' })}
+        ${icon(sparkles, 753, 103, 59, '#f1cc98')}
+      </g>
+      <rect width="936" height="464" rx="36" fill="none" stroke="#f1cc98" stroke-opacity=".36"/>`;
+  }
+
+  function walletPrototype([key, wallet, shield]) {
+    return `
+      <defs>
+        <pattern id="prototype-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M0 32V0h32" fill="none" stroke="#9fb9c4" stroke-opacity=".15"/>
+        </pattern>
+      </defs>
+      <rect width="936" height="464" rx="36" fill="#12313f"/>
+      <rect width="936" height="464" rx="36" fill="url(#prototype-grid)" stroke="#90acb8" stroke-opacity=".5"/>
+      <path d="M247 210h81m280 0h81" fill="none" stroke="#a1bdc8" stroke-width="3" stroke-dasharray="5 9"/>
+      <rect x="89" y="131" width="158" height="158" rx="36" fill="#234c5e" stroke="#7197a7" stroke-width="2"/>
+      <rect x="689" y="131" width="158" height="158" rx="36" fill="#234c5e" stroke="#7197a7" stroke-width="2"/>
+      <rect x="328" y="63" width="280" height="294" rx="56" fill="#ffb580"/>
+      <rect x="343" y="78" width="250" height="264" rx="44" fill="none" stroke="#783f25" stroke-opacity=".42" stroke-width="2"/>
+      ${icon(key, 132, 174, 72, '#dbedf1')}
+      ${icon(wallet, 397, 113, 142, '#243943')}
+      ${icon(shield, 732, 174, 72, '#dbedf1')}
+      ${text(['LOCAL KEYS'], 168, 338, { size: 24, spacing: 1.5, fill: '#dbedf1', anchor: 'middle' })}
+      ${text(['v0.2.0'], 468, 306, { size: 34, weight: 800, spacing: 1.5, fill: '#243943', anchor: 'middle' })}
+      ${text(['RECOVERY'], 768, 338, { size: 24, spacing: 1.5, fill: '#dbedf1', anchor: 'middle' })}`;
+  }
+
+  function orbit([center, left, right]) {
+    const [paper, field, , line, highlight] = editorialStyle.cover;
+    return `
+      <rect width="936" height="464" rx="36" fill="${field}" stroke="${line}" stroke-opacity=".38"/>
+      <ellipse cx="468" cy="232" rx="376" ry="140" transform="rotate(-9 468 232)" fill="none" stroke="${line}" stroke-opacity=".3" stroke-width="2"/>
+      <ellipse cx="468" cy="232" rx="282" ry="154" transform="rotate(15 468 232)" fill="none" stroke="${line}" stroke-opacity=".48" stroke-dasharray="5 10" stroke-width="2"/>
+      <circle cx="468" cy="232" r="148" fill="${paper}" stroke="${line}" stroke-opacity=".48" stroke-width="2"/>
+      <circle cx="468" cy="232" r="116" fill="${highlight}"/>
+      ${icon(center, 402, 166, 132, paper)}
+      <circle cx="188" cy="274" r="62" fill="${paper}" stroke="${line}" stroke-width="2"/>
+      ${icon(left, 160, 246, 56, line)}
+      <circle cx="748" cy="186" r="62" fill="${paper}" stroke="${line}" stroke-width="2"/>
+      ${icon(right, 720, 158, 56, line)}
+      <circle cx="267" cy="114" r="7" fill="${highlight}"/>
+      <circle cx="669" cy="350" r="7" fill="${highlight}"/>`;
+  }
+
+  function pathway(icons) {
+    const [paper, field, , line, highlight] = editorialStyle.cover;
+    const stops = [[196, 300], [468, 232], [740, 164]];
+    return `
+      <rect width="936" height="464" rx="36" fill="${field}" stroke="${line}" stroke-opacity=".38"/>
+      <path d="M64 367H196L468 299L740 231H872M64 233H196L468 165L740 97H872" fill="none" stroke="${line}" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M64 300H196L468 232L740 164H872" fill="none" stroke="${line}" stroke-width="3" stroke-dasharray="7 11"/>
+      ${stops.map(([x, y], i) => `
+        <circle cx="${x}" cy="${y}" r="90" fill="${paper}" stroke="${line}" stroke-opacity=".65" stroke-width="2"/>
+        <circle cx="${x}" cy="${y}" r="74" fill="${i === 1 ? highlight : field}"/>
+        ${icon(icons[i], x - 38, y - 38, 76, i === 1 ? paper : line)}`).join('')}`;
+  }
+
+  function pairedApproval([classical, postQuantum, verified]) {
+    const [paper, field, , line, highlight] = editorialStyle.cover;
+    return `
+      <rect width="936" height="464" rx="36" fill="${field}" stroke="${line}" stroke-opacity=".38"/>
+      <path d="M269 231h398" fill="none" stroke="${line}" stroke-opacity=".75" stroke-width="3" stroke-dasharray="6 10"/>
+      <rect x="92" y="107" width="234" height="248" rx="48" fill="${paper}" stroke="${line}" stroke-opacity=".6" stroke-width="2"/>
+      <rect x="610" y="107" width="234" height="248" rx="48" fill="${paper}" stroke="${line}" stroke-opacity=".6" stroke-width="2"/>
+      ${icon(classical, 160, 158, 98, line)}
+      ${icon(postQuantum, 678, 158, 98, line)}
+      ${text(['CLASSICAL'], 209, 305, { size: 22, spacing: 1.5, fill: line, anchor: 'middle' })}
+      ${text(['POST-QUANTUM'], 727, 305, { size: 22, spacing: 1.5, fill: line, anchor: 'middle' })}
+      <circle cx="468" cy="231" r="92" fill="${paper}" stroke="${line}" stroke-opacity=".54" stroke-width="2"/>
+      <circle cx="468" cy="231" r="74" fill="${highlight}"/>
+      ${icon(verified, 425, 188, 86, paper)}`;
+  }
+
+  function editorialRows({ items, icons }) {
+    const [panel, badge, border] = editorialStyle.rows;
+    return `
+      <rect width="936" height="464" rx="36" fill="${panel}"/>
+      ${items.map(([name, detail], i) => {
+        const y = 19 + i * 146;
+        return `
+          <rect x="28" y="${y + 29}" width="92" height="92" rx="23" fill="${badge}"/>
+          ${icon(icons[i], 49, y + 50, 50)}
+          ${text([name], 147, y + 65, { size: 38, weight: 800 })}
+          ${text([detail], 147, y + 109, { size: 32, weight: 500, fill: muted })}
+          ${i < items.length - 1 ? path(`M28 ${y + 140}h880`, .19) : ''}`;
+      }).join('')}
+      <rect width="936" height="464" rx="36" fill="none" stroke="${border}" stroke-opacity=".38"/>`;
+  }
+
+  function editorialTiles({ items, icons }) {
+    const [warmPanel, coolPanel, warmBadge, coolBadge, border, coolIcon] = editorialStyle.tiles;
+    return items.map(([name, detail], i) => {
+      const x = i * 480;
+      const size = fit([name], 369, 45, 800);
+      return `
+        <g transform="translate(${x} 0)">
+          <rect width="456" height="464" rx="36" fill="${i === 0 ? warmPanel : coolPanel}" stroke="${border}" stroke-opacity=".40"/>
+          <circle cx="104" cy="106" r="58" fill="${i === 0 ? warmBadge : coolBadge}"/>
+          ${icon(icons[i], 69, 71, 70, i === 0 ? accent : coolIcon)}
+          ${path('M44 188h368', .28)}
+          ${text([name], 44, 254, { size, weight: 800 })}
+          ${text(wrap(detail, 368, 36), 44, 321, { size: 36, weight: 500, fill: muted, gap: 47 })}
+        </g>`;
+    }).join('');
+  }
+
+  function editorialSequence({ items, icons }) {
+    const [panel, badge, border] = editorialStyle.rows;
+    return `
+      <rect width="936" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".5"/>
+      ${path('M143 129h650', .36)}
+      ${items.map(([name, detail], i) => {
+        const x = 143 + i * 325;
+        const size = fit([name], 262, 38, 800);
+        return `
+          <circle cx="${x}" cy="129" r="54" fill="${badge}"/>
+          ${icon(icons[i], x - 27, 102, 54)}
+          ${text([name], x, 254, { size, weight: 800, anchor: 'middle' })}
+          ${text(wrap(detail, 238, 31), x, 309, { size: 31, gap: 41, weight: 500, fill: muted, anchor: 'middle' })}`;
+      }).join('')}`;
+  }
+
+  function editorialBudget({ items }) {
+    const [panel, badge, border] = editorialStyle.rows;
+    const max = Math.max(...items.map(([, value]) => value));
+    return `
+      <rect width="936" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".5"/>
+      ${items.map(([name, value, formatted], i) => {
+        const y = 61 + i * 86;
+        return `
+          ${text([name], 42, y, { size: 32, weight: 750 })}
+          ${text([formatted], 894, y, { size: 32, weight: 800, fill: accent, anchor: 'end' })}
+          <rect x="42" y="${y + 17}" width="852" height="12" rx="6" fill="${badge}"/>
+          <rect x="42" y="${y + 17}" width="${852 * value / max}" height="12" rx="6" fill="${accent}"/>`;
+      }).join('')}`;
+  }
+
+  const coverIllustrations = { horizon: futureHorizon, walletPrototype, orbit, pathway, pairedApproval };
+  const editorialDiagrams = { rows: editorialRows, tiles: editorialTiles, sequence: editorialSequence, budget: editorialBudget };
+
+  function editorialPoster(card, index) {
+    const { diagram } = card;
+    const cover = coverIllustrations[diagram.type];
+    const [paper, paperEnd, foreground, secondary, highlight] = cover ?
+      editorialStyle.cover : [background, gradient, ink, muted, accent];
+    const artwork = cover ? cover(diagram.icons) : editorialDiagrams[diagram.type](diagram);
+    const description = [card.detail, describeDiagram(diagram)].filter(Boolean).join(' ');
+    const credit = artwork.includes('social-lucide') ? `<metadata>${esc(iconNotice)}</metadata>` : '';
+    const titleSize = fit(card.title, 936, 120, 800);
+    const titleGap = Math.ceil(titleSize * 1.02);
+    let bodySize = 42;
+    let body = wrap(card.detail, 898, bodySize);
+    while (body.length > 3 && bodySize > 36) {
+      bodySize--;
+      body = wrap(card.detail, 898, bodySize);
+    }
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="card-title card-description">
+      <title id="card-title">${esc(card.title.join(' '))}</title>
+      <desc id="card-description">${esc(description)}</desc>
+      ${credit}
+      <defs>
+        <linearGradient id="paper" x2="0" y2="1">
+          <stop stop-color="${paper}"/>
+          <stop offset="1" stop-color="${paperEnd}"/>
+        </linearGradient>
+      </defs>
+      <rect width="${width}" height="${height}" fill="url(#paper)"/>
+      <g font-family="${font}">
+        <circle cx="91" cy="87" r="18" fill="${highlight}"/>
+        ${text(['₿'], 91, 97, { size: 25, weight: 800, fill: cover ? paper : '#fff8e7', anchor: 'middle' })}
+        ${text(['PURSE LAB'], 123, 97, { size: 26, spacing: 3, weight: 800, fill: foreground })}
+        ${text([`${index + 1} / ${cards.length}`], 1008, 97, { size: 26, anchor: 'end', fill: secondary })}
+        <path d="M72 135h936M72 1224h936" fill="none" stroke="${foreground}" stroke-opacity=".28" stroke-width="2"/>
+        <g class="poster-topic">${text([card.topic.toUpperCase()], 72, 216, { size: 29, spacing: 3, fill: highlight })}</g>
+        <g class="poster-headline">${text(card.title, 72, 349, { size: titleSize, weight: 800, spacing: -4, gap: titleGap, fill: foreground })}</g>
+        <g class="poster-copy">${text(body, 73, 553, { size: bodySize, weight: 500, gap: 53, fill: secondary })}</g>
+        <g class="poster-figure" transform="translate(72 709)">${artwork}</g>
+        ${text([editorialStyle.footer], 72, 1283, { size: 22, spacing: 1, fill: foreground })}
+        ${text(['mullojo.github.io/orange-purse'], 1008, 1283, { size: 23, anchor: 'end', fill: secondary })}
+      </g>
+    </svg>`;
   }
 
   function poster(card, index) {
+    if (editorialStyle && (coverIllustrations[card.diagram.type] || editorialDiagrams[card.diagram.type])) {
+      return editorialPoster(card, index);
+    }
+
     const position = String(index + 1).padStart(2, '0');
     const variant = index % 3;
     const topic = [card.topic.toUpperCase()];
@@ -296,7 +560,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
         const svg = poster(card, index);
         return {
           title: card.title.join(' '),
-          detail: card.detail + ' ' + describeDiagram(card.diagram),
+          detail: [card.detail, describeDiagram(card.diagram)].filter(Boolean).join(' '),
           filename: slug + '-' + String(index + 1).padStart(2, '0'),
           svg,
           url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
@@ -323,7 +587,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
         card.status = 'SVG download started.';
       }
 
-      return { previews, downloadPng, downloadSvg, width, height };
+      return { previews, downloadPng, downloadSvg, width, height, editorialLayout: Boolean(editorialStyle) };
     },
     template: `
       <section class="shell social-studio" aria-labelledby="social-title">
@@ -331,7 +595,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
           <h2 id="social-title">Share the highlights</h2>
           <p>4:5 portrait graphics for Instagram · 1080 × 1350 pixels</p>
         </header>
-        <div class="social-gallery">
+        <div class="social-gallery" :class="{ 'social-gallery-editorial': editorialLayout }">
           <figure v-for="card in previews" :key="card.filename" class="social-card">
             <img :src="card.url" :alt="card.title + ' ' + card.detail" :width="width" :height="height">
             <figcaption>

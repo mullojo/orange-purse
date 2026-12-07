@@ -1,70 +1,69 @@
 window.publicationSocial = {
-  "slug": "quantum-resilience-baseline-report",
-  "theme": "baseline",
-  "cards": [
+  slug: 'quantum-resilience-baseline-report',
+  theme: 'baseline',
+  cards: [
     {
-      "topic": "Safer Bitcoin change",
-      "title": [
-        "Spend coins that",
-        "share a key together."
-      ],
-      "detail": "Spending one coin can reveal its public key. The test wallet groups coins that share a key and sends any change to a fresh address.",
-      "diagram": {
-        "type": "illustration",
-        "items": [
-          "keys",
-          "Old key retired. Change gets a new key."
-        ]
+      topic: 'Basic Orange Purse · Phase 1',
+      title: ['A safer wallet', 'takes shape.'],
+      detail: 'Basic Orange Purse v0.2.0 puts the first phase into code: local keys, fresh addresses, and encrypted recovery.',
+      diagram: {
+        type: 'walletPrototype',
+        items: [],
+        icons: ['KeyRound', 'Wallet', 'ShieldCheck']
       }
     },
     {
-      "topic": "Getting back into a wallet",
-      "title": [
-        "Two ways back",
-        "into the vault."
-      ],
-      "detail": "Open the encrypted wallet with a passkey or a recovery passphrase. Practice the recovery route on another device before you need it.",
-      "diagram": {
-        "type": "illustration",
-        "items": [
-          "vault",
-          "Passkey or recovery passphrase"
-        ]
-      }
-    },
-    {
-      "topic": "A public wallet test",
-      "title": [
-        "Show what recovery",
-        "looks like."
-      ],
-      "detail": "Testnet4 is a practice Bitcoin network. Use it to show that a wallet can receive, pay, use fresh change, and recover from a backup.",
-      "diagram": {
-        "type": "matrix",
-        "items": [
-          [
-            "Receive",
-            "Create a fresh address"
-          ],
-          [
-            "Spend",
-            "Group coins by key"
-          ],
-          [
-            "Retire",
-            "Stop reusing the old key"
-          ],
-          [
-            "Restore",
-            "Recover from backup"
-          ]
+      topic: 'Exposure-aware spending',
+      title: ['Spend the', 'whole key group.'],
+      detail: 'Spending can reveal a public key. The prototype spends eligible coins that share a key together to limit what stays exposed.',
+      diagram: {
+        type: 'rows',
+        items: [
+          ['Group coins by key', 'Find outputs controlled by the same key.'],
+          ['Spend eligible coins together', 'Avoid leaving known coins under a revealed key.'],
+          ['Use a fresh address for change', 'Retire the old key from routine use.']
         ],
-        "icons": [
-          "QrCode",
-          "Layers3",
-          "KeyRound",
-          "RotateCcw"
-        ]
+        icons: ['Layers3', 'Send', 'KeyRound']
+      }
+    },
+    {
+      topic: 'Encrypted recovery',
+      title: ['Two ways into', 'one encrypted vault.'],
+      detail: 'Both unlock methods open the same vault. You can change how you unlock it and keep your Bitcoin signing keys.',
+      diagram: {
+        type: 'tiles',
+        items: [
+          ['Passkey', 'Unlock with a compatible passkey.'],
+          ['Recovery passphrase', 'Use your passphrase to get back in.']
+        ],
+        icons: ['Fingerprint', 'KeyRound']
+      }
+    },
+    {
+      topic: 'Exposure dashboard',
+      title: ['Make key', 'exposure visible.'],
+      detail: 'The report’s simulator shows how much of a balance falls into each group. It keeps gaps in the evidence visible.',
+      diagram: {
+        type: 'rows',
+        items: [
+          ['No known exposure', 'No revealed public key observed.'],
+          ['Exposed or retired', 'Track funds tied to these keys.'],
+          ['Unknown', 'More chain data or checks are needed.']
+        ],
+        icons: ['EyeOff', 'Eye', 'CircleHelp']
+      }
+    },
+    {
+      topic: 'Next milestone',
+      title: ['Prove it on', 'Testnet4.'],
+      detail: 'A live demo on Bitcoin’s practice network is the next milestone. It will put the prototype through the full wallet flow.',
+      diagram: {
+        type: 'tiles',
+        items: [
+          ['Receive and spend', 'Confirm that change lands at a fresh address.'],
+          ['Restore and verify', 'Recover a backup and check the balance.']
+        ],
+        icons: ['ArrowRightLeft', 'RotateCcw']
       }
     }
   ]

@@ -3,86 +3,129 @@ window.publicationSocial = {
   "theme": "hybrid",
   "cards": [
     {
-      "topic": "Two approvals for one action",
+      "topic": "Hybrid post-quantum cryptography",
       "title": [
-        "Give both signatures",
-        "a say."
+        "One payment.",
+        "Two approvals."
       ],
-      "detail": "Require two proofs before approving a payment or record change. One uses today’s signing method. The other uses a method designed for quantum resistance.",
+      "detail": "A hybrid policy asks classical and post-quantum keys to sign the same event. The verifier has to require both.",
       "diagram": {
-        "type": "matrix",
-        "items": [
-          [
-            "Both approvals",
-            "Accept under the policy"
-          ],
-          [
-            "Current method only",
-            "Needs quantum-resistant approval"
-          ],
-          [
-            "Quantum-resistant only",
-            "Needs approval using today’s method"
-          ],
-          [
-            "Neither",
-            "Wait for both approvals"
-          ]
+        "type": "pairedApproval",
+        "items": [],
+        "icons": [
+          "Signature",
+          "Fingerprint",
+          "ShieldCheck"
         ]
       }
     },
     {
-      "topic": "Verifiable payment records",
+      "topic": "Two checks, one event",
       "title": [
-        "Keep the receipt.",
-        "Save its fingerprint."
+        "Make both",
+        "signatures count."
       ],
-      "detail": "Save a short fingerprint of the signed receipt. Later, anyone with the receipt can check that it matches what was recorded.",
+      "detail": "Independently controlled keys sign the same event. The verifier checks who signed and which payment they approved.",
       "diagram": {
-        "type": "flow",
+        "type": "tiles",
         "items": [
           [
-            "Sign",
-            "Approve one action"
+            "Classical approval",
+            "Check the first signature."
           ],
           [
-            "Record",
-            "Store its fingerprint"
-          ],
-          [
-            "Check",
-            "Compare the receipt"
+            "Post-quantum approval",
+            "Check the second against the same event."
           ]
+        ],
+        "icons": [
+          "Signature",
+          "Fingerprint"
         ]
       }
     },
     {
-      "topic": "Monitored Bitcoin vaults",
+      "topic": "Where the rule applies",
+      "title": [
+        "Which layer can",
+        "enforce the rule?"
+      ],
+      "detail": "A second signature protects funds only where the system controlling the spend actually checks it.",
+      "diagram": {
+        "type": "tiles",
+        "items": [
+          [
+            "Apps and Orange Grid",
+            "Their verifiers can require both signatures."
+          ],
+          [
+            "Bitcoin base layer",
+            "Its spend rules govern deposits and payouts."
+          ]
+        ],
+        "icons": [
+          "Network",
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "topic": "Opt-in vault design",
       "title": [
         "Give recovery",
         "time to work."
       ],
-      "detail": "A delayed withdrawal gives a separate recovery signer time to respond. Test the full process, including what happens if the alert service goes offline.",
+      "detail": "The proposed vault gives withdrawals a waiting period where the spend policy enforces the delay.",
       "diagram": {
-        "type": "flow",
+        "type": "sequence",
         "items": [
           [
-            "Detect",
-            "See a withdrawal"
+            "Wait",
+            "Put the withdrawal in a pending state."
           ],
           [
-            "Check",
-            "Verify approval"
+            "Alert",
+            "Notify through a separate channel."
           ],
           [
             "Recover",
-            "Use the safe path"
+            "Use a separate recovery key."
           ]
         ],
         "icons": [
-          "ScanEye",
-          "ShieldCheck",
-          "RotateCcw"
+          "Timer",
+          "BellRing",
+          "KeyRound"
+        ]
+      }
+    },
+    {
+      "topic": "Prototype the failure cases",
+      "title": [
+        "Test recovery",
+        "under pressure."
+      ],
+      "detail": "Testnet4 gives the team a place to rehearse the whole withdrawal and recovery path before relying on the design.",
+      "diagram": {
+        "type": "rows",
+        "items": [
+          [
+            "Monitor offline",
+            "Check how a missed alert is handled."
+          ],
+          [
+            "Fees spike",
+            "Check whether recovery still confirms in time."
+          ],
+          [
+            "Signer unavailable",
+            "Rehearse recovery with a device missing."
+          ]
+        ],
+        "icons": [
+          "WifiOff",
+          "Clock3",
+          "KeyRound"
         ]
       }
     }
