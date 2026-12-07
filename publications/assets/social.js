@@ -242,10 +242,9 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       <rect width="${width}" height="${height}" fill="url(#background)"/>
       <g font-family="${font}" color="${accent}">
         <g class="purse-orange-mark" transform="translate(67 61)" aria-hidden="true">
-          <path d="M19 14c8-7 21 0 21 12 0 11-8 18-19 18S2 37 2 26c0-12 10-19 17-12Z" fill="url(#orange-mark)"/>
-          <path d="M20 14 18 7" fill="none" stroke="#824616" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M20 11C23 3 30 0 39 2c-3 8-9 12-19 9Z" fill="#6b9b44"/>
-          <path d="M9 24c0-3 2-6 5-8" fill="none" stroke="#ffdd9a" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M21 10C24 2 32 0 40 2c-4 7-11 10-19 8Z" fill="#6b9b44"/>
+          <circle cx="21" cy="26" r="18" fill="url(#orange-mark)"/>
+          <path d="M9.5 23a12 12 0 0 1 7-8" fill="none" stroke="#ffdd9a" stroke-width="2.6" stroke-linecap="round"/>
         </g>
         ${text(['PURSE LAB'], 123, 93, { size: 23, spacing: 4 })}
         ${text([position + ' / ' + String(cards.length).padStart(2, '0')], 1004, 92, { size: 22, fill: muted, anchor: 'end' })}
