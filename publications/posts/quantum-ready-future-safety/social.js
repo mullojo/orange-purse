@@ -3,84 +3,79 @@ window.publicationSocial = {
   "theme": "future",
   "cards": [
     {
-      "topic": "Quantum preparedness",
+      "topic": "Why be optimistic about quantum computing?",
       "title": [
-        "What progress can",
-        "you see today?"
+        "The tools to prepare",
+        "are already here."
       ],
-      "detail": "Look for wallet backups you can restore, code other teams can inspect, and test results they can reproduce. These are concrete signs of preparation.",
-      "diagram": {
-        "type": "matrix",
-        "items": [
-          [
-            "Standards",
-            "Available now"
-          ],
-          [
-            "Wallets",
-            "Improve today"
-          ],
-          [
-            "Protocols",
-            "Test in stages"
-          ],
-          [
-            "Recovery",
-            "Practice in advance"
-          ]
-        ]
-      }
-    },
-    {
-      "topic": "Three readiness phases",
-      "title": [
-        "Make the transition",
-        "manageable."
-      ],
-      "detail": "Wallets can reduce key exposure now, move to new security methods as standards and networks support them, and keep rehearsing recovery.",
-      "diagram": {
-        "type": "flow",
-        "items": [
-          [
-            "Resilience",
-            "Reduce exposure"
-          ],
-          [
-            "Migration",
-            "Adopt new tools"
-          ],
-          [
-            "Safeguards",
-            "Test recovery"
-          ]
-        ],
-        "icons": [
-          "ShieldCheck",
-          "Route",
-          "LifeBuoy"
-        ]
-      }
-    },
-    {
-      "topic": "Wallet protection in layers",
-      "title": [
-        "Build protections",
-        "you can test."
-      ],
-      "detail": "Keep signing keys on your device, make room for cryptography upgrades, and test a separate way back in. Each protects against a different failure.",
+      "detail": "We can welcome what quantum computers might help us discover and start preparing to protect our money and privacy today.",
       "diagram": {
         "type": "compare",
         "items": [
           [
-            "Wallet design",
-            "Everyday",
-            "Use local keys and tested encrypted backups."
+            "NIST · ML-KEM",
+            "Privacy",
+            "Set up an encrypted conversation."
           ],
           [
-            "Long-term design",
-            "Adaptable",
-            "Version the toolkit and separate recovery roles."
+            "NIST · ML-DSA / SLH-DSA",
+            "Approval",
+            "Check that a digital signature is genuine."
           ]
+        ],
+        "icons": [
+          "Lock",
+          "Signature"
+        ]
+      }
+    },
+    {
+      "topic": "Bitcoin’s path to quantum readiness",
+      "title": [
+        "Make Bitcoin wallets",
+        "safer today."
+      ],
+      "detail": "Fresh receiving addresses help wallets avoid reusing keys. As networks support new ways to approve payments, wallets can add them in stages.",
+      "diagram": {
+        "type": "flow",
+        "items": [
+          [
+            "Start today",
+            "Use fresh addresses"
+          ],
+          [
+            "Upgrade next",
+            "Add new ways to sign"
+          ],
+          [
+            "Keep adapting",
+            "Plan for future upgrades"
+          ]
+        ],
+        "icons": [
+          "Wallet",
+          "PenLine",
+          "Layers"
+        ]
+      }
+    },
+    {
+      "topic": "Confidence through preparation",
+      "title": [
+        "Practice for the day",
+        "your phone is lost."
+      ],
+      "detail": "Confidence comes from seeing what works. Orange Purse uses Bitcoin’s practice network to test wallet behavior without risking real funds.",
+      "diagram": {
+        "type": "focus",
+        "items": [
+          "Drill",
+          "Rehearse a wallet restore",
+          "Make a backup of a wallet holding only test bitcoin.",
+          "Restore it on a second device and check the balance."
+        ],
+        "icons": [
+          "LifeBuoy"
         ]
       }
     }
