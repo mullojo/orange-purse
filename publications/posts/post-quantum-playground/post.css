@@ -5,8 +5,68 @@
 }
 .playbook-diagram img, .playbook-chart img { width: 100%; max-width: 640px; height: auto; margin: .6rem auto; display: block; }
 .playbook-diagram h4 { margin: 0 0 .6rem; }
-.playbook-catalog > div > div { padding-block: .65rem; }
-.playbook-catalog > div > div > p { margin: .25rem 0; }
+.playbook-topics > div > div, .playbook-libraries > div, .playbook-comparison > div > div:nth-child(3) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+.playbook-topics > div > div > div, .playbook-libraries > div > div, .playbook-comparison > div > div:nth-child(3) > div {
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid var(--orange-line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.playbook-topics > div > div > div, .playbook-libraries > div > div, .playbook-privacy > div > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  column-gap: .65rem;
+  align-items: start;
+}
+.source-panel .playbook-icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--orange-soft);
+}
+.playbook-icon svg { width: 1.05rem; height: 1.05rem; }
+.playbook-topics .playbook-icon ~ *, .playbook-libraries .playbook-icon ~ *, .playbook-privacy .playbook-icon ~ * { grid-column: 2; }
+.playbook-topics p, .playbook-libraries p, .playbook-privacy p { margin: 0; }
+.playbook-topics p > span, .playbook-libraries p:first-of-type, .playbook-privacy p > span { color: var(--ink); font-size: inherit; font-weight: 700; }
+.playbook-libraries p + span { margin-block: .15rem .35rem; }
+.playbook-privacy > div > div { align-items: center; }
+.playbook-privacy .playbook-icon { background: var(--paper); }
+.playbook-signatures .playbook-bars, .playground-demo .playbook-bars { margin: .85rem 0; padding: 0; list-style: none; }
+.playbook-bars li { display: grid; gap: .25rem; margin-bottom: .65rem; }
+.playbook-bars li > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; font-size: .9rem; }
+.playbook-bars li > div > * { margin: 0; }
+.playbook-bars li > div > :last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+.playbook-bar-track { display: block; height: .55rem; overflow: hidden; background: #f4e5dd; border-radius: 999px; }
+.playbook-bar-track > span { display: block; min-width: 2px; height: 100%; border-radius: inherit; background: #ad451e; }
+.playbook-bar-track > .playbook-classical { background: #5b6882; }
+.playbook-signatures > div > div:last-child { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.playbook-signatures > div > div:last-child > span::before {
+  content: ''; display: inline-block; width: .55rem; height: .55rem; margin-inline-end: .35rem; border-radius: 50%; background: #ad451e;
+}
+.playbook-signatures > div > div:last-child > span:first-child::before { background: #5b6882; }
+.playbook-comparison > div > div:nth-child(3) :is(p,h1), .playbook-exposure p { margin: .15rem 0; }
+.playbook-comparison > div > div:nth-child(3) h1, .playbook-chart :is(h1,h2) { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.playbook-exposure > div > div > p { color: var(--accent); font-weight: 750; }
+.playbook-exposure > div > div > div, .playbook-chart > div > div {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .6rem;
+}
+.playbook-exposure > div > div > div > div, .playbook-chart > div > div > div {
+  padding: .55rem .65rem; border: 1px solid var(--orange-line); border-radius: 8px; background: var(--paper);
+}
+.playbook-chart > div h3, .playbook-signatures > div h3 { margin-top: 0; }
+.playbook-chart > div > span { display: block; }
+.source-panel.numbered-steps > div > div > div:nth-child(2) > h3 { margin: 0; }
 .playground-code summary { cursor: pointer; padding: .45rem 0; color: var(--accent); font-weight: 650; }
 .playground-demo h3 { margin-top: 0; }
 .playground-demo fieldset { margin: .85rem 0; padding: 0; border: 0; }

@@ -1,4 +1,43 @@
 (() => {
+  const encoding = {
+    setup() {
+      const size = Vue.ref(32);
+      const options = [[16, '16 bytes'], [32, '32 bytes'], [64, '64 bytes'], [1024, '1 KB']];
+      const rows = Vue.computed(() => {
+        const bits = size.value * 8;
+        return [
+          ['Hexadecimal', size.value * 2],
+          ['Base64 (padded)', 4 * Math.ceil(size.value / 3)],
+          ['Base64URL (unpadded)', Math.ceil(bits / 6)],
+          ['Base58 (approx. maximum)', Math.ceil(bits / Math.log2(58))],
+          ['Base32 (unpadded)', Math.ceil(bits / 5)],
+          ['Binary string', bits]
+        ];
+      });
+      return { size, options, rows, format: value => value.toLocaleString('en-US') };
+    },
+    template: `
+      <figure id="binary-encoding" class="exhibit playground-demo">
+        <h3>Binary data representation explorer</h3>
+        <p class="exhibit-subtitle">Explore how the same underlying data changes size depending on its text encoding.</p>
+        <fieldset><legend>Input size</legend><div class="chart-options playground-options">
+          <label v-for="[bytes, label] in options" :key="bytes">
+            <input type="radio" name="encoding-bytes" v-model="size" :value="bytes"><span>{{ label }}</span>
+          </label>
+        </div></fieldset>
+        <dl class="resilience-stats" aria-live="polite">
+          <div><dt>Raw data</dt><dd>{{ format(size) }} B</dd></div>
+          <div><dt>Binary bits</dt><dd>{{ format(size * 8) }}</dd></div>
+        </dl>
+        <ul class="playbook-bars" role="list" aria-label="Encoded lengths" aria-live="polite">
+          <li v-for="[label, length] in rows" :key="label">
+            <div><span>{{ label }}</span><strong>{{ format(length) }} characters</strong></div>
+            <span class="playbook-bar-track" aria-hidden="true"><span :style="{width: (length / (size * 8) * 100) + '%'}"></span></span>
+          </li>
+        </ul>
+      </figure>`
+  };
+
   const merkle = {
     setup() {
       const records = ['A', 'B', 'C', 'D'];
@@ -120,12 +159,68 @@
       </figure>`
   };
 
-  const components = { 'merkle-explorer': merkle, 'hybrid-simulator': hybrid, 'storage-calculator': storage };
-  const widgets = { 112: 'merkle-explorer', 126: 'hybrid-simulator', 174: 'storage-calculator' };
+  const components = { 'encoding-explorer': encoding, 'merkle-explorer': merkle, 'hybrid-simulator': hybrid, 'storage-calculator': storage };
+  const widgets = { 27: 'encoding-explorer', 112: 'merkle-explorer', 126: 'hybrid-simulator', 174: 'storage-calculator' };
   const panels = {
-    11: 'playbook-catalog', 58: 'playbook-catalog', 91: 'playbook-chart', 139: 'playbook-catalog',
-    159: 'playbook-catalog', 168: 'playbook-chart', 198: 'numbered-steps', 203: 'writing'
+    11: 'playbook-topics', 56: 'playbook-signatures', 58: 'playbook-comparison', 91: 'playbook-chart',
+    139: 'playbook-exposure', 159: 'playbook-libraries', 168: 'playbook-chart', 190: 'playbook-privacy',
+    198: 'numbered-steps', 203: 'writing'
   };
+  const topicIcons = ['binary', 'fingerprint', 'key', 'file-check', 'handshake', 'lock', 'shield-check',
+    'git-branch', 'wallet', 'layers', 'users', 'timer'];
+  const libraryIcons = ['shield-check', 'key', 'fingerprint', 'lock', 'wallet', 'globe', 'history'];
+  function addIcon(container, name) {
+    const badge = document.createElement('span');
+    badge.className = 'playbook-icon';
+    badge.setAttribute('aria-hidden', 'true');
+    const icon = document.createElement('i');
+    icon.dataset.lucide = name;
+    badge.append(icon);
+    container.prepend(badge);
+  }
+
+  function formatExhibit(html, index) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const panel = template.content.firstElementChild;
+    if (index === 11 || index === 159 || index === 190) {
+      const rows = index === 11 ? panel.firstElementChild.children : panel.children;
+      const names = index === 11 ? topicIcons : index === 159 ? libraryIcons : ['shield-check', ...Array(7).fill('circle-check')];
+      [...rows].forEach((row, i) => addIcon(row, names[i]));
+    } else if (index === 56) {
+      const rows = [...panel.querySelectorAll(':scope > div:has(> p)')];
+      const sizes = rows.map(row => Number(row.lastElementChild.textContent.replace(/[^0-9]/g, '')));
+      const max = Math.max(...sizes);
+      const list = document.createElement('ul');
+      list.className = 'playbook-bars';
+      list.setAttribute('role', 'list');
+      list.setAttribute('aria-label', 'Raw signature sizes');
+      rows[0].before(list);
+      rows.forEach((row, i) => {
+        const item = document.createElement('li');
+        const track = document.createElement('span');
+        const fill = document.createElement('span');
+        track.className = 'playbook-bar-track';
+        track.setAttribute('aria-hidden', 'true');
+        fill.style.width = (sizes[i] / max * 100) + '%';
+        if (i === 0) fill.className = 'playbook-classical';
+        track.append(fill);
+        item.append(row, track);
+        list.append(item);
+      });
+    } else if (index === 198) {
+      const row = panel.lastElementChild;
+      const badge = document.createElement('div');
+      const text = document.createElement('p');
+      text.textContent = '∞';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.append(text);
+      const copy = document.createElement('div');
+      copy.append(...row.children);
+      row.append(badge, copy);
+    }
+    return template.innerHTML;
+  }
   window.publicationExhibits = {
     components,
     ids: ['playground-conversation'],
@@ -136,7 +231,8 @@
         if (!fragment) return [];
         const html = DOMPurify.sanitize(fragment);
         return {
-          html: index === 62 || index === 64 ? '<details class="playground-code"><summary>Show JavaScript</summary>' + html + '</details>' : html,
+          html: index === 62 || index === 64 ? '<details class="playground-code"><summary>Show JavaScript</summary>' + html + '</details>' :
+            [11, 56, 159, 190, 198].includes(index) ? formatExhibit(html, index) : html,
           panel: panels[index]
         };
       });

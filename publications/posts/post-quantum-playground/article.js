@@ -4,6 +4,7 @@ window.publicationArticle = [
     title: 'A browser lab for learning by doing',
     parts: [
       'Type a short message into a lesson, change one character, and compare the two hashes. The change is obvious on screen even though the outputs are the same length. That is the idea behind the proposed Orange Purse playground. Let people work with an example, compare the results, and then open the actual JavaScript for the operation. Start with sample or generated data so the lesson needs neither a wallet nor a real recovery phrase.\n\nThe lessons begin with secure randomness, encoding, and hashing. **Encoding** changes how bytes are represented, for example as hexadecimal, Base64, or Base58. **Hashing** creates a fixed-length fingerprint of the input. A hash does not hide a short predictable input from someone who can guess it, and an encoded value can be decoded. The proposed first lesson can make those differences visible.',
+      [0, 27],
       [0, 17],
       'The plan uses three categories. Current public-key algorithms such as Ed25519 and Bitcoin’s Schnorr signatures can be threatened by a sufficiently capable quantum computer. Symmetric encryption and hashes can stay useful with suitable parameters. New public-key standards such as ML-KEM, ML-DSA, and SLH-DSA address different parts of the migration.',
       [0, 34]
@@ -15,6 +16,7 @@ window.publicationArticle = [
     parts: [
       'A digital signature lets someone verify a message against a public key. In the example below, Ed25519 uses a 32-byte public key and a 64-byte signature. ML-DSA-65 uses a 1,952-byte public key and a 3,309-byte signature. Base64 renders those signatures as 88 and 4,412 characters respectively. Raw byte counts and printed character counts answer different questions, so the playground should display both.',
       [0, 58],
+      [0, 56],
       'The two samples show how similar calls for generating, signing, and verifying can make comparisons easy to build. The underlying algorithms, keys, sizes, and security assumptions still differ. A lesson should invite readers to change the message or the signature and verify again. The larger catalog can add Bitcoin ECDSA and Schnorr, all three ML-DSA parameter sets, hash-based SLH-DSA, and clearly labeled experiments with Falcon.',
       [0, 62],
       [0, 64]
