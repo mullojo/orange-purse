@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "quantum-readiness-updates",
+    title: "Quantum Readiness Updates",
+    date: "2026-12-07",
+    description: "A December 2026 snapshot of post-quantum deployments, Bitcoin’s public research, funding routes, and the live Orange Purse Playground.",
+    image: "assets/covers/quantum-readiness-updates.jpg",
+    topics: ["Quantum resilience", "Post-quantum cryptography", "Funding"]
+  },
+  {
     slug: "post-quantum-playground",
     title: "Orange Purse Post-Quantum Playground",
     date: "2026-12-06",
