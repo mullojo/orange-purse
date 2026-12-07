@@ -159,10 +159,10 @@
       </figure>`
   };
 
-  const components = { 'encoding-explorer': encoding, 'merkle-explorer': merkle, 'hybrid-simulator': hybrid, 'storage-calculator': storage };
-  const widgets = { 27: 'encoding-explorer', 112: 'merkle-explorer', 126: 'hybrid-simulator', 174: 'storage-calculator' };
+  const components = { 'signing-demo': window.playgroundSigningDemo, 'encoding-explorer': encoding, 'merkle-explorer': merkle, 'hybrid-simulator': hybrid, 'storage-calculator': storage };
+  const widgets = { 27: 'encoding-explorer', 58: 'signing-demo', 112: 'merkle-explorer', 126: 'hybrid-simulator', 174: 'storage-calculator' };
   const panels = {
-    11: 'playbook-topics', 56: 'playbook-signatures', 58: 'playbook-comparison', 91: 'playbook-chart',
+    11: 'playbook-topics', 56: 'playbook-signatures', 91: 'playbook-chart',
     139: 'playbook-exposure', 159: 'playbook-libraries', 168: 'playbook-chart', 190: 'playbook-privacy',
     198: 'numbered-steps', 203: 'writing'
   };
