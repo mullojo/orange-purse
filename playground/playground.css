@@ -73,7 +73,7 @@
   border-radius: 16px;
   background: #fff;
 }
-.lab-panel[hidden], .lab-results [hidden] { display: none; }
+.lab-panel[hidden], .lab-results [hidden], .lab-controls [hidden] { display: none; }
 .lab-panel-head h2 {
   margin: 0;
   font-size: clamp(1.52rem, 3vw, 2.52rem);
@@ -130,6 +130,41 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 12px;
 }
+.lab-options summary > span { margin-inline-start: .5rem; color: var(--muted); font-weight: 500; }
+.lab-flow, .lab-choice-list {
+  min-inline-size: 0;
+  margin: 16px 0 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--project-line);
+  border-radius: 8px;
+}
+.lab-flow legend, .lab-choice-list legend { padding-inline: 5px; font-weight: 700; }
+.lab-choice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 211px), 1fr));
+  gap: 5px 10px;
+}
+.lab-controls .lab-choice-list label, .lab-controls .lab-check {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4px 0;
+  margin: 0;
+  gap: 9px;
+}
+.lab-choice-list small { display: block; color: var(--muted); font-weight: 500; }
+.lab-controls input[type="checkbox"] { width: 1rem; height: 1rem; margin: .22em 0 0; accent-color: var(--accent); flex: none; }
+.lab-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  padding-inline-start: 1.4rem;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.lab-steps [aria-current="step"] { color: var(--accent); font-weight: 700; }
+.lab-steps [data-done] { color: var(--ink); }
 .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .lab-actions button { font-family: inherit; cursor: pointer; }
 .lab-actions button:disabled { opacity: .6; cursor: default; }
@@ -153,8 +188,8 @@
 .lab-result dl div { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; }
 .lab-result dt { color: var(--muted); }
 .lab-result dd { margin: 0; text-align: right; font: 500 .76rem/1.5 var(--mono); }
-.lab-result details, .lab-code { margin-top: 10px; border-top: 1px solid var(--project-line); padding-top: 8px; font-size: .83rem; }
-.lab-result summary, .lab-code summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+.lab-result details, .lab-code, .lab-options { margin-top: 10px; border-top: 1px solid var(--project-line); padding-top: 8px; font-size: .83rem; }
+.lab-result summary, .lab-code summary, .lab-options summary { color: var(--accent); font-weight: 650; cursor: pointer; }
 .lab-result pre {
   max-height: 10rem;
   margin: 4px 0;

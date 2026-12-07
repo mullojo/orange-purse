@@ -67,8 +67,10 @@
           <li><a href="#encryption"><strong>Encryption</strong><span>Encrypt, decrypt, and test tampering</span></a></li>
           <li><a href="#derivation"><strong>Key derivation</strong><span>Derive keys from two kinds of input</span></a></li>
           <li><a href="#merkle-proofs"><strong>Merkle proofs</strong><span>Reveal one field and verify its proof</span></a></li>
+          <li><a href="#signed-batches"><strong>Signed batches</strong><span>Sign many records at once</span></a></li>
           <li><a href="#hybrid-cryptography"><strong>Hybrid cryptography</strong><span>Compare X-Wing and ML-KEM-768</span></a></li>
           <li><a href="#signed-records"><strong>Signed records</strong><span>Verify an Orange Grid demo receipt</span></a></li>
+          <li><a href="#key-rotation"><strong>Key rotation</strong><span>Change keys and keep the same identity</span></a></li>
         </ul>
       </nav>
 
@@ -100,11 +102,22 @@
         <section class="lab-panel" id="signatures" aria-labelledby="signatures-title" hidden>
           <div class="lab-panel-head">
             <h2 id="signatures-title" tabindex="-1">Sign and verify a message</h2>
-            <p>Compare Bitcoin’s BIP340 Schnorr with post-quantum ML-DSA-65. Sign the sample, then edit it and verify again.</p>
+            <p>Sign the sample and check that the signatures match. Then change a character and check the same signatures again.</p>
           </div>
           <div class="lab-controls">
             <label for="signature-message">Message <span class="byte-count" data-count></span></label>
             <textarea id="signature-message" rows="2" maxlength="4096" spellcheck="false">Hello, Orange Purse!</textarea>
+            <details class="lab-options" data-signature-options>
+              <summary>Choose algorithms <span data-signature-count>2 selected</span></summary>
+              <fieldset class="lab-choice-list">
+                <legend>Choose one to three algorithms</legend>
+                <label><input type="checkbox" value="schnorr" checked disabled><span><strong>BIP340 Schnorr</strong><small>Used by Bitcoin Taproot</small></span></label>
+                <label><input type="checkbox" value="ml-dsa" checked disabled><span><strong>ML-DSA-65</strong><small>Standardized post-quantum signature</small></span></label>
+                <label><input type="checkbox" value="ed25519" disabled><span><strong>Ed25519</strong><small>Used by Solana accounts</small></span></label>
+                <label><input type="checkbox" value="falcon" disabled><span><strong>Falcon-512 padded</strong><small>Compact post-quantum signature · Round 3 format</small></span></label>
+                <label><input type="checkbox" value="slh-dsa" disabled><span><strong>SLH-DSA-SHA2-128s</strong><small>Hash-based post-quantum signature · may take longer</small></span></label>
+              </fieldset>
+            </details>
             <div class="lab-actions">
               <button type="button" class="project-button primary" data-action="sign" disabled>Sign with fresh keys</button>
               <button type="button" class="project-button secondary" data-action="verify" disabled>Verify signatures</button>
@@ -113,10 +126,10 @@
             <p class="lab-status" role="status"></p>
           </div>
           <div class="lab-results"></div>
-          <p class="lab-context">Bitcoin Taproot uses BIP340 signatures. Here both algorithms sign laboratory text. ML-DSA-65 illustrates the different data sizes Orange Grid research must account for.</p>
+          <p class="lab-context">Each algorithm signs the same sample text. The sizes and timings show what this run produced on your device. The algorithms use different security parameters.</p>
           <details class="lab-code">
             <summary>JavaScript, libraries, and standards</summary>
-            <p><a href="https://github.com/paulmillr/noble-curves/tree/2.0.1">@noble/curves 2.0.1</a> · <a href="https://github.com/paulmillr/noble-post-quantum/tree/0.7.1">@noble/post-quantum 0.7.1</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP340</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a></p>
+            <p><a href="https://github.com/paulmillr/noble-curves/tree/2.0.1">@noble/curves 2.0.1</a> · <a href="https://github.com/paulmillr/noble-post-quantum/tree/0.7.1">@noble/post-quantum 0.7.1</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP340</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> · <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a></p>
             <pre><code></code></pre>
           </details>
         </section>
@@ -303,6 +316,79 @@
           <details class="lab-code">
             <summary>JavaScript, libraries, and Orange Grid design</summary>
             <p><a href="https://github.com/paulmillr/noble-post-quantum/tree/0.7.1">@noble/post-quantum 0.7.1</a> · <a href="https://github.com/paulmillr/noble-hashes/tree/2.0.1">@noble/hashes 2.0.1</a> · <a href="https://github.com/paulmillr/scure-base/tree/2.0.0">@scure/base 2.0.0</a> · <a href="../publications/posts/design-orange-grid-layer-2/index.html#article-peer-signing">Offer, claim, and confirmation</a></p>
+            <pre><code></code></pre>
+          </details>
+        </section>
+
+        <section class="lab-panel" id="signed-batches" aria-labelledby="batches-title" hidden>
+          <div class="lab-panel-head">
+            <h2 id="batches-title" tabindex="-1">Sign many records at once</h2>
+            <p>Create a batch of sample journal entries. Pick one entry and check that it belongs to the signed batch. Then change its text and see which check fails.</p>
+          </div>
+          <div class="lab-controls">
+            <label for="batch-size">Batch size</label>
+            <span class="lab-select">
+              <select id="batch-size" disabled>
+                <option value="4">4 records</option>
+                <option value="16">16 records</option>
+                <option value="1000">1,000 records</option>
+              </select>
+            </span>
+            <div class="lab-actions">
+              <button type="button" class="project-button primary" data-action="build" disabled>Create signed batch</button>
+            </div>
+            <fieldset data-batch-fields class="lab-flow" hidden>
+              <legend>Check one record</legend>
+              <div class="lab-fields">
+                <div><label for="batch-index">Record number</label><input id="batch-index" type="number" min="1" step="1" required value="1"></div>
+                <div><label for="batch-value">Record text</label><input id="batch-value" type="text" maxlength="128" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <div class="lab-actions">
+                <button type="button" class="project-button primary" data-action="verify" disabled>Check record</button>
+                <button type="button" class="project-button secondary" data-action="edit" disabled>Change the sample text</button>
+              </div>
+            </fieldset>
+            <p class="lab-status" role="status"></p>
+          </div>
+          <div class="lab-results"></div>
+          <p class="lab-context">The publisher signs a fingerprint of the entire batch called a Merkle root. The signature identifies which root the publisher approved. A short proof connects one entry to that root. The size comparison counts signatures and raw proof hashes. Record text, public keys, and proof metadata add their own bytes.</p>
+          <details class="lab-code">
+            <summary>JavaScript, libraries, and research</summary>
+            <p><a href="https://github.com/paulmillr/noble-post-quantum/tree/0.7.1">@noble/post-quantum 0.7.1</a> · <a href="https://github.com/paulmillr/noble-hashes/tree/2.0.1">@noble/hashes 2.0.1</a> · <a href="../publications/posts/solana-post-quantum-research/index.html#article-batching">Sign once and prove each record belongs</a></p>
+            <pre><code></code></pre>
+          </details>
+        </section>
+
+        <section class="lab-panel" id="key-rotation" aria-labelledby="rotation-title" hidden>
+          <div class="lab-panel-head">
+            <h2 id="rotation-title" tabindex="-1">Change keys and keep the same identity</h2>
+            <p>Help Alex register a recovery key before losing access to the original key. Then check whether an older backup still shows who can sign for Alex today.</p>
+          </div>
+          <div class="lab-controls">
+            <ol class="lab-steps" aria-label="Key rotation progress">
+              <li data-rotation-step>Create identity</li>
+              <li data-rotation-step>Register recovery key</li>
+              <li data-rotation-step>Switch signing key</li>
+            </ol>
+            <div class="lab-actions">
+              <button type="button" class="project-button primary" data-action="advance" disabled>Create Alex’s identity</button>
+              <button type="button" class="project-button secondary" data-action="reset" hidden disabled>Start over</button>
+            </div>
+            <fieldset class="lab-flow" data-rotation-controls hidden>
+              <legend>Check a copy of Alex’s key list</legend>
+              <label class="lab-check"><input type="checkbox" data-checkpoint checked><span>The verifier knows the latest version</span></label>
+              <div class="lab-actions">
+                <button type="button" class="project-button secondary" data-action="current" disabled>Check latest copy</button>
+                <button type="button" class="project-button secondary" data-action="backup" disabled>Check older backup</button>
+              </div>
+            </fieldset>
+            <p class="lab-status" role="status"></p>
+          </div>
+          <div class="lab-results"></div>
+          <p class="lab-context">A signed copy can be authentic and still be out of date. The verifier needs a trusted record of the latest version to tell the difference.</p>
+          <details class="lab-code">
+            <summary>JavaScript, libraries, and research</summary>
+            <p><a href="https://github.com/paulmillr/noble-curves/tree/2.0.1">@noble/curves 2.0.1</a> · <a href="https://github.com/paulmillr/noble-post-quantum/tree/0.7.1">@noble/post-quantum 0.7.1</a> · <a href="https://github.com/paulmillr/noble-hashes/tree/2.0.1">@noble/hashes 2.0.1</a> · <a href="https://github.com/paulmillr/scure-base/tree/2.0.0">@scure/base 2.0.0</a> · <a href="../publications/posts/solana-post-quantum-research/index.html#article-recovery">Keep identity stable while keys change</a></p>
             <pre><code></code></pre>
           </details>
         </section>

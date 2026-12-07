@@ -1,8 +1,10 @@
 export { schnorr } from '@noble/curves/secp256k1.js';
-export { x25519 } from '@noble/curves/ed25519.js';
+export { ed25519, x25519 } from '@noble/curves/ed25519.js';
 export { sha256, sha512 } from '@noble/hashes/sha2.js';
 export { sha3_512 } from '@noble/hashes/sha3.js';
 export { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
+export { falcon512padded } from '@noble/post-quantum/falcon.js';
+export { slh_dsa_sha2_128s } from '@noble/post-quantum/slh-dsa.js';
 export { ml_kem768 } from '@noble/post-quantum/ml-kem.js';
 export { ml_kem768_x25519 } from '@noble/post-quantum/hybrid.js';
 export { gcm } from '@noble/ciphers/aes.js';

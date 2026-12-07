@@ -58,7 +58,7 @@
   }
 
   const {
-    sha256, sha512, sha3_512, schnorr, ml_dsa65, x25519, ml_kem768, ml_kem768_x25519,
+    sha256, sha512, sha3_512, schnorr, ed25519, ml_dsa65, falcon512padded, slh_dsa_sha2_128s, x25519, ml_kem768, ml_kem768_x25519,
     base16, base58, base64: base64Codec, gcm, xchacha20poly1305, hkdf, argon2idAsync
   } = playgroundCrypto;
   const encoder = new TextEncoder();
@@ -74,10 +74,13 @@
     { name: 'SHA-512', family: 'SHA-2', digest: sha512 },
     { name: 'SHA3-512', family: 'SHA-3', digest: sha3_512 }
   ];
-  const signers = [
-    { name: 'BIP340 Schnorr', family: 'Classical · Bitcoin', algorithm: schnorr },
-    { name: 'ML-DSA-65', family: 'Post-quantum', algorithm: ml_dsa65 }
-  ];
+  const signatureOptions = {
+    schnorr: { name: 'BIP340 Schnorr', family: 'Classical · Bitcoin', algorithm: schnorr },
+    'ml-dsa': { name: 'ML-DSA-65', family: 'Post-quantum · FIPS 204', algorithm: ml_dsa65 },
+    ed25519: { name: 'Ed25519', family: 'Classical · Solana accounts', algorithm: ed25519 },
+    falcon: { name: 'Falcon-512 padded', family: 'Post-quantum · Round 3', algorithm: falcon512padded },
+    'slh-dsa': { name: 'SLH-DSA-SHA2-128s', family: 'Hash-based · FIPS 205', algorithm: slh_dsa_sha2_128s }
+  };
   const exchanges = [
     { name: 'X25519', family: 'Classical · Web', exchange: runX25519 },
     { name: 'ML-KEM-768', family: 'Post-quantum', exchange: () => runKem(ml_kem768) }
@@ -197,9 +200,64 @@
     };
   }
 
-  function rootFromDisclosure(field, value, siblings) {
+  function rootFromProof(leaf, siblings) {
     return siblings.reduce((child, { isLeft, hash }) =>
-      isLeft ? merkleBranch(hash, child) : merkleBranch(child, hash), merkleLeaf(field, value));
+      isLeft ? merkleBranch(hash, child) : merkleBranch(child, hash), leaf);
+  }
+
+  function rootFromDisclosure(field, value, siblings) {
+    return rootFromProof(merkleLeaf(field, value), siblings);
+  }
+
+  function batchSample(index) {
+    return 'Sample journal entry ' + (index + 1);
+  }
+
+  function batchLeaf(index, text) {
+    return merkleLeaf('Record ' + (index + 1), text);
+  }
+
+  function buildBatchTree(count) {
+    const paddedCount = 2 ** Math.ceil(Math.log2(count));
+    const padding = sha256(Uint8Array.of(2));
+    const leaves = Array.from({ length: paddedCount }, (_, index) =>
+      index < count ? batchLeaf(index, batchSample(index)) : padding);
+    const levels = [leaves];
+    while (levels.at(-1).length > 1) {
+      const previous = levels.at(-1);
+      levels.push(Array.from({ length: previous.length / 2 }, (_, index) =>
+        merkleBranch(previous[2 * index], previous[2 * index + 1])));
+    }
+    return levels;
+  }
+
+  function batchPath(levels, index) {
+    return levels.slice(0, -1).map((level, depth) => {
+      const position = index >> depth;
+      return { isLeft: position % 2 === 1, hash: level[position ^ 1] };
+    });
+  }
+
+  function batchCommitment(count, root) {
+    return encoder.encode(JSON.stringify(['orange-purse-batch-v1', count, hex(root)]));
+  }
+
+  function createSignedBatch(count) {
+    const levels = buildBatchTree(count);
+    const root = levels.at(-1)[0];
+    const signedRoot = signWithFreshKey(ml_dsa65, batchCommitment(count, root));
+    return { count, levels, root, signedRoot };
+  }
+
+  function checkBatchRecord(batch, index, text) {
+    const { count, levels, root, signedRoot } = batch;
+    const path = batchPath(levels, index);
+    const computedRoot = rootFromProof(batchLeaf(index, text), path);
+    return {
+      signatureValid: verifySignature(ml_dsa65, batchCommitment(count, root), signedRoot.publicKey, signedRoot.signature),
+      proofValid: hex(computedRoot) === hex(root),
+      computedRoot
+    };
   }
 
   function gridBody(type, fields) {
@@ -237,6 +295,48 @@
     });
   }
 
+  function keyListId(entry) {
+    return hex(sha256(encoder.encode(JSON.stringify([entry.body, hex(entry.signature)]))));
+  }
+
+  function signKeyList({ identity, activeKey, recoveryKey, previous }, signer, algorithm) {
+    const body = {
+      type: 'orange-purse-key-list-v1',
+      identity,
+      version: previous ? previous.body.version + 1 : 1,
+      previous: previous ? keyListId(previous) : null,
+      activeKey,
+      recoveryKey
+    };
+    const signature = algorithm.sign(encoder.encode(JSON.stringify(body)), signer.secretKey);
+    return { body, signature };
+  }
+
+  function checkKeyList(history, originalKey, checkpoint) {
+    const identity = hex(sha256(originalKey));
+    const authorized = history.length >= 1 && history.length <= 3 && history.every(({ body, signature }, index) => {
+      const previous = history[index - 1];
+      if (body.type !== 'orange-purse-key-list-v1' || body.identity !== identity || body.version !== index + 1 ||
+          body.previous !== (previous ? keyListId(previous) : null)) return false;
+      const payload = encoder.encode(JSON.stringify(body));
+      if (index < 2) {
+        if (body.activeKey !== hex(originalKey) || (index === 0 ? body.recoveryKey !== null : !body.recoveryKey)) return false;
+        return ed25519.verify(signature, payload, originalKey);
+      }
+      if (body.activeKey === previous.body.activeKey || body.recoveryKey !== previous.body.recoveryKey) return false;
+      const registeredRecoveryKey = base16.decode(previous.body.recoveryKey.toUpperCase());
+      return ml_dsa65.verify(signature, payload, registeredRecoveryKey);
+    });
+    const candidate = history.at(-1);
+    let freshness = 'Unknown';
+    if (checkpoint && candidate) {
+      freshness = candidate.body.version === checkpoint.body.version && keyListId(candidate) === keyListId(checkpoint)
+        ? 'Current'
+        : 'Out of date';
+    }
+    return { authorized, freshness };
+  }
+
   function add(parent, tag, content, className) {
     const element = document.createElement(tag);
     if (content !== undefined) element.textContent = content;
@@ -266,6 +366,7 @@
         const verdict = add(card, 'p', result.verdict.text, 'lab-verdict');
         verdict.dataset.match = String(result.verdict.match);
       }
+      if (!Object.keys(result.outputs).length) return;
       const details = add(card, 'details');
       details.open = outputWasOpen[index] ?? false;
       add(details, 'summary', 'Inspect output');
@@ -353,10 +454,21 @@
 
   function setupSignatures(panel) {
     const status = panel.querySelector('.lab-status');
+    const choices = [...panel.querySelectorAll('[data-signature-options] input')];
+    const signersSelected = () => choices.filter(choice => choice.checked).map(choice => signatureOptions[choice.value]);
     let signed = [];
+    let busy = false;
+
+    function updateChoices() {
+      const count = signersSelected().length;
+      panel.querySelector('[data-signature-count]').textContent = count + ' selected';
+      for (const choice of choices) {
+        choice.disabled = busy || (choice.checked ? count === 1 : count === 3);
+      }
+    }
 
     function drawSignatures(verifications = []) {
-      renderResults(panel, signers, signed.map(({ publicKey, signature, keyTime, signTime }, index) => {
+      renderResults(panel, signersSelected(), signed.map(({ publicKey, signature, keyTime, signTime }, index) => {
         const encoded = base64(signature);
         const verification = verifications[index];
         const metrics = {
@@ -381,29 +493,55 @@
     });
     const verify = enableAction(panel, 'verify', status, 'Verification failed to run. Try signing again.', () => {
       const message = encoder.encode(input.value);
-      const verifications = signers.map(({ algorithm }, index) => {
+      const verifications = signersSelected().map(({ algorithm }, index) => {
         const { publicKey, signature } = signed[index];
         const [valid, elapsed] = measure(() => verifySignature(algorithm, message, publicKey, signature));
         return { valid, elapsed };
       });
       drawSignatures(verifications);
       const validCount = verifications.filter(verification => verification.valid).length;
-      status.textContent = `${validCount} of ${signers.length} signatures match the current message.`;
+      status.textContent = `${validCount} of ${verifications.length} signatures match the current message.`;
     });
     verify.disabled = true;
-    enableAction(panel, 'sign', status, 'Signing failed. Try generating fresh demo keys again.', () => {
+    const sign = enableAction(panel, 'sign', status, 'Signing failed. Try generating fresh demo keys again.', async () => {
       const message = encoder.encode(input.value);
-      signed = signers.map(({ algorithm }) => signWithFreshKey(algorithm, message));
-      verify.disabled = false;
-      drawSignatures();
-      status.textContent = 'Signed with fresh demo keys. Verify now, or change a character and verify again.';
+      const edit = panel.querySelector('[data-action="edit"]');
+      busy = true;
+      sign.disabled = verify.disabled = input.disabled = edit.disabled = true;
+      updateChoices();
+      status.textContent = 'Generating keys and signing the sample…';
+      try {
+        // Let the browser show progress before the slower algorithms start.
+        await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+        signed = signersSelected().map(({ algorithm }) => signWithFreshKey(algorithm, message));
+        drawSignatures();
+        status.textContent = 'Signed with fresh demo keys. Verify now, or change a character and verify again.';
+      } finally {
+        busy = false;
+        sign.disabled = input.disabled = edit.disabled = false;
+        verify.disabled = !signed.length;
+        updateChoices();
+      }
     });
+    for (const choice of choices) {
+      choice.addEventListener('change', () => {
+        signed = [];
+        verify.disabled = true;
+        updateChoices();
+        drawSignatures();
+        status.textContent = 'Selection changed. Sign the sample to compare the chosen algorithms.';
+      });
+    }
+    updateChoices();
     drawSignatures();
     setCode(panel, [
       "import { schnorr } from '@noble/curves/secp256k1.js';",
       "import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';",
+      "import { ed25519 } from '@noble/curves/ed25519.js';",
+      "import { falcon512padded } from '@noble/post-quantum/falcon.js';",
+      "import { slh_dsa_sha2_128s } from '@noble/post-quantum/slh-dsa.js';",
       measure.toString(), signWithFreshKey.toString(), verifySignature.toString(),
-      "const message = new TextEncoder().encode('Hello, Orange Purse!');\nfor (const algorithm of [schnorr, ml_dsa65]) {\n  const { publicKey, signature } = signWithFreshKey(algorithm, message);\n  console.log(verifySignature(algorithm, message, publicKey, signature));\n}"
+      "const message = new TextEncoder().encode('Hello, Orange Purse!');\n// Use the algorithms chosen in the picker.\nconst selected = [schnorr, ml_dsa65];\nfor (const algorithm of selected) {\n  const { publicKey, signature } = signWithFreshKey(algorithm, message);\n  console.log(verifySignature(algorithm, message, publicKey, signature));\n}"
     ]);
   }
 
@@ -703,7 +841,7 @@
     setCode(panel, [
       "import { sha256 } from '@noble/hashes/sha2.js';",
       'const encoder = new TextEncoder();',
-      merkleLeaf.toString(), merkleBranch.toString(), buildFourFieldProof.toString(), rootFromDisclosure.toString(),
+      merkleLeaf.toString(), merkleBranch.toString(), buildFourFieldProof.toString(), rootFromProof.toString(), rootFromDisclosure.toString(),
       'const fields = ' + JSON.stringify(fields, null, 2) + ';',
       "const { root, siblings } = buildFourFieldProof(fields, 1);\nconst computed = rootFromDisclosure('Role', 'Research collaborator', siblings);\nconsole.log(root.every((byte, i) => byte === computed[i]));"
     ]);
@@ -852,6 +990,261 @@
     ]);
   }
 
+  function setupSignedBatches(panel) {
+    const size = panel.querySelector('#batch-size');
+    const checkFields = panel.querySelector('[data-batch-fields]');
+    const indexInput = panel.querySelector('#batch-index');
+    const value = panel.querySelector('#batch-value');
+    const status = panel.querySelector('.lab-status');
+    const cards = [
+      { name: 'One signature per entry', family: 'Storage comparison' },
+      { name: 'One signature for the batch', family: 'Storage comparison' },
+      { name: 'Result for this entry', family: 'Verification' }
+    ];
+    let batch;
+
+    function draw(check) {
+      if (!batch) {
+        renderResults(panel, []);
+        return;
+      }
+      const { count, root, signedRoot, levels, buildTime } = batch;
+      const rawProof = root.length * (levels.length - 1);
+      const signatureBytes = signedRoot.signature.length;
+      const results = [
+        {
+          metrics: {
+            'Signatures': number.format(count), 'Signature per entry': bytes(signatureBytes),
+            'Total bytes': bytes(count * signatureBytes)
+          },
+          outputs: {}
+        },
+        {
+          metrics: {
+            'Shared signature': bytes(signatureBytes), 'Proof per entry': bytes(rawProof),
+            'Total bytes': bytes(signatureBytes + count * rawProof),
+            'Batch setup time': time(buildTime), 'Sign root': time(signedRoot.signTime)
+          },
+          outputs: {
+            'Signed batch header · JSON': decoder.decode(batchCommitment(count, root)),
+            'Publisher’s public key · Base64': base64(signedRoot.publicKey),
+            'Root signature · Base64': base64(signedRoot.signature)
+          }
+        }
+      ];
+      if (check) {
+        const { signatureValid, proofValid, elapsed, computedRoot } = check;
+        const recordNumber = indexInput.valueAsNumber;
+        const path = batchPath(levels, recordNumber - 1);
+        results.push({
+          metrics: {
+            'Record number': number.format(recordNumber),
+            'Publisher signature': signatureValid ? 'Valid' : 'Invalid',
+            'Entry belongs to batch': proofValid ? 'Yes' : 'No',
+            'Check time': time(elapsed)
+          },
+          outputs: {
+            'Root from this entry · hex': hex(computedRoot),
+            'Proof hashes in order · JSON': JSON.stringify(path.map(({ isLeft, hash }) =>
+              [isLeft ? 'left' : 'right', hex(hash)]), null, 2)
+          },
+          verdict: {
+            match: signatureValid && proofValid,
+            text: signatureValid && proofValid ? 'Entry verified' : 'Entry could not be verified'
+          }
+        });
+      }
+      renderResults(panel, cards, results);
+    }
+
+    size.disabled = false;
+    size.addEventListener('change', () => {
+      batch = undefined;
+      checkFields.hidden = true;
+      draw();
+      status.textContent = 'Create a signed batch at the new size.';
+    });
+    enableAction(panel, 'build', status, 'Could not create the signed batch. Try again.', () => {
+      const [created, buildTime] = measure(() => createSignedBatch(Number(size.value)));
+      batch = { ...created, buildTime };
+      indexInput.max = batch.count;
+      indexInput.value = 1;
+      value.value = batchSample(0);
+      edit.textContent = 'Change the sample text';
+      checkFields.hidden = false;
+      draw();
+      status.textContent = 'Batch signed. Check the first entry or choose another record number.';
+    });
+    enableAction(panel, 'verify', status, 'Could not check the entry. Try again.', () => {
+      if (!indexInput.reportValidity()) return;
+      const [check, elapsed] = measure(() => checkBatchRecord(batch, indexInput.valueAsNumber - 1, value.value));
+      draw({ ...check, elapsed });
+      status.textContent = check.signatureValid && check.proofValid
+        ? 'Both checks passed. This entry belongs to the signed batch.'
+        : check.signatureValid
+          ? 'The publisher’s signature is valid. The edited entry failed its membership check.'
+          : 'The publisher’s signature could not be verified.';
+    });
+    const edit = enableAction(panel, 'edit', status, 'Could not change the sample text.', () => {
+      if (!indexInput.reportValidity()) return;
+      const original = batchSample(indexInput.valueAsNumber - 1);
+      value.value = value.value === original ? original + ' (edited)' : original;
+      updateEditLabel();
+      draw();
+      status.textContent = 'Check the entry again to see whether this text belongs to the batch.';
+    });
+    function updateEditLabel() {
+      const hasChanged = indexInput.validity.valid && value.value !== batchSample(indexInput.valueAsNumber - 1);
+      edit.textContent = hasChanged ? 'Restore the sample text' : 'Change the sample text';
+    }
+    indexInput.addEventListener('input', () => {
+      value.value = indexInput.validity.valid ? batchSample(indexInput.valueAsNumber - 1) : '';
+      updateEditLabel();
+      draw();
+      status.textContent = 'Check this record number against the signed batch.';
+    });
+    value.addEventListener('input', () => {
+      updateEditLabel();
+      draw();
+      status.textContent = 'Entry edited. Check it again against the same signed batch.';
+    });
+    draw();
+    setCode(panel, [
+      "import { sha256 } from '@noble/hashes/sha2.js';",
+      "import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';",
+      "import { base16 } from '@scure/base';",
+      'const encoder = new TextEncoder();\nconst hex = ' + hex.toString() + ';',
+      measure.toString(), signWithFreshKey.toString(), verifySignature.toString(),
+      merkleLeaf.toString(), merkleBranch.toString(), rootFromProof.toString(),
+      batchSample.toString(), batchLeaf.toString(), buildBatchTree.toString(), batchPath.toString(),
+      batchCommitment.toString(), createSignedBatch.toString(), checkBatchRecord.toString(),
+      "const batch = createSignedBatch(4);\nconsole.log(checkBatchRecord(batch, 0, batchSample(0)));\nconsole.log(checkBatchRecord(batch, 0, 'Changed entry'));"
+    ]);
+  }
+
+  function setupKeyRotation(panel) {
+    const status = panel.querySelector('.lab-status');
+    const checkControls = panel.querySelector('[data-rotation-controls]');
+    const checkpoint = panel.querySelector('[data-checkpoint]');
+    const steps = [...panel.querySelectorAll('[data-rotation-step]')];
+    const nextActions = ['Create Alex’s identity', 'Register recovery key', 'Switch to a new signing key'];
+    const cards = [
+      { name: 'Alex’s identity', family: 'Current key list' },
+      { name: 'What the verifier sees', family: 'Verification' }
+    ];
+    let history = [];
+    let original;
+    let recovery;
+
+    function draw(checked, result) {
+      const latest = history.at(-1);
+      if (!latest) {
+        renderResults(panel, []);
+        return;
+      }
+      const { body } = latest;
+      const results = [{
+        metrics: {
+          'Person': 'Alex', 'Version': body.version,
+          'Signing key': body.version === 3 ? 'New · ML-DSA-65' : 'Original · Ed25519',
+          'Recovery key': body.recoveryKey ? 'Registered' : 'Still to register'
+        },
+        outputs: {
+          'Stable identity ID · hex': body.identity,
+          'Current key list · JSON': JSON.stringify(body, null, 2)
+        }
+      }];
+      if (result) {
+        results.push({
+          metrics: {
+            'Copy checked': 'Version ' + checked.body.version,
+            'Signatures and key changes': result.authorized ? 'Valid' : 'Invalid',
+            'Freshness': result.freshness
+          },
+          outputs: {
+            'Checked key list · JSON': JSON.stringify(checked.body, null, 2),
+            'Signature · Base64': base64(checked.signature)
+          }
+        });
+      }
+      renderResults(panel, cards.slice(0, results.length), results);
+    }
+
+    function updateSteps() {
+      const version = history.length;
+      steps.forEach((step, index) => {
+        step.toggleAttribute('data-done', index < version);
+        if (index === version) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      advance.hidden = version === 3;
+      if (version < 3) advance.textContent = nextActions[version];
+      reset.hidden = version === 0;
+      checkControls.hidden = version !== 3;
+      draw();
+    }
+
+    function checkCopy(version) {
+      const copy = history.slice(0, version);
+      const result = checkKeyList(copy, original.publicKey, checkpoint.checked ? history.at(-1) : null);
+      draw(copy.at(-1), result);
+      if (!result.authorized) status.textContent = 'This copy could not be authenticated.';
+      else if (result.freshness === 'Unknown') status.textContent = 'The signatures are valid. Without a known latest version, the verifier cannot tell how current this copy is.';
+      else if (result.freshness === 'Out of date') status.textContent = 'This backup is authentic. It predates the switch to Alex’s new signing key.';
+      else status.textContent = 'This copy is authentic and current. It shows Alex’s new signing key.';
+    }
+
+    const current = enableAction(panel, 'current', status, 'Could not check the current copy.', () => checkCopy(3));
+    enableAction(panel, 'backup', status, 'Could not check the older backup.', () => checkCopy(2));
+    const advance = enableAction(panel, 'advance', status, 'Could not complete this step. Try again.', () => {
+      const previous = history.at(-1);
+      if (!previous) {
+        original = ed25519.keygen();
+        history.push(signKeyList({
+          identity: hex(sha256(original.publicKey)), activeKey: hex(original.publicKey), recoveryKey: null
+        }, original, ed25519));
+        status.textContent = 'Alex’s identity is ready. Register a recovery key while the original key is available.';
+      } else if (history.length === 1) {
+        recovery = ml_dsa65.keygen();
+        history.push(signKeyList({ ...previous.body, recoveryKey: hex(recovery.publicKey), previous }, original, ed25519));
+        original = { publicKey: original.publicKey };
+        status.textContent = 'Recovery key registered. The lab has set aside the original secret key to simulate losing access.';
+      } else {
+        const replacement = ml_dsa65.keygen();
+        history.push(signKeyList({ ...previous.body, activeKey: hex(replacement.publicKey), previous }, recovery, ml_dsa65));
+        status.textContent = 'Alex’s signing key changed and the identity stayed the same. Check the latest copy or the older backup.';
+      }
+      updateSteps();
+      if (history.length === 3) current.focus();
+    });
+    const reset = enableAction(panel, 'reset', status, 'Could not restart the demo.', () => {
+      history = [];
+      original = recovery = undefined;
+      checkpoint.checked = true;
+      updateSteps();
+      status.textContent = 'Ready to create a new demo identity.';
+      advance.focus();
+    });
+    checkpoint.addEventListener('change', () => {
+      draw();
+      status.textContent = 'Check either copy again with this verifier setting.';
+    });
+    updateSteps();
+    setCode(panel, [
+      "import { ed25519 } from '@noble/curves/ed25519.js';",
+      "import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';",
+      "import { sha256 } from '@noble/hashes/sha2.js';",
+      "import { base16 } from '@scure/base';",
+      'const encoder = new TextEncoder();\nconst hex = ' + hex.toString() + ';',
+      keyListId.toString(), signKeyList.toString(), checkKeyList.toString(),
+      'const original = ed25519.keygen();\nconst recovery = ml_dsa65.keygen();\nconst replacement = ml_dsa65.keygen();',
+      'const first = signKeyList({\n  identity: hex(sha256(original.publicKey)),\n  activeKey: hex(original.publicKey),\n  recoveryKey: null\n}, original, ed25519);',
+      'const backup = signKeyList({\n  ...first.body, recoveryKey: hex(recovery.publicKey), previous: first\n}, original, ed25519);',
+      'const latest = signKeyList({\n  ...backup.body, activeKey: hex(replacement.publicKey), previous: backup\n}, recovery, ml_dsa65);',
+      'console.log(checkKeyList([first, backup, latest], original.publicKey, latest));\nconsole.log(checkKeyList([first, backup], original.publicKey, latest));'
+    ]);
+  }
+
   setupHashing(document.querySelector('#hashing'));
   setupSignatures(document.querySelector('#signatures'));
   setupExchanges(document.querySelector('#key-establishment'));
@@ -861,4 +1254,6 @@
   setupMerkleProof(document.querySelector('#merkle-proofs'));
   setupHybrid(document.querySelector('#hybrid-cryptography'));
   setupSignedRecords(document.querySelector('#signed-records'));
+  setupSignedBatches(document.querySelector('#signed-batches'));
+  setupKeyRotation(document.querySelector('#key-rotation'));
 })();
