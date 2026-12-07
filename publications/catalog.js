@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "solana-post-quantum-research",
+    title: "Solana Post-Quantum Research",
+    date: "2026-12-07",
+    description: "What Solana’s quantum roadmap teaches Bitcoin and Orange Grid about compact signatures, recovery keys, and signing records in batches.",
+    image: "assets/covers/solana-post-quantum-research.webp",
+    topics: ["Post-quantum cryptography", "Quantum resilience", "Layer 2"]
+  },
+  {
     slug: "quantum-readiness-updates",
     title: "Quantum Readiness Updates",
     date: "2026-12-07",

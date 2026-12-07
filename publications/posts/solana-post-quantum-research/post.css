@@ -1,0 +1,73 @@
+.solana-cards, .solana-outputs, .solana-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+.solana-cards { margin: 1.2rem 0; }
+.solana-cards > div, .solana-outputs > div, .solana-tasks label {
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid var(--orange-line);
+  border-radius: .75rem;
+  background: var(--paper);
+}
+.solana-cards svg { width: 1.2rem; height: 1.2rem; margin-bottom: .45rem; color: var(--accent); }
+.solana-cards strong { display: block; line-height: 1.3; }
+.solana-kicker, .solana-chart-note, .solana-tasks small { color: var(--muted); font-size: .86rem; }
+.solana-cards p { margin: .35rem 0 0; }
+.solana-chart, .solana-flow {
+  padding: clamp(.9rem, 3vw, 1.4rem);
+  margin: 1.3rem 0;
+  border: 1px solid var(--orange-line);
+  border-radius: .9rem;
+  background: var(--orange-soft);
+}
+.solana-chart h3, .solana-flow h3, .solana-widget h3 { margin: 0 0 .35rem; }
+.solana-chart figcaption p { margin: 0 0 .9rem; color: var(--muted); font-size: .88rem; }
+.solana-chart ul { list-style: none; padding: 0; margin: 0; }
+.solana-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem .6rem;
+  margin: .55rem 0;
+  font-size: .9rem;
+}
+.solana-chart li strong { font-variant-numeric: tabular-nums; }
+.solana-chart li div {
+  grid-column: 1 / -1;
+  height: .5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #edd9cc;
+}
+.solana-chart li div span { display: block; min-width: 2px; height: 100%; border-radius: inherit; background: #c34b23; }
+.solana-chart .baseline div span { background: #62584f; }
+.solana-chart .lattice div span { background: #735395; }
+.solana-chart .hash div span { background: #407663; }
+.solana-flow ol { display: flex; flex-wrap: wrap; gap: .65rem 2rem; padding-inline-start: 1.25rem; }
+.solana-widget { scroll-margin-top: 1.25rem; }
+.solana-select, .solana-fieldset { font-weight: 650; }
+.solana-select { display: grid; justify-items: start; gap: .35rem; margin: .9rem 0; }
+.solana-select select, .solana-widget button {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--orange-line);
+  border-radius: .55rem;
+  background: var(--paper);
+}
+.solana-fieldset { padding: 0; border: 0; margin: .75rem 0; min-width: 0; }
+.solana-counts { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.solana-counts label { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; font-weight: 500; cursor: pointer; }
+.solana-widget input { flex: none; margin: 0; accent-color: var(--accent); }
+.solana-outputs { margin: .9rem 0; }
+.solana-outputs dt { line-height: 1.35; font-size: .87rem; color: var(--muted); }
+.solana-outputs dd { margin: .35rem 0 0; font-weight: 800; font-size: clamp(1.14rem, 2.6vw, 1.5rem); }
+.solana-tasks label { display: flex; align-items: flex-start; gap: .55rem; cursor: pointer; line-height: 1.4; }
+.solana-tasks label:has(input:checked) { background: var(--orange-soft); }
+.solana-tasks input { margin-top: .22rem; }
+.solana-tasks small { display: block; margin-top: .2rem; }
+.solana-progress { display: grid; gap: .35rem; margin: .8rem 0 1rem; font-weight: 650; }
+.solana-progress progress { width: 100%; height: .65rem; border: 0; border-radius: 999px; overflow: hidden; accent-color: var(--accent); }
+.solana-progress progress::-webkit-progress-bar { background: #edd9cc; }
+.solana-progress progress::-webkit-progress-value { background: var(--accent); }
+.solana-widget button { margin-top: .9rem; color: var(--accent); font-weight: 650; }
