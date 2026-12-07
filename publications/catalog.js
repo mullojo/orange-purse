@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "quantum-resilient-bitcoin-wallets",
+    title: "Quantum-Resilient Bitcoin Wallets",
+    date: "2026-12-06",
+    description: "Four practical wallet improvements under today’s Bitcoin rules, with interactive fee models, exposure benchmarks, and a shared engineering roadmap.",
+    image: "assets/covers/quantum-resilient-bitcoin-wallets.jpg",
+    topics: ["Quantum resilience", "Self-custody"]
+  },
+  {
     slug: "quantum-ready-future-safety",
     title: "Quantum Ready Future Safety",
     date: "2026-12-06",

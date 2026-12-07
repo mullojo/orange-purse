@@ -1,0 +1,82 @@
+.wallet-exhibit h3 { margin-top: 0; }
+.wallet-exhibit figcaption, .wallet-exhibit .exhibit-subtitle { margin-top: .75rem; }
+.wallet-two-up, .wallet-milestones, .wallet-test-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.wallet-two-up > div, .wallet-mockup, .wallet-test-cards li, .wallet-milestones fieldset {
+  padding: .9rem;
+  border: 1px solid var(--orange-line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.wallet-two-up h3 { margin: 0 0 .5rem; }
+.wallet-source-diagram img, .wallet-two-up img { display: block; width: 100%; height: auto; margin-inline: auto; }
+.wallet-source-diagram img { max-width: 420px; }
+.wallet-mockup { max-width: 31rem; margin-inline: auto; }
+.wallet-sliders { margin-block: 1rem; }
+.wallet-wallet-head { display: grid; gap: .25rem; }
+.wallet-wallet-head strong { font-size: clamp(1.35rem, 3vw, 1.85rem); font-variant-numeric: tabular-nums; }
+.wallet-monitor { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; margin-block: 1.2rem; }
+.wallet-monitor svg { width: 9rem; }
+.wallet-legend { display: grid; gap: .55rem; margin: 0; }
+.wallet-legend dd { margin: 0 0 0 1.05rem; color: var(--muted); }
+.wallet-legend dt span, .wallet-swatch { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .4rem; }
+.wallet-chart { width: 100%; height: auto; color: var(--ink); }
+.wallet-chart text { fill: currentColor; font: 15px var(--mono); }
+.wallet-series { display: flex; flex-wrap: wrap; gap: .25rem .9rem; border: 0; padding: .35rem 0; margin: .7rem 0; }
+.wallet-series label, .wallet-milestones label { display: flex; align-items: baseline; gap: .4rem; }
+.wallet-data summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.wallet-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wallet-controls button {
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--orange-line);
+  border-radius: 9px;
+  color: var(--accent);
+  background: var(--paper);
+  font-weight: 700;
+  cursor: pointer;
+}
+.wallet-controls button:hover { border-color: var(--accent); }
+.wallet-search { display: grid; gap: .25rem; max-width: 30rem; }
+.wallet-search input {
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border-radius: 8px;
+  border: 1px solid var(--orange-line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.wallet-test-cards { list-style: none; padding: 0 !important; }
+.wallet-test-cards li { margin: 0 !important; line-height: 1.45; }
+.wallet-test-cards li > span { display: block; color: var(--muted); font-size: .9em; }
+.wallet-test-cards li > p { margin: .5rem 0 0; }
+.wallet-progress { display: flex; align-items: center; gap: .65rem; margin: .65rem 0 1rem; }
+.wallet-progress progress { width: 100%; accent-color: var(--accent); }
+.wallet-milestones fieldset { min-width: 0; }
+.wallet-milestones label { margin-top: .4rem; line-height: 1.45; }
+.wallet-milestones input, .wallet-series input { accent-color: var(--accent); }
+.wallet-step-panel ol { margin-block: 0; }
+.wallet-step-panel li + li { margin-top: .55rem; }
+.wallet-step-panel li p { margin: 0; }
+.wallet-step-panel li p span { color: var(--ink); font-size: inherit; font-weight: 700; }
+.wallet-baseline > div > div, .wallet-fee-examples > div > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .3rem .8rem;
+  align-items: baseline;
+}
+.wallet-baseline p, .wallet-fee-examples p { margin: 0; }
+.wallet-baseline p:last-child, .wallet-fee-examples p:nth-child(2) {
+  color: var(--accent);
+  font-weight: 650;
+}
+.wallet-fee-examples > div > div { grid-template-columns: minmax(0, 1fr) auto minmax(3.6em, auto); }
+.wallet-fee-examples > div > div > span { text-align: right; }
+.wallet-package-list > div > div p { margin: .1rem 0 .4rem; }
+.wallet-census h1, .wallet-census h2 { margin: .25rem 0; font-size: clamp(1.55rem, 4vw, 2rem); color: var(--accent); }
+@media (max-width: 560px) {
+  .wallet-two-up, .wallet-milestones, .wallet-test-cards { grid-template-columns: minmax(0, 1fr); }
+}

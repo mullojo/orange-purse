@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four practical wallet improvements under today’s Bitcoin rules, with interactive fee models, exposure benchmarks, and a shared engineering roadmap.">
+  <title>Quantum-Resilient Bitcoin Wallets · Purse Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/publications.css?v=5">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vue@3.5.24/dist/vue.global.prod.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.3.0/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="post.css">
+  <script defer src="transcript.js"></script>
+  <script defer src="citations.js"></script>
+  <script defer src="exhibit-data.js"></script>
+  <script defer src="exhibits.js"></script>
+  <link rel="stylesheet" href="../../assets/article.css?v=3">
+  <script defer src="article.js"></script>
+  <link rel="stylesheet" href="../../assets/social.css?v=3">
+  <script defer src="social.js"></script>
+  <script defer src="../../assets/social.js?v=11"></script>
+  <script defer src="../../catalog.js?v=10"></script>
+  <script defer src="../../assets/reader.js?v=6"></script>
+</head>
+<body>
+  <a class="skip" href="#conversation">Skip to the publication</a>
+  <div id="app">
+    <header class="masthead">
+      <div class="shell masthead-inner flex items-center justify-between">
+        <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">₿</span><span>Purse Lab<span class="brand-sub"> / Publications</span></span></a>
+        <a class="original" href="https://chatgpt.com/share/6b161c6c-39c4-83e8-a2d5-6ee285412766" target="_blank" rel="noopener noreferrer">Original chat <i data-lucide="external-link" aria-hidden="true"></i></a>
+      </div>
+    </header>
+    <section class="hero shell" aria-labelledby="title">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <h1 id="title">Quantum-Resilient <span>Bitcoin Wallets</span></h1>
+          <p class="hero-meta"><time datetime="2026-12-06">December 6, 2026</time><span aria-hidden="true">·</span><span v-text="view === 'chat' ? 'ChatGPT conversation' : view === 'social' ? 'Purse Lab social cards' : 'Purse Lab article'"></span></p>
+        </div>
+        <div class="hero-art"><img src="../../assets/covers/quantum-resilient-bitcoin-wallets.jpg" alt="Copper-colored coins sit in separate compartments of an ivory tray, with an orange key beside one pair." width="1400" height="700" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section class="shell post-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="eyebrow">TL;DR</h2>
+      <p class="summary-lead">Bitcoin wallets can reduce avoidable public-key exposure today. Choose coins with shared keys in mind, retire old addresses without losing track of payments, and show what the wallet can actually verify.</p>
+      <ul class="summary-grid">
+        <li>
+          <span class="summary-icon" aria-hidden="true"><i data-lucide="key-round" aria-hidden="true"></i></span>
+          <div><h3><a href="#article-coin-selection">Choose coins by the key they share</a></h3>
+            <p>Use the fee sliders to see when spending related deposits together is worth the added cost.</p></div>
+        </li>
+        <li>
+          <span class="summary-icon" aria-hidden="true"><i data-lucide="archive" aria-hidden="true"></i></span>
+          <div><h3><a href="#article-retirement">Retire old addresses and keep watching</a></h3>
+            <p>Preserve address history across recovery and alert the owner if an old address receives another payment.</p></div>
+        </li>
+        <li>
+          <span class="summary-icon" aria-hidden="true"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></span>
+          <div><h3><a href="#article-exposure">Make exposure visible and measurable</a></h3>
+            <p>Distinguish known exposure from unknown status and compare the outcomes of different wallet policies.</p></div>
+        </li>
+      </ul>
+    </section>
+    <div v-cloak class="shell reading-toolbar">
+      <div class="reading-tabs" v-if="readingTabs.length > 1" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
+        <button v-for="tab in readingTabs" :key="tab.id" type="button" role="tab"
+          :id="tab.id + '-tab'" :aria-selected="view === tab.id" :aria-controls="tab.id + '-panel'"
+          :tabindex="view === tab.id ? 0 : -1" @click="setView(tab.id)">{{ tab.label }}</button>
+      </div>
+      <publication-neighbors compact :view="view"></publication-neighbors>
+    </div>
+    <main v-cloak id="conversation">
+      <div v-show="view === 'article'" id="article-panel" role="tabpanel" aria-labelledby="article-tab">
+        <publication-article v-if="view === 'article'" :sections="articleSections"></publication-article>
+      </div>
+      <div v-show="view === 'social'" id="social-panel" role="tabpanel" aria-labelledby="social-tab">
+        <publication-social v-if="view === 'social'"></publication-social>
+      </div>
+      <div v-show="view === 'chat'" id="chat-panel" :role="readingTabs.length > 1 ? 'tabpanel' : undefined"
+        :aria-labelledby="readingTabs.length > 1 ? 'chat-tab' : undefined">
+        <div v-if="view === 'chat'" class="shell reader">
+          <aside class="reader-nav">
+            <nav aria-label="In this conversation">
+              <p class="eyebrow">In this conversation</p>
+              <ol>
+                <li v-for="turn in turns" :key="turn.id">
+                  <a :href="'#'+turn.id" :aria-current="active === turn.id ? 'location' : undefined"><span>{{ turn.number }}</span>{{ turn.label }}</a>
+                </li>
+              </ol>
+            </nav>
+            <div class="aside-bottom">
+              <a href="#coin-selection"><i data-lucide="wallet" aria-hidden="true"></i> Coin selection</a>
+              <a href="#engineering-plan"><i data-lucide="list-checks" aria-hidden="true"></i> Engineering plan</a>
+              <a href="transcript.js" download><i data-lucide="download" aria-hidden="true"></i> Original transcript</a>
+            </div>
+          </aside>
+          <div class="thread">
+            <section v-for="turn in turns" :id="turn.id" :key="turn.id" class="turn" :aria-labelledby="turn.id+'-label'">
+              <div class="turn-label"><h2 :id="turn.id+'-label'" class="eyebrow"><span>{{ turn.number }}</span> {{ turn.label }}</h2><a :href="'#'+turn.id" :aria-label="'Link to '+turn.label"><i data-lucide="link-2" aria-hidden="true"></i></a></div>
+              <div class="prompt"><p class="speaker">You</p><div class="prompt-text">{{ turn.prompt }}</div></div>
+              <div class="answer">
+                <div class="speaker answer-speaker"><span class="spark" aria-hidden="true">✦</span> ChatGPT</div>
+                <div class="prose">
+                  <template v-for="(block, index) in turn.blocks" :key="index">
+                    <div v-if="block.html" class="transcript-block" :class="block.panel && ['source-panel', block.panel]" v-html="block.html"></div>
+                    <component v-else :is="block.widget" v-bind="block.props"></component>
+                  </template>
+                </div>
+              </div>
+            </section>
+            <footer class="end"><a href="#title">Back to top <i data-lucide="chevron-up" aria-hidden="true"></i></a></footer>
+          </div>
+        </div>
+      </div>
+      <div class="shell publication-pagination"><publication-neighbors :view="view"></publication-neighbors></div>
+    </main>
+    <noscript><p class="shell">Enable JavaScript to read the publication, or <a href="transcript.js">open the original transcript file</a>.</p></noscript>
+  </div>
+</body>
+</html>

@@ -16,10 +16,17 @@
     funding: ['#fff8ee', '#f5e2cb', '#3f2b20', '#5e493a', '#9b4322', '#f5a469'],
     crypto: ['#fff5f4', '#f5e1ea', '#41263d', '#62445a', '#8a3767', '#ed9cbf'],
     baseline: ['#f5f8fa', '#dce8ee', '#172f3d', '#354d59', '#9a371b', '#f4a063'],
-    future: ['#fff8e9', '#f7e7c9', '#23352b', '#445349', '#a13c1c', '#ffac68']
+    future: ['#fff8e9', '#f7e7c9', '#23352b', '#445349', '#a13c1c', '#ffac68'],
+    wallets: ['#fff8ec', '#f5e3d6', '#382822', '#5d473c', '#9b3c21', '#efaa79']
   };
   const [background, gradient, ink, muted, accent, glow] = themes[themeName] || themes.roadmap;
   const editorialStyles = {
+    wallets: {
+      footer: 'QUANTUM-RESILIENT BITCOIN WALLETS',
+      cover: ['#3e241d', '#653c2d', '#fff6e7', '#f5e0d1', '#ffb17e'],
+      rows: ['#fffaf3', '#f7dfca', '#a77862'],
+      tiles: ['#fff5e7', '#f5f2e6', '#f8dbc1', '#e4e4cb', '#a77862', '#4f6041']
+    },
     future: {
       footer: 'QUANTUM READY FUTURE SAFETY',
       cover: ['#143226', '#27513b', '#fff8e7', '#e2ebdc', '#ffc38d'],
@@ -409,9 +416,8 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       }).join('')}`;
   }
 
-  function editorialBudget({ items }) {
+  function editorialBudget({ items, maximum = Math.max(...items.map(([, value]) => value)) }) {
     const [panel, badge, border] = editorialStyle.rows;
-    const max = Math.max(...items.map(([, value]) => value));
     return `
       <rect width="936" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".5"/>
       ${items.map(([name, value, formatted], i) => {
@@ -420,7 +426,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
           ${text([name], 42, y, { size: 32, weight: 750 })}
           ${text([formatted], 894, y, { size: 32, weight: 800, fill: accent, anchor: 'end' })}
           <rect x="42" y="${y + 17}" width="852" height="12" rx="6" fill="${badge}"/>
-          <rect x="42" y="${y + 17}" width="${852 * value / max}" height="12" rx="6" fill="${accent}"/>`;
+          <rect x="42" y="${y + 17}" width="${852 * value / maximum}" height="12" rx="6" fill="${accent}"/>`;
       }).join('')}`;
   }
 
