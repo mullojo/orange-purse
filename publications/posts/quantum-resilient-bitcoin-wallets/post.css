@@ -1,3 +1,32 @@
+.wallet-prompt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .55rem;
+}
+.wallet-prompt-header .speaker { margin: 0; }
+.wallet-prompt-header button {
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid var(--orange-line);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--paper);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.wallet-prompt-header button:hover { border-color: var(--accent); }
+.wallet-prompt .prompt-text { line-height: 1.55; }
+.wallet-prompt .prompt-text p { margin: 0; }
+.wallet-prompt .prompt-text p + p { margin-top: .7rem; }
+.wallet-prompt .prompt-preview {
+  max-height: 11rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: #c47551 transparent;
+  padding-inline-end: .6rem;
+}
 .wallet-exhibit h3 { margin-top: 0; }
 .wallet-exhibit figcaption, .wallet-exhibit .exhibit-subtitle { margin-top: .75rem; }
 .wallet-two-up, .wallet-milestones, .wallet-test-cards {
@@ -26,7 +55,7 @@
 .wallet-chart { width: 100%; height: auto; color: var(--ink); }
 .wallet-chart text { fill: currentColor; font: 15px var(--mono); }
 .wallet-series { display: flex; flex-wrap: wrap; gap: .25rem .9rem; border: 0; padding: .35rem 0; margin: .7rem 0; }
-.wallet-series label, .wallet-milestones label { display: flex; align-items: baseline; gap: .4rem; }
+.wallet-series label { display: flex; align-items: baseline; gap: .4rem; }
 .wallet-data summary { cursor: pointer; color: var(--accent); font-weight: 650; }
 .wallet-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
 .wallet-controls button {
@@ -53,10 +82,75 @@
 .wallet-test-cards li { margin: 0 !important; line-height: 1.45; }
 .wallet-test-cards li > span { display: block; color: var(--muted); font-size: .9em; }
 .wallet-test-cards li > p { margin: .5rem 0 0; }
-.wallet-progress { display: flex; align-items: center; gap: .65rem; margin: .65rem 0 1rem; }
-.wallet-progress progress { width: 100%; accent-color: var(--accent); }
-.wallet-milestones fieldset { min-width: 0; }
-.wallet-milestones label { margin-top: .4rem; line-height: 1.45; }
+.wallet-progress {
+  margin: 1rem 0 1.4rem;
+  padding: .85rem 1rem 1rem;
+  border: 1px solid var(--orange-line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.wallet-progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem .75rem;
+  margin-bottom: .6rem;
+  font-size: .9rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.wallet-progress-header output { white-space: nowrap; }
+.wallet-progress-header span {
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--accent);
+}
+.wallet-progress progress {
+  display: block;
+  width: 100%;
+  height: .65rem;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #f8e3d5;
+  color: var(--accent);
+  accent-color: var(--accent);
+}
+.wallet-progress progress::-webkit-progress-bar { background: #f8e3d5; border-radius: 999px; }
+.wallet-progress progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--orange));
+}
+.wallet-progress progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--orange));
+}
+.wallet-milestones fieldset { min-width: 0; margin: 0; padding: .65rem .85rem .85rem; }
+.wallet-milestones legend {
+  padding: .2rem .55rem;
+  border: 1px solid var(--orange-line);
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--orange-soft);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.wallet-milestones h4 { margin: .2rem .35rem .45rem; font-size: 1rem; line-height: 1.35; }
+.wallet-milestones label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .55rem;
+  align-items: start;
+  padding: .35rem;
+  border-radius: 6px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.wallet-milestones label:hover, .wallet-milestones label:has(input:checked) { background: var(--orange-soft); }
+.wallet-milestones input { margin: .25em 0 0; }
 .wallet-milestones input, .wallet-series input { accent-color: var(--accent); }
 .wallet-step-panel ol { margin-block: 0; }
 .wallet-step-panel li + li { margin-top: .55rem; }

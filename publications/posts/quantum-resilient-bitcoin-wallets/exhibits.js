@@ -10,6 +10,28 @@
   ];
   const days = [0, 15, 30, 45, 60, 75, 90];
 
+  const walletPrompt = {
+    props: { content: String, panelId: String },
+    setup(props) {
+      const expanded = Vue.ref(false);
+      const paragraphs = Vue.computed(() => props.content.trim().split(/\r?\n(?:[ \t]*\r?\n)+/));
+      return { expanded, paragraphs };
+    },
+    template: `
+      <div class="prompt wallet-prompt">
+        <div class="wallet-prompt-header">
+          <p class="speaker">You</p>
+          <button type="button" :aria-expanded="expanded" :aria-controls="panelId" @click="expanded = !expanded">
+            {{ expanded ? 'Collapse prompt' : 'See full prompt' }}
+          </button>
+        </div>
+        <div :id="panelId" class="prompt-text" :class="{ 'prompt-preview': !expanded }"
+          role="region" aria-label="Original prompt" :tabindex="expanded ? null : 0">
+          <p v-for="(paragraph, index) in paragraphs" :key="index">{{ paragraph }}</p>
+        </div>
+      </div>`
+  };
+
   const siblingFees = {
     setup() {
       const value = Vue.ref(200000);
@@ -181,17 +203,27 @@
     setup() {
       const checked = Vue.ref([]);
       const total = milestones.reduce((sum, [, , tasks]) => sum + tasks.length, 0);
-      return { milestones, checked, total };
+      const percent = Vue.computed(() => Math.round(checked.value.length / total * 100));
+      return { milestones, checked, total, percent };
     },
     template: `
       <section id="engineering-plan" class="exhibit wallet-exhibit">
         <h3>Phase 1 collaboration roadmap</h3>
-        <div class="wallet-progress"><progress :value="checked.length" :max="total" aria-label="Milestones checked"></progress>
-          <output aria-live="polite">{{ checked.length }}/{{ total }}</output></div>
+        <div class="wallet-progress">
+          <div class="wallet-progress-header">
+            <output aria-live="polite">{{ checked.length }} of {{ total }} tasks checked</output>
+            <span aria-hidden="true">{{ percent }}%</span>
+          </div>
+          <progress :value="checked.length" :max="total" aria-label="Roadmap checklist progress"></progress>
+        </div>
         <div class="wallet-milestones">
           <fieldset v-for="[weeks, title, tasks] in milestones" :key="weeks">
-            <legend>{{ weeks }}</legend><strong>{{ title }}</strong>
-            <label v-for="task in tasks" :key="task"><input v-model="checked" type="checkbox" :value="task">{{ task }}</label>
+            <legend>{{ weeks }}</legend>
+            <h4>{{ title }}</h4>
+            <label v-for="task in tasks" :key="task">
+              <input v-model="checked" type="checkbox" :value="task">
+              <span>{{ task }}</span>
+            </label>
           </fieldset>
         </div>
         <p class="exhibit-subtitle">Proposed milestones. The scope and schedule depend on contributors, funding and independent review.</p>
@@ -199,6 +231,7 @@
   };
 
   const components = {
+    'wallet-prompt': walletPrompt,
     'sibling-fees': siblingFees, 'exposure-monitor': exposureMonitor, 'exposure-model': exposureModel,
     'test-catalog': testCatalog, 'engineering-plan': engineeringPlan
   };
