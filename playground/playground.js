@@ -1,28 +1,10 @@
 (() => {
   const previews = {
-    'merkle-proofs': [
-      'Merkle proofs',
-      'Prove a record belongs to a set while sharing only the necessary hashes.',
-      'Build a tree, reveal one field, and verify its proof against the root. Change that field and test the proof again.',
-      'Bitcoin-style Merkle trees and selective disclosure for records'
-    ],
-    'hybrid-cryptography': [
-      'Hybrid cryptography',
-      'Combine classical and post-quantum primitives in one workflow.',
-      'Inspect what each component contributes to a hybrid exchange or signature and compare the bytes each adds.',
-      'X25519 with ML-KEM and classical with post-quantum signatures'
-    ],
     'wallet-recovery': [
       'Bitcoin backups and recovery',
       'Explore how wallet keys, addresses, and encrypted recovery exports fit together.',
       'Generate a disposable wallet, inspect its addresses, and rehearse backup and restore using sample data.',
       'BIP32 derivation, Bitcoin address formats, and Orange Purse recovery'
-    ],
-    'signed-records': [
-      'Orange Grid and New Web records',
-      'Follow cryptography through a transfer or a signed record.',
-      'Assemble a sample payload, sign it, and see which fields another participant needs to verify it.',
-      'Orange Grid transfer prototypes and New Web People Records'
     ]
   };
 
@@ -76,7 +58,7 @@
   }
 
   const {
-    sha256, sha512, sha3_512, schnorr, ml_dsa65, x25519, ml_kem768,
+    sha256, sha512, sha3_512, schnorr, ml_dsa65, x25519, ml_kem768, ml_kem768_x25519,
     base16, base58, base64: base64Codec, gcm, xchacha20poly1305, hkdf, argon2idAsync
   } = playgroundCrypto;
   const encoder = new TextEncoder();
@@ -98,7 +80,7 @@
   ];
   const exchanges = [
     { name: 'X25519', family: 'Classical · Web', exchange: runX25519 },
-    { name: 'ML-KEM-768', family: 'Post-quantum', exchange: runMLKem }
+    { name: 'ML-KEM-768', family: 'Post-quantum', exchange: () => runKem(ml_kem768) }
   ];
   const encodings = [
     { name: 'Hex', family: '16 symbols', codec: base16 },
@@ -146,14 +128,15 @@
     };
   }
 
-  function runMLKem() {
-    const bob = ml_kem768.keygen();
-    const { cipherText, sharedSecret } = ml_kem768.encapsulate(bob.publicKey);
+  function runKem(kem) {
+    const bob = kem.keygen();
+    const { cipherText, sharedSecret } = kem.encapsulate(bob.publicKey);
     return {
       bobPublicKey: bob.publicKey,
+      bobSecretKey: bob.secretKey,
       cipherText,
       aliceSecret: sharedSecret,
-      bobSecret: ml_kem768.decapsulate(cipherText, bob.secretKey)
+      bobSecret: kem.decapsulate(cipherText, bob.secretKey)
     };
   }
 
@@ -190,6 +173,68 @@
 
   function derivePassphraseKey(passphrase, salt) {
     return argon2idAsync(passphrase, salt, argonOptions);
+  }
+
+  function merkleLeaf(field, value) {
+    const data = encoder.encode(JSON.stringify([field, value]));
+    return sha256.create().update(Uint8Array.of(0)).update(data).digest();
+  }
+
+  function merkleBranch(left, right) {
+    return sha256.create().update(Uint8Array.of(1)).update(left).update(right).digest();
+  }
+
+  function buildFourFieldProof(fields, index) {
+    const leaves = fields.map(([field, value]) => merkleLeaf(field, value));
+    const branches = [merkleBranch(leaves[0], leaves[1]), merkleBranch(leaves[2], leaves[3])];
+    const branchIndex = index >> 1;
+    return {
+      root: merkleBranch(...branches),
+      siblings: [
+        { isLeft: index % 2 === 1, hash: leaves[index ^ 1] },
+        { isLeft: branchIndex === 1, hash: branches[branchIndex ^ 1] }
+      ]
+    };
+  }
+
+  function rootFromDisclosure(field, value, siblings) {
+    return siblings.reduce((child, { isLeft, hash }) =>
+      isLeft ? merkleBranch(hash, child) : merkleBranch(child, hash), merkleLeaf(field, value));
+  }
+
+  function gridBody(type, fields) {
+    return JSON.stringify(['orange-grid-demo-v1', type, fields]);
+  }
+
+  function offerBody(amount) {
+    return gridBody('offer', ['Alice', 'Bob', amount, 'demo-output-01']);
+  }
+
+  function signGridRecord(body, signer) {
+    const [signature, elapsed] = measure(() => ml_dsa65.sign(encoder.encode(body), signer.secretKey));
+    return { body, signature, elapsed };
+  }
+
+  function gridRecordId({ body, signature }) {
+    return hex(sha256(encoder.encode(JSON.stringify([body, hex(signature)]))));
+  }
+
+  function createGridReceipt(amount) {
+    const alice = ml_dsa65.keygen();
+    const bob = ml_dsa65.keygen();
+    const offer = signGridRecord(offerBody(amount), alice);
+    const claim = signGridRecord(gridBody('claim', [gridRecordId(offer)]), bob);
+    const confirmation = signGridRecord(gridBody('confirmation', [gridRecordId(claim)]), alice);
+    return { records: [offer, claim, confirmation], publicKeys: [alice.publicKey, bob.publicKey, alice.publicKey] };
+  }
+
+  function verifyGridReceipt(records, publicKeys) {
+    return records.map((record, index) => {
+      const [valid, elapsed] = measure(() =>
+        ml_dsa65.verify(record.signature, encoder.encode(record.body), publicKeys[index]));
+      const linkValid = index === 0 || JSON.parse(record.body)[2][0] === gridRecordId(records[index - 1]);
+      return { valid, elapsed, linkValid };
+    });
   }
 
   function add(parent, tag, content, className) {
@@ -397,8 +442,8 @@
     setCode(panel, [
       "import { x25519 } from '@noble/curves/ed25519.js';",
       "import { ml_kem768 } from '@noble/post-quantum/ml-kem.js';",
-      runX25519.toString(), runMLKem.toString(),
-      'const classical = runX25519();\nconst postQuantum = runMLKem();'
+      runX25519.toString(), runKem.toString(),
+      'const classical = runX25519();\nconst postQuantum = runKem(ml_kem768);'
     ]);
   }
 
@@ -581,10 +626,239 @@
     ]);
   }
 
+  function setupMerkleProof(panel) {
+    const fields = [
+      ['Project', 'Orange Purse'],
+      ['Role', 'Research collaborator'],
+      ['Region', 'Pacific'],
+      ['Cohort', 'Demo group A']
+    ];
+    const algorithm = [{ name: 'SHA-256 inclusion proof', family: 'Selective disclosure' }];
+    const selection = panel.querySelector('#merkle-field');
+    const value = panel.querySelector('#merkle-value');
+    const status = panel.querySelector('.lab-status');
+    let current;
+
+    function draw(verification) {
+      if (!current) {
+        renderResults(panel, algorithm);
+        return;
+      }
+      const { field, original, proof, elapsed } = current;
+      const metrics = {
+        'Root': bytes(proof.root.length), 'Sibling hashes': proof.siblings.length,
+        'Raw sibling hashes': bytes(proof.siblings.reduce((size, sibling) => size + sibling.hash.length, 0)),
+        'Build time': time(elapsed)
+      };
+      const outputs = { 'Original disclosed field · JSON': JSON.stringify([field, original]), 'Trusted root · hex': hex(proof.root) };
+      for (const [index, sibling] of proof.siblings.entries()) {
+        outputs['Step ' + (index + 1) + ' · ' + (sibling.isLeft ? 'left' : 'right') + ' sibling · hex'] = hex(sibling.hash);
+      }
+      if (verification) {
+        metrics['Verify time'] = time(verification.elapsed);
+        outputs['Checked field · JSON'] = JSON.stringify([field, value.value]);
+        outputs['Recomputed root · hex'] = hex(verification.root);
+      }
+      renderResults(panel, algorithm, [{
+        metrics, outputs,
+        verdict: verification && {
+          match: verification.valid,
+          text: verification.valid ? 'Proof matches the trusted root' : 'Proof does not match the trusted root'
+        }
+      }]);
+    }
+
+    const verify = enableAction(panel, 'check', status, 'The proof could not be verified.', () => {
+      const [root, elapsed] = measure(() => rootFromDisclosure(current.field, value.value, current.proof.siblings));
+      const valid = hex(root) === hex(current.proof.root);
+      draw({ root, elapsed, valid });
+      status.textContent = valid
+        ? 'Verified. The revealed value belongs to the original sample record.'
+        : 'Verification failed. The revealed value produces a different root.';
+    });
+    verify.disabled = true;
+    enableAction(panel, 'prove', status, 'The proof could not be built.', () => {
+      const index = Number(selection.value);
+      const [field, original] = fields[index];
+      const [proof, elapsed] = measure(() => buildFourFieldProof(fields, index));
+      current = { field, original, proof, elapsed };
+      value.value = original;
+      value.disabled = verify.disabled = false;
+      draw();
+      status.textContent = 'Proof ready. Verify the original value or edit it and verify again.';
+    });
+    selection.disabled = false;
+    selection.addEventListener('change', () => {
+      current = undefined;
+      value.value = fields[Number(selection.value)][1];
+      value.disabled = verify.disabled = true;
+      draw();
+      status.textContent = 'Build a proof for the newly selected field.';
+    });
+    value.addEventListener('input', () => {
+      draw();
+      status.textContent = 'Revealed value edited. Verify it against the same proof and root.';
+    });
+    draw();
+    setCode(panel, [
+      "import { sha256 } from '@noble/hashes/sha2.js';",
+      'const encoder = new TextEncoder();',
+      merkleLeaf.toString(), merkleBranch.toString(), buildFourFieldProof.toString(), rootFromDisclosure.toString(),
+      'const fields = ' + JSON.stringify(fields, null, 2) + ';',
+      "const { root, siblings } = buildFourFieldProof(fields, 1);\nconst computed = rootFromDisclosure('Role', 'Research collaborator', siblings);\nconsole.log(root.every((byte, i) => byte === computed[i]));"
+    ]);
+  }
+
+  function setupHybrid(panel) {
+    const mechanisms = [
+      { name: 'ML-KEM-768', family: 'Post-quantum', kem: ml_kem768 },
+      { name: 'X-Wing', family: 'ML-KEM-768 + X25519', kem: ml_kem768_x25519 }
+    ];
+    const status = panel.querySelector('.lab-status');
+    let exchanges = [];
+
+    function draw(tampered = []) {
+      const standalone = exchanges[0];
+      renderResults(panel, mechanisms, exchanges.map((sample, index) => {
+        const test = tampered[index];
+        const bobSecret = test?.secret ?? sample.bobSecret;
+        const match = hex(sample.aliceSecret) === hex(bobSecret);
+        const metrics = {
+          'Bob’s public key': bytes(sample.bobPublicKey.length), 'Alice’s ciphertext': bytes(sample.cipherText.length),
+          'Shared secret': bytes(sample.aliceSecret.length), 'Full exchange time': time(sample.elapsed)
+        };
+        if (index > 0) {
+          metrics['Extra public-key bytes'] = bytes(sample.bobPublicKey.length - standalone.bobPublicKey.length);
+          metrics['Extra ciphertext bytes'] = bytes(sample.cipherText.length - standalone.cipherText.length);
+        }
+        const outputs = {
+          'Bob’s public key · Base64': base64(sample.bobPublicKey),
+          'Alice’s original ciphertext · Base64': base64(sample.cipherText),
+          'Alice’s original secret · hex': hex(sample.aliceSecret),
+          'Bob’s secret · hex': hex(bobSecret)
+        };
+        if (test) {
+          metrics['Modified decapsulation'] = time(test.elapsed);
+          outputs['Modified ciphertext · Base64'] = base64(test.modified);
+        }
+        return { metrics, outputs, verdict: { match, text: match ? 'Alice and Bob derived the same secret' : 'Alice and Bob derived different secrets' } };
+      }));
+    }
+
+    const tamper = enableAction(panel, 'tamper', status, 'Modified decapsulation failed. Try a fresh run.', () => {
+      const changed = mechanisms.map(({ kem }, index) => {
+        const { cipherText, bobSecretKey } = exchanges[index];
+        const modified = flipBit(cipherText);
+        const [secret, elapsed] = measure(() => kem.decapsulate(modified, bobSecretKey));
+        return { modified, secret, elapsed };
+      });
+      draw(changed);
+      const mismatches = changed.filter(({ secret }, index) => hex(secret) !== hex(exchanges[index].aliceSecret)).length;
+      status.textContent = mismatches + ' of ' + mechanisms.length + ' modified ciphertexts produced a different secret for Bob.';
+    });
+    tamper.disabled = true;
+    enableAction(panel, 'exchange', status, 'The encapsulation runs failed. Try again.', () => {
+      exchanges = mechanisms.map(({ kem }) => {
+        const [sample, elapsed] = measure(() => runKem(kem));
+        return { ...sample, elapsed };
+      });
+      tamper.disabled = false;
+      draw();
+      const matches = exchanges.filter(({ aliceSecret, bobSecret }) => hex(aliceSecret) === hex(bobSecret)).length;
+      status.textContent = matches + ' of ' + mechanisms.length + ' original exchanges produced matching secrets.';
+    });
+    draw();
+    setCode(panel, [
+      "import { ml_kem768 } from '@noble/post-quantum/ml-kem.js';",
+      "import { ml_kem768_x25519 } from '@noble/post-quantum/hybrid.js';",
+      runKem.toString(), flipBit.toString(),
+      'for (const kem of [ml_kem768, ml_kem768_x25519]) {\n  const sample = runKem(kem);\n  const modified = flipBit(sample.cipherText);\n  const changedSecret = kem.decapsulate(modified, sample.bobSecretKey);\n  console.log(sample.aliceSecret, sample.bobSecret, changedSecret);\n}'
+    ]);
+  }
+
+  function setupSignedRecords(panel) {
+    const stages = [
+      { name: 'Offer', family: 'Alice · payer' },
+      { name: 'Claim', family: 'Bob · recipient' },
+      { name: 'Confirmation', family: 'Alice · payer' }
+    ];
+    const amount = panel.querySelector('#receipt-amount');
+    const status = panel.querySelector('.lab-status');
+    let receipt;
+
+    function draw(records = [], verdicts = []) {
+      renderResults(panel, stages, records.map((record, index) => {
+        const { body, signature, elapsed } = record;
+        const publicKey = receipt.publicKeys[index];
+        const verdict = verdicts[index];
+        const metrics = {
+          'Payload': bytes(encoder.encode(body).length), 'Public key': bytes(publicKey.length),
+          'Signature': bytes(signature.length), 'Sign time': time(elapsed)
+        };
+        if (verdict) {
+          metrics['Signature check'] = verdict.valid ? 'Pass' : 'Fail';
+          if (index > 0) metrics['Previous record link'] = verdict.linkValid ? 'Pass' : 'Fail';
+          metrics['Verify time'] = time(verdict.elapsed);
+        }
+        const match = verdict?.valid && verdict.linkValid;
+        return {
+          metrics,
+          outputs: {
+            'Payload · exact JSON': body,
+            'Record ID · SHA-256 hex': gridRecordId(record),
+            'Signer’s public key · Base64': base64(publicKey),
+            'Signature · Base64': base64(signature)
+          },
+          verdict: verdict && { match, text: match ? 'Record checks passed' : 'Record checks failed' }
+        };
+      }));
+    }
+
+    const verify = enableAction(panel, 'verify', status, 'The receipt could not be verified.', () => {
+      if (!amount.reportValidity()) return;
+      const [offer, claim, confirmation] = receipt.records;
+      const candidate = [{ ...offer, body: offerBody(amount.valueAsNumber) }, claim, confirmation];
+      const verdicts = verifyGridReceipt(candidate, receipt.publicKeys);
+      draw(candidate, verdicts);
+      const signatures = verdicts.filter(result => result.valid).length;
+      const links = verdicts.slice(1).filter(result => result.linkValid).length;
+      status.textContent = signatures === 3 && links === 2
+        ? 'Receipt verified. All three signatures and both links passed.'
+        : 'Receipt rejected. ' + signatures + ' of 3 signatures and ' + links + ' of 2 links passed.';
+    });
+    verify.disabled = true;
+    enableAction(panel, 'create', status, 'The receipt could not be signed. Try again.', () => {
+      if (!amount.reportValidity()) return;
+      receipt = createGridReceipt(amount.valueAsNumber);
+      draw(receipt.records);
+      verify.disabled = false;
+      status.textContent = 'Signed receipt ready. Verify it as issued or edit the offered amount first.';
+    });
+    amount.disabled = false;
+    amount.addEventListener('input', () => {
+      if (!receipt) return;
+      draw(receipt.records);
+      status.textContent = 'Offer edited. Verify against the original signatures and links.';
+    });
+    draw();
+    setCode(panel, [
+      "import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';",
+      "import { sha256 } from '@noble/hashes/sha2.js';",
+      "import { base16 } from '@scure/base';",
+      'const encoder = new TextEncoder();\nconst hex = ' + hex.toString() + ';',
+      measure.toString(), gridBody.toString(), offerBody.toString(), signGridRecord.toString(),
+      gridRecordId.toString(), createGridReceipt.toString(), verifyGridReceipt.toString(),
+      'const { records, publicKeys } = createGridReceipt(2500);\nconst original = verifyGridReceipt(records, publicKeys);\nrecords[0] = { ...records[0], body: offerBody(5000) };\nconst edited = verifyGridReceipt(records, publicKeys);'
+    ]);
+  }
+
   setupHashing(document.querySelector('#hashing'));
   setupSignatures(document.querySelector('#signatures'));
   setupExchanges(document.querySelector('#key-establishment'));
   setupRandomness(document.querySelector('#randomness'));
   setupEncryption(document.querySelector('#encryption'));
   setupDerivation(document.querySelector('#derivation'));
+  setupMerkleProof(document.querySelector('#merkle-proofs'));
+  setupHybrid(document.querySelector('#hybrid-cryptography'));
+  setupSignedRecords(document.querySelector('#signed-records'));
 })();

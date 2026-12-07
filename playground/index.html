@@ -48,6 +48,9 @@
           <li><a href="#randomness"><strong>Randomness and encoding</strong><span>Represent the same bytes three ways</span></a></li>
           <li><a href="#encryption"><strong>Encryption</strong><span>Encrypt, decrypt, and test tampering</span></a></li>
           <li><a href="#derivation"><strong>Key derivation</strong><span>Derive keys from two kinds of input</span></a></li>
+          <li><a href="#merkle-proofs"><strong>Merkle proofs</strong><span>Reveal one field and verify its proof</span></a></li>
+          <li><a href="#hybrid-cryptography"><strong>Hybrid cryptography</strong><span>Compare X-Wing and ML-KEM-768</span></a></li>
+          <li><a href="#signed-records"><strong>Signed records</strong><span>Verify an Orange Grid demo receipt</span></a></li>
         </ul>
       </nav>
 
@@ -204,6 +207,88 @@
           </details>
         </section>
 
+        <section class="lab-panel" id="merkle-proofs" aria-labelledby="merkle-title" hidden>
+          <div class="lab-panel-head">
+            <h2 id="merkle-title" tabindex="-1">Reveal a field and prove it belongs</h2>
+            <p>Pick one field from a four-field sample record. Build its proof, then edit the revealed value and check it against the original root again.</p>
+          </div>
+          <div class="lab-controls">
+            <div class="lab-fields">
+              <div>
+                <label for="merkle-field">Field to reveal</label>
+                <span class="lab-select">
+                  <select id="merkle-field" disabled>
+                    <option value="0">Project</option>
+                    <option value="1">Role</option>
+                    <option value="2">Region</option>
+                    <option value="3">Cohort</option>
+                  </select>
+                </span>
+              </div>
+              <div>
+                <label for="merkle-value">Revealed value</label>
+                <input id="merkle-value" type="text" value="Orange Purse" maxlength="128" autocomplete="off" spellcheck="false" disabled>
+              </div>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="project-button primary" data-action="prove" disabled>Build proof</button>
+              <button type="button" class="project-button secondary" data-action="check" disabled>Verify proof</button>
+            </div>
+            <p class="lab-status" role="status"></p>
+          </div>
+          <div class="lab-results"></div>
+          <p class="lab-context">The verifier uses the revealed field, the ordered sibling hashes, and a previously trusted root. This sample uses distinct prefixes for leaves and branches. Real selective disclosure also needs a design for hiding low-entropy fields.</p>
+          <details class="lab-code">
+            <summary>JavaScript and library</summary>
+            <p><a href="https://github.com/paulmillr/noble-hashes/tree/2.0.1">@noble/hashes 2.0.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc9162#section-2.1">Merkle hash construction in RFC 9162</a></p>
+            <pre><code></code></pre>
+          </details>
+        </section>
+
+        <section class="lab-panel" id="hybrid-cryptography" aria-labelledby="hybrid-title" hidden>
+          <div class="lab-panel-head">
+            <h2 id="hybrid-title" tabindex="-1">Establish a secret with X-Wing</h2>
+            <p>Compare standalone ML-KEM-768 with X-Wing, which combines ML-KEM-768 and X25519. Inspect the bytes each side sends, then flip a bit in the ML-KEM portion of each ciphertext and decapsulate again.</p>
+          </div>
+          <div class="lab-controls">
+            <div class="lab-actions">
+              <button type="button" class="project-button primary" data-action="exchange" disabled>Run both encapsulations</button>
+              <button type="button" class="project-button secondary" data-action="tamper" disabled>Flip a bit and decapsulate</button>
+            </div>
+            <p class="lab-status" role="status"></p>
+          </div>
+          <div class="lab-results"></div>
+          <p class="lab-context">Both mechanisms return a secret for a modified ciphertext in this test. Comparing it with Alice’s original shows that Alice and Bob no longer agree.</p>
+          <details class="lab-code">
+            <summary>JavaScript, library, and specification</summary>
+            <p><a href="https://github.com/paulmillr/noble-post-quantum/tree/0.7.1">@noble/post-quantum 0.7.1</a> · <a href="https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/">X-Wing Internet-Draft</a></p>
+            <pre><code></code></pre>
+          </details>
+        </section>
+
+        <section class="lab-panel" id="signed-records" aria-labelledby="records-title" hidden>
+          <div class="lab-panel-head">
+            <h2 id="records-title" tabindex="-1">Verify an Orange Grid demo receipt</h2>
+            <p>Alice signs an offer, Bob signs a claim that references the offer, and Alice signs a confirmation that references the claim. Create a receipt, then change the offered amount and verify the original signatures again.</p>
+          </div>
+          <div class="lab-controls">
+            <label for="receipt-amount">Offer from Alice to Bob (demo sats)</label>
+            <input id="receipt-amount" type="number" min="1" max="100000000" step="1" required value="2500" disabled>
+            <div class="lab-actions">
+              <button type="button" class="project-button primary" data-action="create" disabled>Create signed receipt</button>
+              <button type="button" class="project-button secondary" data-action="verify" disabled>Verify receipt</button>
+            </div>
+            <p class="lab-status" role="status"></p>
+          </div>
+          <div class="lab-results"></div>
+          <p class="lab-context">This sample checks the three signatures and their links. An Orange Grid transfer would also need witnesses to check that the referenced output can be spent and attest to settlement.</p>
+          <details class="lab-code">
+            <summary>JavaScript, libraries, and Orange Grid design</summary>
+            <p><a href="https://github.com/paulmillr/noble-post-quantum/tree/0.7.1">@noble/post-quantum 0.7.1</a> · <a href="https://github.com/paulmillr/noble-hashes/tree/2.0.1">@noble/hashes 2.0.1</a> · <a href="https://github.com/paulmillr/scure-base/tree/2.0.0">@scure/base 2.0.0</a> · <a href="../publications/posts/design-orange-grid-layer-2/index.html#article-peer-signing">Offer, claim, and confirmation</a></p>
+            <pre><code></code></pre>
+          </details>
+        </section>
+
         <section class="lab-panel" id="planned-preview" aria-labelledby="planned-title" hidden>
           <div class="lab-panel-head">
             <p class="lab-family">Planned experiment</p>
@@ -224,10 +309,7 @@
       <nav class="lab-directory lab-planned" aria-labelledby="roadmap-title">
         <h2 id="roadmap-title">Planned experiments</h2>
         <ul>
-          <li><a href="#merkle-proofs">Merkle proofs</a></li>
-          <li><a href="#hybrid-cryptography">Hybrid cryptography</a></li>
           <li><a href="#wallet-recovery">Bitcoin backups and recovery</a></li>
-          <li><a href="#signed-records">Orange Grid and New Web records</a></li>
         </ul>
       </nav>
     </div>

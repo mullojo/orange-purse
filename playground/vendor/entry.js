@@ -4,6 +4,7 @@ export { sha256, sha512 } from '@noble/hashes/sha2.js';
 export { sha3_512 } from '@noble/hashes/sha3.js';
 export { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
 export { ml_kem768 } from '@noble/post-quantum/ml-kem.js';
+export { ml_kem768_x25519 } from '@noble/post-quantum/hybrid.js';
 export { gcm } from '@noble/ciphers/aes.js';
 export { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
 export { argon2idAsync } from '@noble/hashes/argon2.js';
