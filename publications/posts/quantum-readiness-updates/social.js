@@ -12,9 +12,11 @@ window.publicationSocial = {
         icons: ['Globe', 'FlaskConical', 'Bitcoin']
       },
       photo: {
-        file: 'network-light-trails.jpg',
-        creator: 'Mahdi Bafande Mwon',
-        source: 'https://www.pexels.com/photo/blue-and-orange-light-streaks-13800328/'
+        file: 'sunrise-above-clouds.jpg',
+        creator: 'Tat Linh Nguyen',
+        provider: 'Unsplash',
+        source: 'https://unsplash.com/photos/sunrise-over-a-sea-of-clouds-from-above-jArY5z8DZzg',
+        license: 'https://unsplash.com/license'
       }
     },
     {

@@ -12,9 +12,12 @@ window.publicationSocial = {
         icons: ['FlaskConical', 'ChartNoAxesColumnIncreasing', 'CodeXml']
       },
       photo: {
-        file: 'oscilloscope-workbench.jpg',
-        creator: 'Ludovic Delot',
-        source: 'https://www.pexels.com/photo/a-digital-oscilloscope-on-a-table-with-a-keyboard-18471567/'
+        file: 'iridescent-silicon-wafer.jpg',
+        creator: 'Laura Ockel',
+        provider: 'Unsplash',
+        source: 'https://unsplash.com/photos/silicon-wafer-with-iridescent-microchip-grid-qOx9KsvpqcM',
+        license: 'https://unsplash.com/license',
+        placement: 'below'
       }
     },
     {

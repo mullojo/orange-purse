@@ -1,17 +1,24 @@
 # Purse Lab social image library
 
+Start with the [Unsplash editorial shortlist](UNSPLASH.md) for 28 warm, light-filled images reviewed in the social card crop. The index below has 65 additional Pexels references.
+
 65 free-to-use editorial photo references across 13 subjects. Each link opens the individual source, with its original crop, photographer credit, and download options.
 
-These images use the [Pexels License](https://www.pexels.com/license/), which permits editing and use in social posts. Credit is optional. Keep the credit when available and avoid implying that a person, organization, or brand shown endorses Purse Lab. Treat the images as illustrations of an idea unless the source documents the real event.
+The 65 Pexels references use the [Pexels License](https://www.pexels.com/license/), which permits editing and use in social posts. Credit is optional. Keep the credit when available and avoid implying that a person, organization, or brand shown endorses Purse Lab. Treat the images as illustrations of an idea unless the source documents the real event.
 
 ## Used in the current carousel covers
 
-| Local asset | Photographer | Source |
-| --- | --- | --- |
-| [network-light-trails.jpg](network-light-trails.jpg) | Mahdi Bafande Mwon | [Blue and Orange Light Streaks](https://www.pexels.com/photo/blue-and-orange-light-streaks-13800328/) |
-| [oscilloscope-workbench.jpg](oscilloscope-workbench.jpg) | Ludovic Delot | [A digital oscilloscope on a table with a keyboard](https://www.pexels.com/photo/a-digital-oscilloscope-on-a-table-with-a-keyboard-18471567/) |
-| [brass-key-pool.jpg](brass-key-pool.jpg) | George Becker | [Brass-colored Keys](https://www.pexels.com/photo/brass-colored-keys-333838/) |
-| [bitcoin-keyboard.jpg](bitcoin-keyboard.jpg) | Kaboompics.com | [Selective Focus of a Bitcoin on Laptop Computer](https://www.pexels.com/photo/selective-focus-of-a-bitcoin-on-laptop-computer-5980739/) |
+| Local asset | Photographer | Source | License |
+| --- | --- | --- | --- |
+| [sunrise-above-clouds.jpg](sunrise-above-clouds.jpg) | Tat Linh Nguyen | [Sunrise above the clouds](https://unsplash.com/photos/sunrise-over-a-sea-of-clouds-from-above-jArY5z8DZzg) | [Unsplash](https://unsplash.com/license) |
+| [iridescent-silicon-wafer.jpg](iridescent-silicon-wafer.jpg) | Laura Ockel | [Iridescent silicon](https://unsplash.com/photos/silicon-wafer-with-iridescent-microchip-grid-qOx9KsvpqcM) | [Unsplash](https://unsplash.com/license) |
+| [brass-key-pool.jpg](brass-key-pool.jpg) | George Becker | [Brass-colored Keys](https://www.pexels.com/photo/brass-colored-keys-333838/) | [Pexels](https://www.pexels.com/license/) |
+| [bitcoin-keyboard.jpg](bitcoin-keyboard.jpg) | Kaboompics.com | [Selective Focus of a Bitcoin on Laptop Computer](https://www.pexels.com/photo/selective-focus-of-a-bitcoin-on-laptop-computer-5980739/) | [Pexels](https://www.pexels.com/license/) |
+
+Earlier cover photos are available for reuse under the [Pexels License](https://www.pexels.com/license/).
+
+- [Blue and Orange Light Streaks](https://www.pexels.com/photo/blue-and-orange-light-streaks-13800328/) by Mahdi Bafande Mwon · [local JPEG](network-light-trails.jpg)
+- [A digital oscilloscope on a table with a keyboard](https://www.pexels.com/photo/a-digital-oscilloscope-on-a-table-with-a-keyboard-18471567/) by Ludovic Delot · [local JPEG](oscilloscope-workbench.jpg)
 
 ## Keys, locks, and privacy
 

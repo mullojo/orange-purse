@@ -454,8 +454,12 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       }).join('')}`;
   }
 
+  function photoCredit({ creator, provider = 'Pexels' }) {
+    return `Photo by ${creator} · ${provider}`;
+  }
+
   function photoPanel(image, photo) {
-    const credit = 'Photo by ' + photo.creator + ' · Pexels';
+    const credit = photoCredit(photo);
     const fontSize = fit([credit], 864, 20, 600);
     const pillWidth = Math.ceil(measure.measureText(credit).width) + 32;
     return `
@@ -538,7 +542,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       editorialStyle.cover : [background, gradient, ink, muted, accent];
     const artwork = image ? photoPanel(image, photo) : cover ? cover(diagram.icons) : editorialDiagrams[diagram.type](diagram);
     const description = [card.detail, describeDiagram(diagram)].filter(Boolean).join(' ');
-    const attribution = image ? `Photo by ${photo.creator} · Pexels. ${photo.source} · https://www.pexels.com/license/` :
+    const attribution = image ? `${photoCredit(photo)}. ${photo.source} · ${photo.license || 'https://www.pexels.com/license/'}` :
       artwork.includes('social-lucide') ? iconNotice : '';
     const credit = attribution ? `<metadata>${esc(attribution)}</metadata>` : '';
     const titleSize = fit(card.title, 936, 120, 800);
