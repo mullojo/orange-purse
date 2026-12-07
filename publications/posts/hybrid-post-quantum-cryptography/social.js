@@ -78,6 +78,11 @@ window.publicationSocial = {
             "Recover",
             "Use the safe path"
           ]
+        ],
+        "icons": [
+          "ScanEye",
+          "ShieldCheck",
+          "RotateCcw"
         ]
       }
     }

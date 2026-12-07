@@ -53,6 +53,11 @@ window.publicationSocial = {
             "Safeguards",
             "Test recovery"
           ]
+        ],
+        "icons": [
+          "ShieldCheck",
+          "Route",
+          "LifeBuoy"
         ]
       }
     },

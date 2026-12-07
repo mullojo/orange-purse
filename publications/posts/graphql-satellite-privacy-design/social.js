@@ -28,6 +28,12 @@ window.publicationSocial = {
             "Private contacts",
             "Separate permission"
           ]
+        ],
+        "icons": [
+          "ContactRound",
+          "Image",
+          "CalendarDays",
+          "LockKeyhole"
         ]
       }
     },

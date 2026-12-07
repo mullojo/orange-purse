@@ -24,6 +24,11 @@ window.publicationSocial = {
             "Confirm",
             "Payer confirms"
           ]
+        ],
+        "icons": [
+          "Send",
+          "HandCoins",
+          "BadgeCheck"
         ]
       }
     },
@@ -41,6 +46,9 @@ window.publicationSocial = {
           "Illustrative quorum",
           "Witnesses agree on one spend.",
           "Peers can verify a finality receipt."
+        ],
+        "icons": [
+          "Network"
         ]
       }
     },

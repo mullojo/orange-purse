@@ -76,6 +76,12 @@ window.publicationSocial = {
             "Bubbles",
             "Encrypt discussions"
           ]
+        ],
+        "icons": [
+          "Fingerprint",
+          "Blocks",
+          "WalletCards",
+          "MessagesSquare"
         ]
       }
     }

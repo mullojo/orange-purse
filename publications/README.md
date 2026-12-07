@@ -20,6 +20,8 @@ Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4,
 
 Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`. Next and Last links follow library order, wrap at both ends, and carry the current reading format to the destination.
 
+Social diagrams can add an `icons` array using PascalCase names from the existing [Lucide](https://lucide.dev/) library. Icons appear inline in both export formats. SVG exports include the [license notice for the pinned Lucide version](https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE). Labels and diagrams still render if the icon library is unavailable.
+
 ## Source and reconstructions
 
 Each post can load a local `citations.js` before the shared reader. Its keys are the zero-based exchange, rendered block, and source-marker positions, separated by dots. The reader uses the source URLs from the original when available. It labels related references and title searches in the expanded list and links back to the shared chat for citation context.

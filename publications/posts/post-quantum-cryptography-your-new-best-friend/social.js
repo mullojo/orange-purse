@@ -28,6 +28,12 @@ window.publicationSocial = {
             "XChaCha20-Poly1305",
             "Encrypt local data"
           ]
+        ],
+        "icons": [
+          "KeyRound",
+          "Signature",
+          "Fingerprint",
+          "LockKeyhole"
         ]
       }
     },

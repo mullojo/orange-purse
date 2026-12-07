@@ -93,6 +93,25 @@
     <circle cx="${x}" cy="${y}" r="${r + 11}" fill="none" stroke="currentColor" opacity=".33"/>
     <circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
 
+  // Lucide 0.468.0, including its Feather attribution. Keep the notice in exported SVGs.
+  const iconNotice = `ISC License
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
+
+  function icon(name, x, y, size) {
+    const lucide = window.lucide;
+    const node = name && lucide?.icons?.[name];
+    if (!node || !lucide.createElement) return '';
+    const [tag, attrs, children] = node;
+    const svg = lucide.createElement([tag, {
+      ...attrs, x, y, width: size, height: size,
+      stroke: accent, 'stroke-width': 1.75, class: 'social-lucide', 'aria-hidden': 'true'
+    }, children]);
+    return new XMLSerializer().serializeToString(svg);
+  }
+
   const illustrations = {
     keys: () => `
       <g transform="translate(121 92)" fill="none" stroke="currentColor">
@@ -127,30 +146,34 @@
   };
 
   const diagrams = {
-    flow(items) {
+    flow(items, icons) {
       return items.map(([name, detail], i) => {
         const x = 37 + i * 294;
         return box(x, 93, 257, 264) +
-          text([String(i + 1).padStart(2, '0')], x + 22, 149, { size: 24, fill: accent, spacing: 2 }) +
+          (icon(icons[i], x + 22, 120, 43) ||
+            text([String(i + 1).padStart(2, '0')], x + 22, 149, { size: 24, fill: accent, spacing: 2 })) +
           label(name, x + 22, 207, 213) + supporting(detail, x + 22, 259, 213) +
           (i < items.length - 1 ? path(`M${x + 264} 226h23m-8-8 8 8-8 8`) : '');
       }).join('');
     },
-    compare(items) {
+    compare(items, icons) {
       return items.map(([name, value, detail], i) => {
         const x = 44 + 444 * i;
-        return box(x, 75, 400, 294, 21) +
-          label(name, x + 28, 132, 344) +
+        const badge = icon(icons[i], x + 29, 105, 34);
+        const inset = badge ? 76 : 28;
+        return box(x, 75, 400, 294, 21) + badge +
+          label(name, x + inset, 132, 372 - inset) +
           text([value], x + 28, 226, { size: fit([value], 345, 77, 800), weight: 800, fill: accent, spacing: -1 }) +
           supporting(detail, x + 28, 280, 342);
       }).join('');
     },
-    matrix(items) {
+    matrix(items, icons) {
       return items.map(([name, detail], i) => {
         const x = 44 + 444 * (i % 2);
         const y = 53 + 174 * Math.floor(i / 2);
         return box(x, y, 400, 156) +
-          `<circle cx="${x + 33}" cy="${y + 48}" r="8" fill="${accent}"/>` +
+          (icon(icons[i], x + 22, y + 33, 28) ||
+            `<circle cx="${x + 33}" cy="${y + 48}" r="8" fill="${accent}"/>`) +
           label(name, x + 56, y + 58, 320) + supporting(detail, x + 26, y + 103, 347);
       }).join('');
     },
@@ -167,9 +190,10 @@
             <rect x="52" y="${y + 20}" width="${span}" height="19" rx="9" fill="${accent}" opacity="${.62 + i * .1}"/>`;
       }).join('');
     },
-    focus([value, title, first, second]) {
+    focus([value, title, first, second], icons) {
       return `<circle cx="252" cy="225" r="157" fill="url(#glass)" stroke="${accent}" stroke-width="3"/>
         <circle cx="252" cy="225" r="137" fill="none" stroke="${accent}" stroke-opacity=".44" stroke-dasharray="6 9"/>` +
+        icon(icons[0], 228, 122, 48) +
         text([value], 252, 246, { size: fit([value], 254, 90, 800), weight: 800, anchor: 'middle', fill: accent, spacing: -2 }) +
         label(title, 473, 153, 390) +
         path('M472 178h350', .4) +
@@ -203,10 +227,12 @@
     const copy = textBlock(body, bodySize, 500, bodyGap);
     const layout = arrangeCard(variant, headline, copy, topicY - topicBlock.ascent + topicBlock.height + 34);
     const radius = variant === 1 ? 34 : 19;
-    const art = diagrams[card.diagram.type](card.diagram.items);
+    const art = diagrams[card.diagram.type](card.diagram.items, card.diagram.icons || []);
+    const credit = art.includes('social-lucide') ? `<metadata>${esc(iconNotice)}</metadata>` : '';
 
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="card-title card-description">
       <title id="card-title">${esc(card.title.join(' '))}</title><desc id="card-description">${esc(card.detail + ' ' + describeDiagram(card.diagram))}</desc>
+      ${credit}
       <defs>
         <linearGradient id="background" x2="0" y2="1"><stop stop-color="${background}"/><stop offset="1" stop-color="${gradient}"/></linearGradient>
         <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="${glow}" stop-opacity=".25"/><stop offset="1" stop-color="${accent}" stop-opacity=".035"/></linearGradient>
@@ -229,6 +255,7 @@
         </g>
         ${path('M72 1224h936', .36)}
         ${text(['ORANGE PURSE'], 72, 1274, { size: 23, spacing: 1 })}
+        ${credit ? text(['ICONS BY LUCIDE'], 540, 1274, { size: 18, fill: muted, anchor: 'middle' }) : ''}
         ${text(['mullojo.github.io/orange-purse'], 1008, 1274, { size: 22, fill: muted, anchor: 'end' })}
       </g>
     </svg>`;

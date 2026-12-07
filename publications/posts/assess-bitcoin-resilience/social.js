@@ -45,6 +45,10 @@ window.publicationSocial = {
             "1 key",
             "Can be lost while retaining access."
           ]
+        ],
+        "icons": [
+          "KeyRound",
+          "ShieldCheck"
         ]
       }
     },

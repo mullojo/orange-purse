@@ -86,6 +86,11 @@ window.publicationSocial = {
             "Publish",
             "Share results"
           ]
+        ],
+        "icons": [
+          "Target",
+          "ListChecks",
+          "BookOpenCheck"
         ]
       }
     }

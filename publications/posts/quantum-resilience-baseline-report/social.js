@@ -58,6 +58,12 @@ window.publicationSocial = {
             "Restore",
             "Recover from backup"
           ]
+        ],
+        "icons": [
+          "QrCode",
+          "Layers3",
+          "KeyRound",
+          "RotateCcw"
         ]
       }
     }
