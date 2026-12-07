@@ -5,6 +5,7 @@ self-custody. Our goal is to keep keys local and handle the complexity of
 cryptographic upgrades behind familiar backup, recovery, and migration steps.
 
 [Project website](https://mullojo.github.io/orange-purse/) ·
+[Post-Quantum Playground](playground/index.html) ·
 [Purse Lab publications](https://mullojo.github.io/orange-purse/publications/) ·
 [Wallet prototype](https://github.com/mullojo/basic-orange-purse)
 
@@ -38,6 +39,14 @@ and work directly from disk. The publication reader and some interactive
 features load their libraries from CDNs and need an internet connection.
 Clipboard buttons also depend on the browser's clipboard permissions.
 
+The [Post-Quantum Playground](playground/index.html) uses local assets and runs
+its cryptographic operations in the browser. The experiment directory groups
+lessons by operation. A workbench shows the selected experiment with controls,
+measured byte sizes, per-run timings, inspectable outputs, and syntax-highlighted
+JavaScript.
+Planned lessons open a preview and use the same shareable fragment URLs as live
+lessons.
+
 For an HTTP preview, run this from the repository folder and visit
 [localhost:8000](http://localhost:8000/):
 
@@ -52,6 +61,10 @@ For a new article, use the [publication instructions](publications/README.md)
 and add it to `publications/catalog.js`. The library and homepage carousel use
 the same catalog. Add a `topics` list to each entry and reuse existing names
 where they fit.
+
+To update the playground libraries, edit the pinned dependencies and imports
+in `playground/vendor/`, then run `pnpm install` and `pnpm build` there. Commit
+the regenerated lockfile and browser bundle with the corresponding licenses.
 
 ## Publish with GitHub Pages
 

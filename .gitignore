@@ -7,3 +7,4 @@
 *.orange-purse.json
 /backups/
 /secrets/
+/playground/vendor/node_modules/
