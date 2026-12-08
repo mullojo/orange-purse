@@ -24,6 +24,47 @@
   border: 1px solid var(--project-line);
   border-radius: 15px;
 }
+.lab-quantum-guide {
+  margin-bottom: 18px;
+  border: 1px solid var(--project-line);
+  border-radius: 12px;
+  background: var(--project-warm);
+  font-size: .87rem;
+}
+.lab-quantum-guide summary { padding: 10px 13px; cursor: pointer; }
+.lab-quantum-guide summary span { margin-inline-start: .6rem; color: var(--muted); }
+.lab-quantum-guide-body { padding: 0 13px 13px; }
+.lab-quantum-guide-body > p { margin: 0 0 9px; color: var(--muted); }
+.lab-quantum-guide dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.lab-quantum-guide dl div { padding: 9px; border: 1px solid var(--project-line); border-radius: 8px; background: white; }
+.lab-quantum-guide dt { display: flex; align-items: baseline; gap: 6px; font-weight: 700; }
+.lab-quantum-guide dd { margin: 4px 0 0; color: var(--muted); font-size: .82rem; }
+.lab-q-badge {
+  display: inline-block;
+  padding: .1rem .42rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--q-ink);
+  background: #fff;
+  background: color-mix(in srgb, var(--q-color) 10%, white);
+  flex: none;
+  font: 700 .73rem/1.32 var(--mono);
+  white-space: nowrap;
+}
+.lab-q-profile {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: .79rem;
+}
 .lab-layout {
   display: grid;
   grid-template-columns: minmax(205px, .28fr) minmax(0, 1fr);
@@ -52,7 +93,8 @@
   line-height: 1.32;
   text-decoration: none;
 }
-.lab-directory a span { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; }
+.lab-directory a > span:not(.lab-q-tags) { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; }
+.lab-q-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .lab-directory a:hover { background: white; border-color: var(--project-line); }
 .lab-directory a[aria-current="location"] { border-color: #edbca3; background: #ffeddf; color: var(--accent); }
 .lab-planned a { padding-block: 6px; }
@@ -81,6 +123,29 @@
   line-height: 1.1;
 }
 .lab-panel-head > p { max-width: 67ch; margin: 8px 0 0; color: var(--muted); }
+.lab-panel-quantum {
+  max-width: 72ch;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--project-line);
+  border-radius: 8px;
+  background: var(--project-warm);
+  color: var(--muted);
+  font-size: .83rem;
+}
+.lab-panel-quantum p { margin: 0; }
+.lab-panel-quantum .lab-q-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.lab-quantum-source { margin: 7px 0 0; color: var(--muted); font-size: .82rem; }
+.lab-quantum-source .lab-q-badge, .lab-choice-list .lab-q-badge { margin-top: 3px; }
+.lab-quantum-source .lab-q-badge { margin-inline-start: 7px; }
 .lab-controls { margin-top: 20px; }
 .lab-controls label {
   display: flex;
@@ -165,6 +230,8 @@
 }
 .lab-steps [aria-current="step"] { color: var(--accent); font-weight: 700; }
 .lab-steps [data-done] { color: var(--ink); }
+.lab-steps li { flex: 1 1 165px; }
+.lab-steps .lab-q-profile { margin: 3px 0; font-weight: 500; }
 .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .lab-actions button { font-family: inherit; cursor: pointer; }
 .lab-actions button:disabled { opacity: .6; cursor: default; }
@@ -183,6 +250,8 @@
   background: var(--project-warm);
 }
 .lab-family { margin: 0; color: var(--accent); font-size: .76rem; font-weight: 700; }
+.lab-result[data-q-level] { border-inline-start: 3px solid var(--q-color); }
+.lab-result[data-q-level] .lab-family { color: var(--q-ink); }
 .lab-result h3 { margin: 2px 0 9px; font-size: 1.12rem; letter-spacing: -.02em; }
 .lab-result dl { display: grid; gap: 4px; margin: 0; }
 .lab-result dl div { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; }
@@ -242,5 +311,5 @@
 @media (max-width: 400px) {
   .lab-directory { padding: 9px; }
   .lab-directory a { padding: 7px 6px; overflow-wrap: anywhere; }
-  .lab-directory a span { display: none; }
+  .lab-directory a > span:not(.lab-q-tags) { display: none; }
 }

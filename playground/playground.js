@@ -1,4 +1,71 @@
 (() => {
+  const quantumLevels = {
+    Q0: ['Quantum vulnerable', 'The guarantee depends on cryptography a sufficiently powerful quantum computer could break.'],
+    Q1: ['Quantum resilient', 'Reduces exposure while classical cryptography still controls an essential action.'],
+    Q2: ['Quantum protected', 'An independent, enforceable defense protects selected operations.'],
+    Q3: ['Quantum safe · scoped', 'A specific guarantee is designed to withstand the stated quantum threat.'],
+    Q4: ['Quantum safe · end-to-end', 'All essential security paths, dependencies, and recovery mechanisms withstand the stated quantum threat.'],
+    Q5: ['Quantum hardened', 'End-to-end protection with conservative margins, tested migration, the ability to change algorithms, and independent review.'],
+    'N/A': ['Supporting utility', 'Provides an input or a representation used by cryptography.']
+  };
+
+  const experimentProfiles = {
+    hashing: [['Q3'], 'The hash choices produce digital fingerprints with different security margins.'],
+    signatures: [['Q0', 'Q3'], 'Signature authenticity depends on a trusted public key. Compare classical and post-quantum options below. Falcon uses its Round 3 format.'],
+    'key-establishment': [['Q0', 'Q3'], 'These algorithms derive a shared secret. The surrounding protocol checks peer identity.'],
+    randomness: [['N/A'], 'Secure randomness supplies bytes. Encodings show those same bytes in different forms.'],
+    encryption: [['Q3'], 'Message privacy and integrity depend on strong keys, correct nonce handling, and usage limits.'],
+    derivation: [['Q3', 'Q3*'], 'HKDF starts with a strong secret to derive keys. Argon2id relies on passphrase strength and its cost settings.'],
+    'merkle-proofs': [['Q3'], 'A trusted root hash lets you check that a field belongs to a record.'],
+    'signed-batches': [['Q3'], 'A trusted publisher key lets you check who approved a batch and verify whether a record belongs to it.'],
+    'hybrid-cryptography': [['Q3'], 'These mechanisms establish a confidential shared secret. X-Wing combines a Q0 component (X25519) and a Q3 component (ML-KEM-768).'],
+    'signed-records': [['Q3'], 'Trusted signer keys let you check the receipt’s signatures and links. Spending and settlement have separate rules.'],
+    'key-rotation': [['Q0', 'Q2*', 'Q3*'], 'Each step protects a different part of the recovery and signing workflow. The original registration uses Ed25519. A real migration needs an independently trusted checkpoint.'],
+    'wallet-recovery': [['Q1*', 'Q2*'], 'The Q1 target reduces key exposure. Q2 requires an independent recovery defense that can enforce its rules.']
+  };
+
+  const algorithmProfiles = {
+    sha256: ['Q3', 'Fixed-size fingerprint with the smaller digest in this comparison.'],
+    sha512: ['Q3', 'Larger SHA-2 digest and security margins.'],
+    sha3: ['Q3', 'Larger digest with a different hash construction.'],
+    classicalSignature: ['Q0', 'Signature security relies on an elliptic curve.'],
+    mldsa: ['Q3', 'Post-quantum signing · NIST category 3.'],
+    falcon: ['Q3*', 'Round 3 padded format · category 1 design target.'],
+    slhdsa: ['Q3', 'Stateless hash-based signing · NIST category 1.'],
+    x25519: ['Q0', 'Shared-secret security relies on an elliptic curve.'],
+    mlkem: ['Q3', 'Post-quantum key establishment · NIST category 3.'],
+    xwing: ['Q3', 'Hybrid shared-secret confidentiality · Internet-Draft.'],
+    rng: ['N/A', 'Supplies random bytes for cryptographic operations.'],
+    encoding: ['N/A', 'A reversible representation of the same bytes.'],
+    aes: ['Q3', 'Requires strong keys, unique nonces per key, and usage limits.'],
+    xchacha: ['Q3', 'Requires strong keys and correct nonce handling.'],
+    hkdf: ['Q3', 'Derives separate keys from a strong starting secret.'],
+    argon: ['Q3*', 'Depends on passphrase strength and memory and time costs.'],
+    merkle: ['Q3', 'Checks membership against a trusted root hash.'],
+    batch: ['Q3', 'ML-DSA-65 signatures and SHA-256 membership proofs.'],
+    receipt: ['Q3', 'ML-DSA-65 approval and SHA-256 links between records.'],
+    rotationStart: ['Q0', 'The original identity uses Ed25519.'],
+    rotationRecovery: ['Q2*', 'Requires an independently trusted registration and enforceable recovery rules.'],
+    rotationNew: ['Q3*', 'ML-DSA-65 protects new signatures. Trust in the cutover depends on the registration.'],
+    rotationHistory: ['Q0', 'The original history still relies on Ed25519 signatures. Freshness is a separate check.']
+  };
+
+  function addQuantumBadge(parent, level, planned = false) {
+    const code = level.replace(/\*$/, '');
+    const badge = add(parent, 'span', level, 'lab-q-badge');
+    const note = level === code ? '' : planned ? ' · Planned target' : ' · Conditional';
+    badge.dataset.qLevel = code;
+    badge.title = code + ' · ' + quantumLevels[code][0] + note;
+    return badge;
+  }
+
+  function addQuantumProfile(parent, key) {
+    const [level, scope] = algorithmProfiles[key];
+    const line = add(parent, 'p', undefined, 'lab-q-profile');
+    addQuantumBadge(line, level);
+    add(line, 'span', scope);
+  }
+
   const previews = {
     'wallet-recovery': [
       'Bitcoin backups and recovery',
@@ -11,6 +78,35 @@
   const livePanels = [...document.querySelectorAll('.lab-panel:not(#planned-preview)')];
   const plannedPanel = document.querySelector('#planned-preview');
   const directoryLinks = [...document.querySelectorAll('.lab-directory a')];
+
+  function applyExperimentProfiles() {
+    const legend = document.querySelector('[data-quantum-legend]');
+    for (const [code, [label, description]] of Object.entries(quantumLevels)) {
+      const row = add(legend, 'div');
+      const term = add(row, 'dt');
+      addQuantumBadge(term, code);
+      add(term, 'span', label);
+      add(row, 'dd', description);
+    }
+
+    for (const link of directoryLinks) {
+      const slug = link.hash.slice(1);
+      const [levels, scope] = experimentProfiles[slug];
+      const planned = Object.hasOwn(previews, slug);
+      const header = (planned ? plannedPanel : document.getElementById(slug)).querySelector('.lab-panel-head');
+      const panelProfile = add(header, 'div', undefined, 'lab-panel-quantum');
+      const title = add(panelProfile, 'p', 'Quantum levels', 'lab-q-caption');
+      const badges = add(link, 'span', undefined, 'lab-q-tags');
+      for (const level of levels) {
+        addQuantumBadge(badges, level, planned);
+        addQuantumBadge(title, level, planned);
+      }
+      add(panelProfile, 'p', scope);
+    }
+
+    const randomSource = document.querySelector('[data-randomness-profile]');
+    addQuantumBadge(randomSource, algorithmProfiles.rng[0]);
+  }
 
   function showExperiment(scrollToExperiment) {
     const slug = location.hash.slice(1);
@@ -48,6 +144,7 @@
     });
   }
   window.addEventListener('hashchange', () => showExperiment(true));
+  applyExperimentProfiles();
   showExperiment(Boolean(location.hash));
 
   if (!globalThis.playgroundCrypto) {
@@ -70,33 +167,33 @@
   const time = value => value < 0.01 ? '<0.01 ms' : value.toFixed(2) + ' ms';
 
   const hashes = [
-    { name: 'SHA-256', family: 'SHA-2', digest: sha256 },
-    { name: 'SHA-512', family: 'SHA-2', digest: sha512 },
-    { name: 'SHA3-512', family: 'SHA-3', digest: sha3_512 }
+    { name: 'SHA-256', family: 'SHA-2', quantum: 'sha256', digest: sha256 },
+    { name: 'SHA-512', family: 'SHA-2', quantum: 'sha512', digest: sha512 },
+    { name: 'SHA3-512', family: 'SHA-3', quantum: 'sha3', digest: sha3_512 }
   ];
   const signatureOptions = {
-    schnorr: { name: 'BIP340 Schnorr', family: 'Classical · Bitcoin', algorithm: schnorr },
-    'ml-dsa': { name: 'ML-DSA-65', family: 'Post-quantum · FIPS 204', algorithm: ml_dsa65 },
-    ed25519: { name: 'Ed25519', family: 'Classical · Solana accounts', algorithm: ed25519 },
-    falcon: { name: 'Falcon-512 padded', family: 'Post-quantum · Round 3', algorithm: falcon512padded },
-    'slh-dsa': { name: 'SLH-DSA-SHA2-128s', family: 'Hash-based · FIPS 205', algorithm: slh_dsa_sha2_128s }
+    schnorr: { name: 'BIP340 Schnorr', family: 'Classical · Bitcoin', quantum: 'classicalSignature', algorithm: schnorr },
+    'ml-dsa': { name: 'ML-DSA-65', family: 'Post-quantum · FIPS 204', quantum: 'mldsa', algorithm: ml_dsa65 },
+    ed25519: { name: 'Ed25519', family: 'Classical · Solana accounts', quantum: 'classicalSignature', algorithm: ed25519 },
+    falcon: { name: 'Falcon-512 padded', family: 'Post-quantum · Round 3', quantum: 'falcon', algorithm: falcon512padded },
+    'slh-dsa': { name: 'SLH-DSA-SHA2-128s', family: 'Hash-based · FIPS 205', quantum: 'slhdsa', algorithm: slh_dsa_sha2_128s }
   };
   const exchanges = [
-    { name: 'X25519', family: 'Classical · Web', exchange: runX25519 },
-    { name: 'ML-KEM-768', family: 'Post-quantum', exchange: () => runKem(ml_kem768) }
+    { name: 'X25519', family: 'Classical · Web', quantum: 'x25519', exchange: runX25519 },
+    { name: 'ML-KEM-768', family: 'Post-quantum · FIPS 203', quantum: 'mlkem', exchange: () => runKem(ml_kem768) }
   ];
   const encodings = [
-    { name: 'Hex', family: '16 symbols', codec: base16 },
-    { name: 'Base58', family: '58 symbols', codec: base58 },
-    { name: 'Base64', family: '64 symbols + padding', codec: base64Codec }
+    { name: 'Hex', family: '16 symbols', quantum: 'encoding', codec: base16 },
+    { name: 'Base58', family: '58 symbols', quantum: 'encoding', codec: base58 },
+    { name: 'Base64', family: '64 symbols + padding', quantum: 'encoding', codec: base64Codec }
   ];
   const ciphers = [
-    { name: 'AES-256-GCM', family: 'Block cipher', cipher: gcm, nonceLength: 12 },
-    { name: 'XChaCha20-Poly1305', family: 'Stream cipher', cipher: xchacha20poly1305, nonceLength: 24 }
+    { name: 'AES-256-GCM', family: 'Block cipher', quantum: 'aes', cipher: gcm, nonceLength: 12 },
+    { name: 'XChaCha20-Poly1305', family: 'Stream cipher', quantum: 'xchacha', cipher: xchacha20poly1305, nonceLength: 24 }
   ];
   const derivations = [
-    { name: 'HKDF-SHA-256', family: 'From a random key' },
-    { name: 'Argon2id', family: 'From a passphrase' }
+    { name: 'HKDF-SHA-256', family: 'From a random key', quantum: 'hkdf' },
+    { name: 'Argon2id', family: 'From a passphrase', quantum: 'argon' }
   ];
   const argonOptions = { m: 19456, t: 2, p: 1, dkLen: 32 };
 
@@ -349,10 +446,12 @@
     const grid = panel.querySelector('.lab-results');
     const outputWasOpen = [...grid.children].map(card => card.querySelector('details')?.open);
     grid.replaceChildren();
-    algorithms.forEach(({ name, family }, index) => {
+    algorithms.forEach(({ name, family, quantum }, index) => {
       const card = add(grid, 'article', undefined, 'lab-result');
       add(card, 'p', family, 'lab-family');
       add(card, 'h3', name);
+      card.dataset.qLevel = algorithmProfiles[quantum][0].replace(/\*$/, '');
+      addQuantumProfile(card, quantum);
       const result = results[index];
       if (!result) return;
 
@@ -524,6 +623,8 @@
       }
     });
     for (const choice of choices) {
+      const [level] = algorithmProfiles[signatureOptions[choice.value].quantum];
+      addQuantumBadge(choice.parentElement.querySelector('span'), level);
       choice.addEventListener('change', () => {
         signed = [];
         verify.disabled = true;
@@ -771,7 +872,7 @@
       ['Region', 'Pacific'],
       ['Cohort', 'Demo group A']
     ];
-    const algorithm = [{ name: 'SHA-256 inclusion proof', family: 'Selective disclosure' }];
+    const algorithm = [{ name: 'SHA-256 inclusion proof', family: 'Selective disclosure', quantum: 'merkle' }];
     const selection = panel.querySelector('#merkle-field');
     const value = panel.querySelector('#merkle-value');
     const status = panel.querySelector('.lab-status');
@@ -849,8 +950,8 @@
 
   function setupHybrid(panel) {
     const mechanisms = [
-      { name: 'ML-KEM-768', family: 'Post-quantum', kem: ml_kem768 },
-      { name: 'X-Wing', family: 'ML-KEM-768 + X25519', kem: ml_kem768_x25519 }
+      { name: 'ML-KEM-768', family: 'Post-quantum · FIPS 203', quantum: 'mlkem', kem: ml_kem768 },
+      { name: 'X-Wing', family: 'Hybrid · ML-KEM-768 + X25519', quantum: 'xwing', kem: ml_kem768_x25519 }
     ];
     const status = panel.querySelector('.lab-status');
     let exchanges = [];
@@ -916,9 +1017,9 @@
 
   function setupSignedRecords(panel) {
     const stages = [
-      { name: 'Offer', family: 'Alice · payer' },
-      { name: 'Claim', family: 'Bob · recipient' },
-      { name: 'Confirmation', family: 'Alice · payer' }
+      { name: 'Offer', family: 'Alice · payer', quantum: 'receipt' },
+      { name: 'Claim', family: 'Bob · recipient', quantum: 'receipt' },
+      { name: 'Confirmation', family: 'Alice · payer', quantum: 'receipt' }
     ];
     const amount = panel.querySelector('#receipt-amount');
     const status = panel.querySelector('.lab-status');
@@ -997,9 +1098,9 @@
     const value = panel.querySelector('#batch-value');
     const status = panel.querySelector('.lab-status');
     const cards = [
-      { name: 'One signature per entry', family: 'Storage comparison' },
-      { name: 'One signature for the batch', family: 'Storage comparison' },
-      { name: 'Result for this entry', family: 'Verification' }
+      { name: 'One signature per entry', family: 'Storage comparison', quantum: 'mldsa' },
+      { name: 'One signature for the batch', family: 'Storage comparison', quantum: 'batch' },
+      { name: 'Result for this entry', family: 'Verification', quantum: 'batch' }
     ];
     let batch;
 
@@ -1127,11 +1228,9 @@
     const checkControls = panel.querySelector('[data-rotation-controls]');
     const checkpoint = panel.querySelector('[data-checkpoint]');
     const steps = [...panel.querySelectorAll('[data-rotation-step]')];
+    const stepProfiles = ['rotationStart', 'rotationRecovery', 'rotationNew'];
     const nextActions = ['Create Alex’s identity', 'Register recovery key', 'Switch to a new signing key'];
-    const cards = [
-      { name: 'Alex’s identity', family: 'Current key list' },
-      { name: 'What the verifier sees', family: 'Verification' }
-    ];
+    steps.forEach((step, index) => addQuantumProfile(step, stepProfiles[index]));
     let history = [];
     let original;
     let recovery;
@@ -1143,6 +1242,7 @@
         return;
       }
       const { body } = latest;
+      const cards = [{ name: 'Alex’s identity', family: 'Current key list', quantum: stepProfiles[body.version - 1] }];
       const results = [{
         metrics: {
           'Person': 'Alex', 'Version': body.version,
@@ -1155,6 +1255,7 @@
         }
       }];
       if (result) {
+        cards.push({ name: 'What the verifier sees', family: 'Verification', quantum: 'rotationHistory' });
         results.push({
           metrics: {
             'Copy checked': 'Version ' + checked.body.version,
@@ -1167,7 +1268,7 @@
           }
         });
       }
-      renderResults(panel, cards.slice(0, results.length), results);
+      renderResults(panel, cards, results);
     }
 
     function updateSteps() {

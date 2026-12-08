@@ -28,6 +28,7 @@
   <meta name="twitter:image:alt" content="A modular tabletop laboratory instrument with transparent cartridges and orange controls.">
   <link rel="stylesheet" href="../publications/assets/publications.css">
   <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/quantum-levels.css">
   <link rel="stylesheet" href="playground.css">
   <script defer src="vendor/noble.js"></script>
   <script defer src="vendor/highlight.js"></script>
@@ -55,6 +56,16 @@
       </div>
       <img src="../publications/assets/covers/post-quantum-playground.jpg" alt="" width="1400" height="700">
     </section>
+
+    <details class="lab-quantum-guide" id="quantum-levels">
+      <summary><strong>Guide to quantum levels</strong><span>Q0–Q5</span></summary>
+      <div class="lab-quantum-guide-body">
+        <p>Orange Purse’s Q levels describe what a specific operation protects against quantum threats. Q4 and Q5 apply to complete systems. NIST categories describe the security strength targeted by an algorithm.</p>
+        <dl data-quantum-legend></dl>
+        <p>* marks a condition or a planned target. Open an experiment for its scope.</p>
+        <a class="text-link" href="../publications/posts/post-quantum-bitcoin-layer-2/index.html#article-levels">Read the Q-level framework <span aria-hidden="true">↗</span></a>
+      </div>
+    </details>
 
     <div class="lab-layout">
       <nav class="lab-directory" aria-labelledby="directory-title">
@@ -169,6 +180,7 @@
                 <option value="128">128 bytes</option>
               </select>
             </span>
+            <p class="lab-quantum-source" data-randomness-profile>Secure random bytes · <code>crypto.getRandomValues()</code></p>
             <div class="lab-actions">
               <button type="button" class="project-button primary" data-action="generate" disabled>Generate random bytes</button>
             </div>

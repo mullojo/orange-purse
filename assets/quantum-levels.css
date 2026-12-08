@@ -1,0 +1,7 @@
+[data-q-level="Q0"] { --q-color: #dc2626; --q-ink: #b91c1c; --q-badge-ink: #fff; }
+[data-q-level="Q1"] { --q-color: #ea580c; --q-ink: #a63d09; }
+[data-q-level="Q2"] { --q-color: #ca8a04; --q-ink: #805400; }
+[data-q-level="Q3"] { --q-color: #65a30d; --q-ink: #426a08; }
+[data-q-level="Q4"] { --q-color: #059669; --q-ink: #076c50; }
+[data-q-level="Q5"] { --q-color: #0891b2; --q-ink: #09677e; }
+[data-q-level="N/A"] { --q-color: #64748b; --q-ink: #475569; }
