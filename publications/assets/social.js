@@ -8,6 +8,7 @@
   const measure = document.createElement('canvas').getContext('2d');
   // Background, gradient end, headline, body, annotation, diagram glow.
   const themes = {
+    supportPools: ['#fffaed', '#f6e8cf', '#303221', '#545142', '#9b431e', '#ffac69'],
     vision: ['#fff7eb', '#f5e3cc', '#382820', '#5a483d', '#973d1f', '#f7ab71'],
     roadmap: ['#fff9ed', '#f5e6cb', '#33291f', '#534738', '#9d3d15', '#ffbd70'],
     resilience: ['#f9f9ed', '#e7ecd5', '#293b24', '#495545', '#486126', '#b8cc83'],
@@ -25,6 +26,12 @@
   };
   const [background, gradient, ink, muted, accent, glow] = themes[themeName] || themes.roadmap;
   const editorialStyles = {
+    supportPools: {
+      footer: 'FRAME SUPPORT POOLS',
+      cover: ['#253424', '#4e5032', '#fff8e8', '#f1e9d5', '#ffbb85'],
+      rows: ['#fffdf7', '#f8dfc7', '#b79d73'],
+      tiles: ['#fff3e5', '#eef3e6', '#f8d6b3', '#dce9cc', '#ab9975', '#4c6942']
+    },
     vision: {
       footer: '4.13 BILLION ORANGE PURSES',
       cover: ['#38251c', '#68432d', '#fff6e8', '#f5e4d2', '#ffc18e'],
@@ -304,6 +311,8 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       return items.map(([name, detail]) => `${name}. ${detail}`).join(' ');
     }
     if (type === 'metric') return items.join('. ');
+    if (type === 'donut') return items.map(([name, amount]) => `${name}, ${dollarsInThousands(amount)}`).join('. ');
+    if (type === 'blockStacks') return items.map(([name, count, amount]) => `${name}, ${count} Value Blocks, ${amount}`).join('. ');
     return items.map(item => (type === 'bars' || type === 'budget' ? [item[0], item[2]] : item).join(', ')).join('. ');
   }
 
@@ -461,6 +470,65 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       }).join('')}`;
   }
 
+  const dollarsInThousands = value => `$${value / 1000}K`;
+
+  function editorialDonut({ items }) {
+    const [panel, , border] = editorialStyle.rows;
+    const total = items.reduce((sum, [, amount]) => sum + amount, 0);
+    const colors = ['#ad4920', '#ed8b41', '#4a6947', '#88a973', '#e6b865'];
+    let offset = 0;
+    const segments = items.map(([, amount], index) => {
+      const percent = amount / total * 100;
+      const segment = `<circle cx="229" cy="232" r="137" pathLength="100" fill="none" stroke="${colors[index]}"
+        stroke-width="57" stroke-dasharray="${percent - .65} ${100 - percent + .65}"
+        stroke-dashoffset="${-offset}" transform="rotate(-90 229 232)"/>`;
+      offset += percent;
+      return segment;
+    }).join('');
+    return `
+      <rect width="936" height="464" rx="36" fill="${panel}" stroke="${border}" stroke-opacity=".55"/>
+      <g class="donut-segments">${segments}</g>
+      ${text([dollarsInThousands(total)], 229, 240, { size: 70, weight: 800, anchor: 'middle' })}
+      ${text(['TOTAL GIFTS'], 229, 286, { size: 24, spacing: 2, anchor: 'middle', fill: muted })}
+      ${items.map(([name, amount], index) => {
+        const y = 97 + index * 71;
+        const value = `${dollarsInThousands(amount)} · ${Math.round(amount / total * 100)}%`;
+        return `
+          <circle cx="442" cy="${y - 9}" r="10" fill="${colors[index]}"/>
+          ${text([name], 468, y, { size: 29, weight: 750 })}
+          ${text([value], 891, y, { size: 27, weight: 750, anchor: 'end', fill: muted })}
+          ${index === items.length - 1 ? '' : path(`M431 ${y + 22}h460`, .18)}`;
+      }).join('')}`;
+  }
+
+  function editorialBlockStacks({ items }) {
+    const [warmPanel, coolPanel, , , border, coolIcon] = editorialStyle.tiles;
+    const max = Math.max(...items.map(([, count]) => count));
+    return items.map(([label, count, amount], index) => {
+      const colors = index === 0 ? ['#ffd3a4', '#ec8a47', '#bd5528'] : ['#f3f8dd', '#b9ca98', '#78935f'];
+      const stackHeight = 121 * count / max;
+      const tierHeight = stackHeight / 3;
+      const blocks = Array.from({ length: 3 }, (_, layer) => {
+        const top = 250 - (layer + 1) * (tierHeight + 5);
+        return `
+          <path d="M105 ${top}l123 -36 123 36-123 37Z" fill="${colors[0]}"/>
+          <path d="M105 ${top}l123 37v${tierHeight}l-123 -37Z" fill="${colors[1]}"/>
+          <path d="M228 ${top + 37}l123 -37v${tierHeight}l-123 37Z" fill="${colors[2]}"/>
+          <path d="M105 ${top}l123 -36 123 36v${tierHeight}l-123 37-123 -37Z M105 ${top}l123 37 123 -37M228 ${top + 37}v${tierHeight}"
+            fill="none" stroke="${colors[2]}" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/>`;
+      }).join('');
+      return `
+        <g transform="translate(${index * 480} 0)">
+          <rect width="456" height="464" rx="36" fill="${index === 0 ? warmPanel : coolPanel}" stroke="${border}" stroke-opacity=".42"/>
+          <ellipse cx="228" cy="279" rx="144" ry="27" fill="${colors[2]}" opacity=".15"/>
+          ${blocks}
+          ${text([String(count)], 228, 366, { size: 66, weight: 800, anchor: 'middle', fill: index === 0 ? accent : coolIcon })}
+          ${text([label], 228, 410, { size: 31, weight: 800, anchor: 'middle' })}
+          ${text([amount], 228, 442, { size: 23, weight: 600, anchor: 'middle', fill: muted })}
+        </g>`;
+    }).join('');
+  }
+
   function photoCredit({ creator, provider = 'Pexels' }) {
     return `Photo by ${creator} · ${provider}`;
   }
@@ -538,7 +606,8 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
   const coverIllustrations = { horizon: futureHorizon, walletPrototype, orbit, pathway, pairedApproval };
   const editorialDiagrams = {
     rows: editorialRows, tiles: editorialTiles, sequence: editorialSequence, budget: editorialBudget,
-    metric: editorialMetric, keyFamilies: editorialKeyFamilies, proof: editorialProof
+    metric: editorialMetric, keyFamilies: editorialKeyFamilies, proof: editorialProof,
+    donut: editorialDonut, blockStacks: editorialBlockStacks
   };
 
   function editorialPoster(card, index, image, logo) {

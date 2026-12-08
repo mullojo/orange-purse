@@ -1,36 +1,68 @@
 window.publicationSocial = {
   slug: 'frame-support-pools',
-  theme: 'funding',
+  theme: 'supportPools',
+  useSiteLogo: true,
   cards: [
     {
       topic: 'Community funding',
-      title: ['Show what each', 'gift makes possible.'],
-      detail: 'A project can bring gifts, funded contributions, and upcoming work into one view.',
-      diagram: { type: 'flow', items: [['Pool gifts', 'Support a shared goal'], ['Fund work', 'Back specific contributions'], ['Show progress', 'See what comes next']], icons: ['HandHeart', 'Boxes', 'Activity'] }
+      title: ['Pool what you can.', 'See what it builds.'],
+      detail: 'Give toward a shared goal and see which contributions the pool can fund, from a neighborhood garden to open-source work.',
+      coverArt: 'pool-together-social.jpg',
+      diagram: { type: 'pathway', items: [], icons: ['HandHeart', 'Boxes', 'Sprout'] }
     },
     {
-      topic: 'Sample Frame dashboard',
-      title: ['One pool.', 'Two ways to read it.'],
-      detail: 'At $100 per block, $32,000 has been allocated to work and $18,000 can still support future contributions.',
-      diagram: { type: 'compare', items: [['Work already funded', '320', 'Value Blocks filled'], ['Room for future work', '180', 'More blocks the pool can cover']], icons: ['Box', 'CalendarDays'] }
+      topic: 'Illustrative dashboard · $50K received',
+      title: ['See the work.', 'See what’s next.'],
+      detail: 'A Value Block records a contribution. At $100 per block, this sample pool shows how much work is allocated and how much more it can fund.',
+      diagram: {
+        type: 'blockStacks',
+        items: [
+          ['Allocated blocks', 320, '$32,000 assigned to work'],
+          ['More blocks possible', 180, '$18,000 still available']
+        ]
+      }
     },
     {
       topic: 'Illustrative funding mix',
       title: ['Many kinds of gifts.', 'One shared goal.'],
-      detail: 'People, foundations, organizations, and groups can support the same project. Public recognition is optional.',
-      diagram: { type: 'bars', items: [['Individuals', 18000, '$18K'], ['Foundations', 12000, '$12K'], ['Organizations', 8000, '$8K'], ['Community groups', 7000, '$7K'], ['Anonymous', 5000, '$5K']] }
+      detail: 'This sample project received $50,000 from five sources. Supporters can choose whether to be named publicly.',
+      diagram: {
+        type: 'donut',
+        items: [
+          ['Individuals', 18000],
+          ['Foundations', 12000],
+          ['Organizations', 8000],
+          ['Community groups', 7000],
+          ['Anonymous', 5000]
+        ]
+      }
     },
     {
-      topic: 'Planning funded work',
-      title: ['How much work', 'can a pool support?'],
-      detail: 'A $100,000 pool at $120 per block can cover 833 whole blocks. At 20 per day, that’s about 42 days of support.',
-      diagram: { type: 'focus', items: ['833', 'Future Value Blocks', '$120 of support per block', '20 blocks a day · about 42 days'], icons: ['Calculator'] }
+      topic: 'Planning funded work · separate example',
+      title: ['How far can', 'a pool go?'],
+      detail: 'A pool with $100,000 available can fund 833 whole blocks at $120 each. At 20 blocks a day, that’s about 42 days of support.',
+      diagram: {
+        type: 'tiles',
+        items: [
+          ['833 whole blocks', 'At $120 of support per block.'],
+          ['About 42 days', 'At a pace of 20 blocks per day.']
+        ],
+        icons: ['Boxes', 'CalendarDays']
+      }
     },
     {
       topic: 'Funding transparency',
-      title: ['Follow the money', 'through each step.'],
-      detail: 'Clear financial states show supporters and contributors exactly where funds stand.',
-      diagram: { type: 'flow', items: [['Available', 'Ready for future work'], ['Allocated', 'Assigned to a contribution'], ['Settled', 'Paid to the contributor']], icons: ['CircleDollarSign', 'ClipboardCheck', 'Wallet'] }
+      title: ['Follow a gift', 'from pool to payout.'],
+      detail: 'Show when support is available, when it’s assigned to a contribution, and when the contributor has actually been paid.',
+      diagram: {
+        type: 'sequence',
+        items: [
+          ['Available', 'Ready to fund future work.'],
+          ['Allocated', 'Assigned to a contribution.'],
+          ['Settled', 'Paid to the contributor.']
+        ],
+        icons: ['CircleDollarSign', 'ClipboardCheck', 'Wallet']
+      }
     }
   ]
 };
