@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "orange-purse-vision",
+    title: "4.13 Billion Orange Purses",
+    date: "2026-12-07",
+    description: "A ten-year vision for women-led financial education, voluntary Bitcoin savings, and community funding that starts with small contributions.",
+    image: "assets/covers/orange-purse-vision.webp",
+    topics: ["Women", "Growth", "Self-custody"]
+  },
+  {
     slug: "solana-post-quantum-research",
     title: "Solana Post-Quantum Research",
     date: "2026-12-07",
