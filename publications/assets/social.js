@@ -1,5 +1,5 @@
 (() => {
-  const { slug, theme: themeName, cards } = window.publicationSocial || {};
+  const { slug, theme: themeName, cards, useSiteLogo } = window.publicationSocial || {};
   if (!cards?.length) return;
 
   const width = 1080;
@@ -8,6 +8,7 @@
   const measure = document.createElement('canvas').getContext('2d');
   // Background, gradient end, headline, body, annotation, diagram glow.
   const themes = {
+    vision: ['#fff7eb', '#f5e3cc', '#382820', '#5a483d', '#973d1f', '#f7ab71'],
     roadmap: ['#fff9ed', '#f5e6cb', '#33291f', '#534738', '#9d3d15', '#ffbd70'],
     resilience: ['#f9f9ed', '#e7ecd5', '#293b24', '#495545', '#486126', '#b8cc83'],
     hybrid: ['#fbf6ff', '#ebe2f5', '#31223e', '#544763', '#714181', '#c997d9'],
@@ -24,6 +25,12 @@
   };
   const [background, gradient, ink, muted, accent, glow] = themes[themeName] || themes.roadmap;
   const editorialStyles = {
+    vision: {
+      footer: '4.13 BILLION ORANGE PURSES',
+      cover: ['#38251c', '#68432d', '#fff6e8', '#f5e4d2', '#ffc18e'],
+      rows: ['#fffdf6', '#f7dfca', '#b48b64'],
+      tiles: ['#fff7ec', '#edf2e4', '#f6d9bd', '#dae6ca', '#9b9979', '#4a643a']
+    },
     readiness: {
       footer: 'QUANTUM READINESS UPDATES',
       cover: ['#162638', '#2b4b67', '#fff6ec', '#dbe7f1', '#ffb18b'],
@@ -459,15 +466,15 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
   }
 
   function photoPanel(image, photo) {
-    const credit = photoCredit(photo);
+    const credit = photo ? photoCredit(photo) : '';
     const fontSize = fit([credit], 864, 20, 600);
     const pillWidth = Math.ceil(measure.measureText(credit).width) + 32;
     return `
       <clipPath id="photo-frame"><rect width="936" height="464" rx="34"/></clipPath>
       <g clip-path="url(#photo-frame)">
-        <image width="936" height="464" preserveAspectRatio="${esc(photo.crop || 'xMidYMid')} slice" href="${image}"/>
-        <rect x="20" y="408" width="${pillWidth}" height="38" rx="19" fill="#151827" fill-opacity=".87"/>
-        ${text([credit], 36, 434, { size: fontSize, weight: 600, fill: '#fff8ed' })}
+        <image width="936" height="464" preserveAspectRatio="${esc(photo?.crop || 'xMidYMid')} slice" href="${image}"/>
+        ${credit ? `<rect x="20" y="408" width="${pillWidth}" height="38" rx="19" fill="#151827" fill-opacity=".87"/>
+        ${text([credit], 36, 434, { size: fontSize, weight: 600, fill: '#fff8ed' })}` : ''}
       </g>
       <rect class="poster-photo-outline" width="936" height="464" rx="34" fill="none" stroke="#fff8ed" stroke-opacity=".33"/>`;
   }
@@ -534,15 +541,15 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
     metric: editorialMetric, keyFamilies: editorialKeyFamilies, proof: editorialProof
   };
 
-  function editorialPoster(card, index, image) {
+  function editorialPoster(card, index, image, logo) {
     const { diagram, photo } = card;
-    const photoFirst = image && photo.placement !== 'below';
+    const photoFirst = image && photo?.placement !== 'below';
     const cover = coverIllustrations[diagram.type];
     const [paper, paperEnd, foreground, secondary, highlight] = cover ?
       editorialStyle.cover : [background, gradient, ink, muted, accent];
     const artwork = image ? photoPanel(image, photo) : cover ? cover(diagram.icons) : editorialDiagrams[diagram.type](diagram);
     const description = [card.detail, describeDiagram(diagram)].filter(Boolean).join(' ');
-    const attribution = image ? `${photoCredit(photo)}. ${photo.source} · ${photo.license || 'https://www.pexels.com/license/'}` :
+    const attribution = image && photo ? `${photoCredit(photo)}. ${photo.source} · ${photo.license || 'https://www.pexels.com/license/'}` :
       artwork.includes('social-lucide') ? iconNotice : '';
     const credit = attribution ? `<metadata>${esc(attribution)}</metadata>` : '';
     const titleSize = fit(card.title, 936, 120, 800);
@@ -566,8 +573,9 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       </defs>
       <rect width="${width}" height="${height}" fill="url(#paper)"/>
       <g font-family="${font}">
-        <circle cx="91" cy="87" r="18" fill="${highlight}"/>
-        ${text(['₿'], 91, 97, { size: 25, weight: 800, fill: cover ? paper : '#fff8e7', anchor: 'middle' })}
+        ${logo ? `<image class="poster-site-logo" x="65" y="59" width="54" height="54" href="${logo}" aria-hidden="true"/>` :
+          `<circle cx="91" cy="87" r="18" fill="${highlight}"/>
+        ${text(['₿'], 91, 97, { size: 25, weight: 800, fill: cover ? paper : '#fff8e7', anchor: 'middle' })}`}
         ${text(['PURSE LAB'], 123, 97, { size: 26, spacing: 3, weight: 800, fill: foreground })}
         ${text([`${index + 1} / ${cards.length}`], 1008, 97, { size: 26, anchor: 'end', fill: secondary })}
         <path d="M72 135h936M72 1224h936" fill="none" stroke="${foreground}" stroke-opacity=".28" stroke-width="2"/>
@@ -581,9 +589,9 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
     </svg>`;
   }
 
-  function poster(card, index, image) {
+  function poster(card, index, image, logo) {
     if (editorialStyle && (coverIllustrations[card.diagram.type] || editorialDiagrams[card.diagram.type])) {
-      return editorialPoster(card, index, image);
+      return editorialPoster(card, index, image, logo);
     }
 
     const position = String(index + 1).padStart(2, '0');
@@ -649,13 +657,13 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
 
-  const photoCache = new Map();
+  const imageCache = new Map();
 
-  function loadPhoto(filename) {
-    if (!photoCache.has(filename)) {
-      const resource = fetch('../../assets/social-images/' + encodeURIComponent(filename))
+  function loadImage(url) {
+    if (!imageCache.has(url)) {
+      const resource = fetch(url)
         .then(response => {
-          if (!response.ok) throw new Error('Card photo unavailable');
+          if (!response.ok) throw new Error('Card image unavailable');
           return response.blob();
         })
         .then(blob => new Promise((resolve, reject) => {
@@ -665,12 +673,12 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
           reader.readAsDataURL(blob);
         }))
         .catch(() => {
-          photoCache.delete(filename);
+          imageCache.delete(url);
           return null;
         });
-      photoCache.set(filename, resource);
+      imageCache.set(url, resource);
     }
-    return photoCache.get(filename);
+    return imageCache.get(url);
   }
 
   async function savePng(card) {
@@ -690,6 +698,7 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
 
   window.publicationSocialStudio = {
     setup() {
+      const siteLogo = useSiteLogo ? loadImage('../../../assets/brand/crystal-orange.webp') : null;
       const previews = Vue.reactive(cards.map((card, index) => {
         const svg = poster(card, index);
         return {
@@ -698,20 +707,22 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
           filename: slug + '-' + String(index + 1).padStart(2, '0'),
           svg,
           url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-          loadingPhoto: Boolean(card.photo),
+          loadingImages: Boolean(siteLogo || card.photo || card.coverArt),
           busy: false,
           status: ''
         };
       }));
       cards.forEach(async (card, index) => {
-        if (!card.photo) return;
-        const image = await loadPhoto(card.photo.file);
+        if (!siteLogo && !card.photo && !card.coverArt) return;
+        const cardImage = card.photo ? loadImage('../../assets/social-images/' + encodeURIComponent(card.photo.file)) :
+          card.coverArt ? loadImage('../../assets/covers/' + encodeURIComponent(card.coverArt)) : null;
+        const [image, logo] = await Promise.all([cardImage, siteLogo]);
         const preview = previews[index];
-        if (image) {
-          preview.svg = poster(card, index, image);
+        if (image || logo) {
+          preview.svg = poster(card, index, image, logo);
           preview.url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(preview.svg);
         }
-        preview.loadingPhoto = false;
+        preview.loadingImages = false;
       });
 
       async function downloadPng(card) {
@@ -746,8 +757,8 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
             <figcaption>
               <h3>{{ card.title }}</h3>
               <div class="social-downloads">
-                <button class="social-primary" type="button" :disabled="card.busy || card.loadingPhoto" :aria-label="'Download PNG: ' + card.title" @click="downloadPng(card)">{{ card.busy ? 'Preparing PNG…' : 'Download PNG' }}</button>
-                <button type="button" :disabled="card.busy || card.loadingPhoto" :aria-label="'Download SVG: ' + card.title" @click="downloadSvg(card)">SVG</button>
+                <button class="social-primary" type="button" :disabled="card.busy || card.loadingImages" :aria-label="'Download PNG: ' + card.title" @click="downloadPng(card)">{{ card.busy ? 'Preparing PNG…' : 'Download PNG' }}</button>
+                <button type="button" :disabled="card.busy || card.loadingImages" :aria-label="'Download SVG: ' + card.title" @click="downloadSvg(card)">SVG</button>
               </div>
               <p class="social-feedback" role="status">{{ card.status }}</p>
             </figcaption>

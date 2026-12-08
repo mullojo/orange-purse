@@ -1,36 +1,69 @@
 window.publicationSocial = {
   slug: 'orange-purse-vision',
-  theme: 'funding',
+  theme: 'vision',
+  useSiteLogo: true,
   cards: [
     {
-      topic: 'Women · Financial education',
-      title: ['Financial confidence', 'belongs to everyone.'],
-      detail: 'Imagine every woman and girl having the chance to learn about money, set a goal, and choose how to save.',
-      diagram: { type: 'focus', items: ['4.13B', 'Women and girls worldwide', '2026 population estimate', 'The opportunity starts with access'], icons: ['Users'] }
+      topic: 'Women of the world',
+      title: ['4.13 billion', 'Orange Purses.'],
+      detail: 'A vision for women and girls everywhere to learn about money, save on their own terms, and support what they care about.',
+      coverArt: 'orange-purse-vision.webp',
+      diagram: { type: 'orbit', items: [], icons: ['Wallet', 'Globe', 'HandHeart'] }
+    },
+    {
+      topic: 'Illustrative 2036 scenario · annual allocation',
+      title: ['$44.6 trillion', 'in one model.'],
+      detail: 'The model’s gross allocation to Bitcoin in a single year depends on three assumptions, including full participation.',
+      diagram: {
+        type: 'rows',
+        items: [
+          ['4.46 billion participants', 'All women and girls in the 2036 baseline.'],
+          ['$20,000 a year', 'Average money received per person in the model.'],
+          ['50% to Bitcoin', 'An illustrative allocation of $10,000 per person.']
+        ],
+        icons: ['Users', 'Wallet', 'Bitcoin']
+      }
     },
     {
       topic: 'Saving on your terms',
       title: ['A first step can', 'be a few sats.'],
-      detail: 'A satoshi is a small unit of Bitcoin. A small gift can teach someone how receiving, saving, and ownership work.',
-      diagram: { type: 'flow', items: [['Receive', 'Try a small gift'], ['Understand', 'Learn what a sat is'], ['Choose', 'Set a goal that fits']], icons: ['Gift', 'BookOpen', 'Target'] }
+      detail: 'A small gift can make Bitcoin tangible. Learn what a satoshi is, choose your own savings goal, and practice getting back in.',
+      diagram: {
+        type: 'sequence',
+        items: [
+          ['Receive', 'Try a small gift.'],
+          ['Choose', 'Set a goal that fits.'],
+          ['Recover', 'Rehearse a wallet restore.']
+        ],
+        icons: ['Gift', 'Target', 'ShieldCheck']
+      }
     },
     {
-      topic: 'Community funding · Illustration',
+      topic: 'Community funding · illustration',
       title: ['Small gifts can', 'fund big things.'],
-      detail: 'A pool lets people support a shared goal at a scale that fits their lives. Here’s what one dollar a month could do together.',
-      diagram: { type: 'compare', items: [['One person', '$1', 'Monthly contribution'], ['One million people', '$12M', 'Combined over one year']], icons: ['UserRound', 'HandHeart'] }
+      detail: 'People can set a goal together and contribute what works for them. Here’s the math for a group of one million people.',
+      diagram: {
+        type: 'tiles',
+        items: [
+          ['$1 per month', 'Each person contributes one dollar.'],
+          ['$12M per year', 'The group’s total over twelve months.']
+        ],
+        icons: ['HandCoins', 'HandHeart']
+      }
     },
     {
-      topic: 'Designing for ownership',
-      title: ['A purse for the', 'things you value.'],
-      detail: 'Give people a simple way to name their goals, control their keys, and practice recovering from a lost device.',
-      diagram: { type: 'matrix', items: [['Set a goal', 'Save with a purpose'], ['Hold the keys', 'Keep control of the balance'], ['Practice recovery', 'Be ready to change phones'], ['Pool funds', 'Back a shared purpose']], icons: ['Target', 'KeyRound', 'ShieldCheck', 'HandHeart'] }
-    },
-    {
-      topic: 'Growth · Build with communities',
+      topic: 'Build with women-led communities',
       title: ['Start local.', 'Share what works.'],
-      detail: 'Women-led savings groups already bring people together. Build with those communities and carry their lessons into the next decade.',
-      diagram: { type: 'focus', items: ['31M', 'Savings-group members reached', 'CARE’s cumulative reach', 'Across 67 countries'], icons: ['Network'] }
+      detail: 'Build with women-led savings groups. Try one useful task at a time, then share what helps people learn, recover, and give.',
+      diagram: {
+        type: 'rows',
+        items: [
+          ['Orange Purse', 'Save toward a goal and practice recovery.'],
+          ['Orange Grid', 'Coordinate gifts and shared funding.'],
+          ['New Web', 'Carry records and credentials across services.']
+        ],
+        icons: ['Wallet', 'Network', 'Globe']
+      }
     }
   ]
 };
