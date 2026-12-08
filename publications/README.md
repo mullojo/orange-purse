@@ -24,6 +24,8 @@ Posts open in Chat view. Article sections and the Social gallery can be linked d
 
 Vary the visual approach across a series. Use photos when they give a story a setting, a tangible subject, or a useful mood. Use SVG diagrams, Lucide icons, and charts when a reader needs to follow a process, understand a relationship, or compare numbers. Let the story determine how often photographs appear and where they go. Review the same layout people will download.
 
+Draw Value Blocks as true isometric cubes with equal edges. Use perfect squares when the graphic is flat.
+
 Set `useSiteLogo: true` on a publication’s Social configuration to embed the current Orange Purse logo in each card and its downloads. To reuse a publication’s own cover artwork on a card, set `coverArt` to its filename under `assets/covers/`.
 
 The [social image library](assets/social-images/README.md) collects editorial photos and their sources. A card can use a local photo by adding a `photo` object with its `file`, `creator`, and `source`. Specify `provider` and `license` for sources other than Pexels. Set `placement: 'below'` to put the photo below the copy, and use an SVG alignment such as `crop: 'xMidYMax'` to adjust the crop. The Social tab embeds the image and credit in both downloads and uses the card’s diagram when the photo is unavailable.

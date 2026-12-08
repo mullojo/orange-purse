@@ -501,26 +501,34 @@ https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE`;
       }).join('')}`;
   }
 
+  function isometricCube(x, y, edge, [top, left, right]) {
+    const dx = Math.sqrt(3) * edge / 2;
+    const dy = edge / 2;
+    return `
+      <g class="value-block-cube" transform="translate(${x} ${y})"
+        stroke="${right}" stroke-opacity=".58" stroke-width="1.5" stroke-linejoin="round">
+        <polygon points="0,0 ${dx},${dy} 0,${edge} ${-dx},${dy}" fill="${top}"/>
+        <polygon points="${-dx},${dy} 0,${edge} 0,${edge * 2} ${-dx},${edge + dy}" fill="${left}"/>
+        <polygon points="0,${edge} ${dx},${dy} ${dx},${edge + dy} 0,${edge * 2}" fill="${right}"/>
+        <path d="M${-dx} ${dy}L0 ${edge}L${dx} ${dy}" fill="none" stroke="${top}" stroke-opacity=".78"/>
+      </g>`;
+  }
+
   function editorialBlockStacks({ items }) {
     const [warmPanel, coolPanel, , , border, coolIcon] = editorialStyle.tiles;
-    const max = Math.max(...items.map(([, count]) => count));
+    const edge = 72;
+    const halfStep = Math.sqrt(3) * edge / 4;
+    const back = [228 - halfStep, 111];
+    const front = [228 + halfStep, 111 + edge / 2];
     return items.map(([label, count, amount], index) => {
-      const colors = index === 0 ? ['#ffd3a4', '#ec8a47', '#bd5528'] : ['#f3f8dd', '#b9ca98', '#78935f'];
-      const stackHeight = 121 * count / max;
-      const tierHeight = stackHeight / 3;
-      const blocks = Array.from({ length: 3 }, (_, layer) => {
-        const top = 250 - (layer + 1) * (tierHeight + 5);
-        return `
-          <path d="M105 ${top}l123 -36 123 36-123 37Z" fill="${colors[0]}"/>
-          <path d="M105 ${top}l123 37v${tierHeight}l-123 -37Z" fill="${colors[1]}"/>
-          <path d="M228 ${top + 37}l123 -37v${tierHeight}l-123 37Z" fill="${colors[2]}"/>
-          <path d="M105 ${top}l123 -36 123 36v${tierHeight}l-123 37-123 -37Z M105 ${top}l123 37 123 -37M228 ${top + 37}v${tierHeight}"
-            fill="none" stroke="${colors[2]}" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/>`;
-      }).join('');
+      const colors = index === 0 ? ['#ffd39a', '#f49952', '#ba5425'] : ['#eaf3d0', '#b7ce92', '#698951'];
+      const raised = [back[0], back[1] - edge];
+      const positions = index === 0 ? [back, front, raised] : [back, front];
+      const blocks = positions.map(([x, y]) => isometricCube(x, y, edge, colors)).join('');
       return `
         <g transform="translate(${index * 480} 0)">
           <rect width="456" height="464" rx="36" fill="${index === 0 ? warmPanel : coolPanel}" stroke="${border}" stroke-opacity=".42"/>
-          <ellipse cx="228" cy="279" rx="144" ry="27" fill="${colors[2]}" opacity=".15"/>
+          <ellipse cx="228" cy="277" rx="115" ry="24" fill="${colors[2]}" opacity=".16"/>
           ${blocks}
           ${text([String(count)], 228, 366, { size: 66, weight: 800, anchor: 'middle', fill: index === 0 ? accent : coolIcon })}
           ${text([label], 228, 410, { size: 31, weight: 800, anchor: 'middle' })}
