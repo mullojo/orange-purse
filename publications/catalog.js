@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "post-quantum-bitcoin-layer-2",
+    title: "Post-Quantum Bitcoin Layer 2",
+    date: "2026-12-07",
+    description: "What Bitcoin anchors can prove, what bridges still need to protect, and how Orange Purse’s Q0–Q5 labels describe each security guarantee.",
+    image: "assets/covers/post-quantum-bitcoin-layer-2.webp",
+    topics: ["Layer 2", "Quantum resilience", "Post-quantum cryptography"]
+  },
+  {
     slug: "frame-support-pools",
     title: "Frame Support Pools",
     date: "2026-12-07",
