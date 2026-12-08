@@ -50,6 +50,23 @@
     rotationHistory: ['Q0', 'The original history still relies on Ed25519 signatures. Freshness is a separate check.']
   };
 
+  const experimentAlgorithms = {
+    hashing: [['SHA-256', 'sha256'], ['SHA-512', 'sha512'], ['SHA3-512', 'sha3']],
+    signatures: [
+      ['BIP340 Schnorr', 'classicalSignature'], ['Ed25519', 'classicalSignature'],
+      ['ML-DSA-65', 'mldsa'], ['Falcon-512 padded', 'falcon'], ['SLH-DSA-SHA2-128s', 'slhdsa']
+    ],
+    'key-establishment': [['X25519', 'x25519'], ['ML-KEM-768', 'mlkem']],
+    randomness: [['Browser secure randomness', 'rng'], ['Hex', 'encoding'], ['Base58', 'encoding'], ['Base64', 'encoding']],
+    encryption: [['AES-256-GCM', 'aes'], ['XChaCha20-Poly1305', 'xchacha']],
+    derivation: [['HKDF-SHA-256', 'hkdf'], ['Argon2id', 'argon']],
+    'merkle-proofs': [['SHA-256', 'sha256'], ['Merkle inclusion proof', 'merkle']],
+    'signed-batches': [['ML-DSA-65', 'mldsa'], ['SHA-256 Merkle tree', 'merkle']],
+    'hybrid-cryptography': [['ML-KEM-768', 'mlkem'], ['X-Wing', 'xwing'], ['X25519 component', 'x25519']],
+    'signed-records': [['ML-DSA-65', 'mldsa'], ['SHA-256 record IDs', 'sha256']],
+    'key-rotation': [['Ed25519', 'classicalSignature'], ['ML-DSA-65', 'mldsa'], ['SHA-256 key-list IDs', 'sha256']]
+  };
+
   function addQuantumBadge(parent, level, planned = false) {
     const code = level.replace(/\*$/, '');
     const badge = add(parent, 'span', level, 'lab-q-badge');
@@ -59,11 +76,11 @@
     return badge;
   }
 
-  function addQuantumProfile(parent, key) {
+  function addQuantumProfile(parent, heading, key) {
     const [level, scope] = algorithmProfiles[key];
-    const line = add(parent, 'p', undefined, 'lab-q-profile');
-    addQuantumBadge(line, level);
-    add(line, 'span', scope);
+    heading.classList.add('lab-q-heading');
+    addQuantumBadge(heading, level);
+    add(parent, 'p', scope, 'lab-q-profile');
   }
 
   const previews = {
@@ -80,8 +97,14 @@
   const directoryLinks = [...document.querySelectorAll('.lab-directory a')];
 
   function applyExperimentProfiles() {
+    const guideTitle = document.querySelector('#quantum-levels-title');
+    const colorKey = document.querySelector('[data-quantum-key]');
     const legend = document.querySelector('[data-quantum-legend]');
     for (const [code, [label, description]] of Object.entries(quantumLevels)) {
+      const swatch = add(colorKey, 'li');
+      swatch.dataset.qLevel = code;
+      addQuantumBadge(swatch, code);
+      add(swatch, 'span', label);
       const row = add(legend, 'div');
       const term = add(row, 'dt');
       addQuantumBadge(term, code);
@@ -95,17 +118,31 @@
       const planned = Object.hasOwn(previews, slug);
       const header = (planned ? plannedPanel : document.getElementById(slug)).querySelector('.lab-panel-head');
       const panelProfile = add(header, 'div', undefined, 'lab-panel-quantum');
-      const title = add(panelProfile, 'p', 'Quantum levels', 'lab-q-caption');
+      const profileHead = add(panelProfile, 'div', undefined, 'lab-q-summary-head');
+      const title = add(profileHead, 'p', 'Quantum levels', 'lab-q-caption');
+      const guideLink = add(profileHead, 'button', 'Color key', 'lab-q-guide-link');
+      guideLink.type = 'button';
+      guideLink.addEventListener('click', () => {
+        guideTitle.focus({ preventScroll: true });
+        guideTitle.scrollIntoView({ block: 'start' });
+      });
       const badges = add(link, 'span', undefined, 'lab-q-tags');
       for (const level of levels) {
         addQuantumBadge(badges, level, planned);
         addQuantumBadge(title, level, planned);
       }
+      const summary = add(panelProfile, 'ul', undefined, 'lab-algorithm-summary');
+      summary.setAttribute('aria-label', planned ? 'Planned protection levels' : 'Algorithms and their quantum levels');
+      const items = planned
+        ? [['Reduce key exposure', levels[0]], ['Independent recovery defense', levels[1]]]
+        : experimentAlgorithms[slug].map(([name, profile]) => [name, algorithmProfiles[profile][0]]);
+      for (const [name, level] of items) {
+        const item = add(summary, 'li');
+        add(item, 'span', name);
+        addQuantumBadge(item, level, planned);
+      }
       add(panelProfile, 'p', scope);
     }
-
-    const randomSource = document.querySelector('[data-randomness-profile]');
-    addQuantumBadge(randomSource, algorithmProfiles.rng[0]);
   }
 
   function showExperiment(scrollToExperiment) {
@@ -449,9 +486,9 @@
     algorithms.forEach(({ name, family, quantum }, index) => {
       const card = add(grid, 'article', undefined, 'lab-result');
       add(card, 'p', family, 'lab-family');
-      add(card, 'h3', name);
+      const heading = add(card, 'h3', name);
       card.dataset.qLevel = algorithmProfiles[quantum][0].replace(/\*$/, '');
-      addQuantumProfile(card, quantum);
+      addQuantumProfile(card, heading, quantum);
       const result = results[index];
       if (!result) return;
 
@@ -624,7 +661,9 @@
     });
     for (const choice of choices) {
       const [level] = algorithmProfiles[signatureOptions[choice.value].quantum];
-      addQuantumBadge(choice.parentElement.querySelector('span'), level);
+      const name = choice.parentElement.querySelector('strong');
+      name.classList.add('lab-q-heading');
+      addQuantumBadge(name, level);
       choice.addEventListener('change', () => {
         signed = [];
         verify.disabled = true;
@@ -1230,7 +1269,7 @@
     const steps = [...panel.querySelectorAll('[data-rotation-step]')];
     const stepProfiles = ['rotationStart', 'rotationRecovery', 'rotationNew'];
     const nextActions = ['Create Alex’s identity', 'Register recovery key', 'Switch to a new signing key'];
-    steps.forEach((step, index) => addQuantumProfile(step, stepProfiles[index]));
+    steps.forEach((step, index) => addQuantumProfile(step, step.querySelector('.lab-q-heading'), stepProfiles[index]));
     let history = [];
     let original;
     let recovery;

@@ -26,14 +26,38 @@
 }
 .lab-quantum-guide {
   margin-bottom: 18px;
+  padding: 12px 13px;
   border: 1px solid var(--project-line);
   border-radius: 12px;
   background: var(--project-warm);
   font-size: .87rem;
 }
-.lab-quantum-guide summary { padding: 10px 13px; cursor: pointer; }
-.lab-quantum-guide summary span { margin-inline-start: .6rem; color: var(--muted); }
-.lab-quantum-guide-body { padding: 0 13px 13px; }
+.lab-quantum-guide h2 { margin: 0 0 8px; font-size: 1rem; letter-spacing: -.02em; }
+.lab-quantum-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-quantum-key li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 6px 7px;
+  border: 1px solid var(--project-line);
+  border-inline-start: 4px solid var(--q-color);
+  border-radius: 7px;
+  background: white;
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.lab-quantum-note { margin: 8px 0 3px; color: var(--muted); font-size: .8rem; }
+.lab-quantum-guide summary { width: fit-content; color: var(--accent); font-weight: 650; cursor: pointer; }
+.lab-quantum-guide-body { margin-top: 9px; }
 .lab-quantum-guide-body > p { margin: 0 0 9px; color: var(--muted); }
 .lab-quantum-guide dl {
   display: grid;
@@ -51,16 +75,13 @@
   border-radius: 999px;
   color: var(--q-ink);
   background: #fff;
-  background: color-mix(in srgb, var(--q-color) 10%, white);
+  background: color-mix(in srgb, var(--q-color) 16%, white);
   flex: none;
   font: 700 .73rem/1.32 var(--mono);
   white-space: nowrap;
 }
+.lab-q-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; }
 .lab-q-profile {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 7px;
   margin: 0 0 9px;
   color: var(--muted);
   font-size: .79rem;
@@ -134,18 +155,48 @@
   font-size: .83rem;
 }
 .lab-panel-quantum p { margin: 0; }
+.lab-q-summary-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; }
 .lab-panel-quantum .lab-q-caption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px;
-  margin-bottom: 4px;
   color: var(--ink);
   font-weight: 700;
 }
-.lab-quantum-source { margin: 7px 0 0; color: var(--muted); font-size: .82rem; }
-.lab-quantum-source .lab-q-badge, .lab-choice-list .lab-q-badge { margin-top: 3px; }
-.lab-quantum-source .lab-q-badge { margin-inline-start: 7px; }
+.lab-q-guide-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.lab-algorithm-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 7px 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-algorithm-summary li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 6px;
+  max-inline-size: 100%;
+  padding: 3px 7px;
+  border: 1px solid var(--project-line);
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font-size: .79rem;
+  font-weight: 650;
+}
 .lab-controls { margin-top: 20px; }
 .lab-controls label {
   display: flex;
