@@ -56,4 +56,43 @@
 @media (forced-colors: active) {
   .q-widget select { appearance: auto; padding-right: .62rem; background-image: none; }
 }
-.q-tag { display: inline-block; padding: .1rem .45rem; margin: .2rem .25rem 0 0; border-radius: 99px; color: var(--accent); background: var(--orange-soft); font-size: .83rem; font-weight: 700; }
+[data-q-level="Q0"] { --q-color: #dc2626; --q-ink: #b91c1c; --q-badge-ink: #fff; }
+[data-q-level="Q1"] { --q-color: #ea580c; --q-ink: #a63d09; }
+[data-q-level="Q2"] { --q-color: #ca8a04; --q-ink: #805400; }
+[data-q-level="Q3"] { --q-color: #65a30d; --q-ink: #426a08; }
+[data-q-level="Q4"] { --q-color: #059669; --q-ink: #076c50; }
+[data-q-level="Q5"] { --q-color: #0891b2; --q-ink: #09677e; }
+
+.q-level { color: var(--q-ink); font-weight: 700; white-space: nowrap; }
+.q-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.55rem;
+  min-height: 2.55rem;
+  padding: .2rem .45rem;
+  border-radius: .65rem;
+  background: var(--q-color);
+  color: var(--q-badge-ink, #171717);
+  font-weight: 800;
+  line-height: 1;
+}
+.q-cards > div:has(> .q-badge) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: .65rem;
+}
+.q-cards > div > .q-badge { grid-row: span 3; }
+.q-cards > div:has(> .q-badge) > :not(.q-badge) { grid-column: 2; }
+.q-tag {
+  display: inline-block;
+  padding: .1rem .45rem;
+  margin: .2rem .25rem 0 0;
+  border-radius: 99px;
+  color: var(--q-ink, var(--muted));
+  background-color: var(--paper);
+  background-color: color-mix(in srgb, var(--q-color, var(--muted)) 10%, var(--paper));
+  font-size: .83rem;
+  font-weight: 700;
+}
+.q-widget select[data-q-level] { color: var(--q-ink, var(--ink)); border-color: var(--q-color, var(--orange-line)); }

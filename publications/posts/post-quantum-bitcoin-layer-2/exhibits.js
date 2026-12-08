@@ -52,13 +52,13 @@
         <h3><span aria-hidden="true">₿</span> Orange Grid</h3>
         <p>Illustrative target profile — not an audit of current software</p>
         <dl class="q-results" aria-live="polite">
-          <div><dt>Weakest essential component</dt><dd>Q{{ weakest }}</dd></div>
+          <div><dt>Weakest essential component</dt><dd><span class="q-badge" :data-q-level="levels[weakest]">{{ levels[weakest] }}</span></dd></div>
           <div><dt>Components at Q3 or above</dt><dd>{{ q3Count }} / {{ profile.length }}</dd></div>
         </dl>
         <div class="q-profile">
           <label v-for="([name, detail], i) in profile" :key="name">
             <span><strong>{{ name }}</strong><small>{{ detail }}</small></span>
-            <select :aria-label="name + ' quantum level'" v-model.number="ratings[i]">
+            <select :aria-label="name + ' quantum level'" :data-q-level="levels[ratings[i]]" v-model.number="ratings[i]">
               <option v-for="(level, number) in levels" :key="level" :value="number">{{ level }}</option>
             </select>
           </label>
@@ -89,14 +89,14 @@
         </dl>
         <p class="q-note">Q3 coverage includes scoped and conditional demonstrations, not complete systems.</p>
         <label class="q-filter">Filter by quantum level
-          <select v-model="filter"><option value="">All experiments</option>
+          <select :data-q-level="filter || null" v-model="filter"><option value="">All experiments</option>
             <option v-for="level in [...levels, 'N/A']" :key="level">{{ level }}</option>
           </select>
         </label>
         <p v-if="!visible.length" role="status">No experiments at this level in the source snapshot.</p>
         <ul v-else class="q-directory">
           <li v-for="row in visible" :key="row.name"><a :href="row.href">{{ row.name }}</a><p>{{ row.detail }}</p>
-            <span v-for="tag in row.tags" :key="tag" class="q-tag">{{ tag }}</span></li>
+            <span v-for="tag in row.tags" :key="tag" class="q-tag" :data-q-level="tag.replace('*', '')">{{ tag }}</span></li>
         </ul>
         <p class="q-note">Filter by quantum level or select an experiment to open it. * Planned target.</p>
       </section>`
