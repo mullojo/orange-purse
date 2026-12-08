@@ -226,5 +226,185 @@ window.publicationCitations = {
         "related": true
       }
     ]
+  },
+  "3.27.0": {
+    "label": "QRL",
+    "original": true,
+    "sources": [
+      {
+        "site": "QRL",
+        "title": "QRL mainnet and XMSS",
+        "url": "https://www.theqrl.org/project-zond/",
+        "related": true
+      }
+    ]
+  },
+  "3.30.0": {
+    "label": "QRL",
+    "original": true,
+    "sources": [
+      {
+        "site": "QRL",
+        "title": "QRL development roadmap",
+        "url": "https://www.theqrl.org/roadmap/",
+        "related": true
+      }
+    ]
+  },
+  "3.32.0": {
+    "label": "QRL Docs",
+    "original": true,
+    "sources": [
+      {
+        "site": "QRL Docs",
+        "title": "QRL documentation",
+        "url": "https://docs.theqrl.org/",
+        "related": true
+      }
+    ]
+  },
+  "3.40.0": {
+    "label": "Mochimo",
+    "original": true,
+    "sources": [
+      {
+        "site": "Mochimo",
+        "title": "Mochimo project",
+        "url": "https://mochimo.org/",
+        "related": true
+      }
+    ]
+  },
+  "3.45.0": {
+    "label": "Abelian",
+    "original": true,
+    "sources": [
+      {
+        "site": "Abelian",
+        "title": "Abelian protocol and research",
+        "url": "https://pqabelian.io/en",
+        "related": true
+      }
+    ]
+  },
+  "3.47.0": {
+    "label": "QDay",
+    "original": true,
+    "sources": [
+      {
+        "site": "QDay",
+        "title": "QDay architecture and roadmap",
+        "url": "https://wiki.qday.info/guide/handbook/roadmap/qday-roadmap",
+        "related": true
+      }
+    ]
+  },
+  "3.54.0": {
+    "label": "Algorand",
+    "original": true,
+    "sources": [
+      {
+        "site": "Algorand",
+        "title": "Algorand post-quantum roadmap",
+        "url": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
+        "related": true
+      }
+    ]
+  },
+  "3.67.0": {
+    "label": "Cloudflare",
+    "original": true,
+    "sources": [
+      {
+        "site": "Cloudflare",
+        "title": "Post-quantum communication with origin servers",
+        "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/",
+        "related": true
+      }
+    ]
+  },
+  "3.72.0": {
+    "label": "Cisco",
+    "original": true,
+    "sources": [
+      {
+        "site": "Cisco",
+        "title": "Cisco IOS XE router demonstration",
+        "url": "https://blogs.cisco.com/cisco-devnet/post-quantum-key-exchange-on-cisco-routers-ipsec-series-part-9",
+        "related": true
+      }
+    ]
+  },
+  "3.78.0": {
+    "label": "IBM Research",
+    "original": true,
+    "sources": [
+      {
+        "site": "IBM Research",
+        "title": "Quantum-safe firmware and the z16 trust chain",
+        "url": "https://research.ibm.com/projects/quantum-safe-systems",
+        "related": true
+      }
+    ]
+  },
+  "3.89.0": {
+    "label": "Apple Security Research",
+    "original": true,
+    "sources": [
+      {
+        "site": "Apple Security Research",
+        "title": "iMessage with PQ3",
+        "url": "https://security.apple.com/blog/imessage-pq3/",
+        "related": true
+      }
+    ]
+  },
+  "3.90.0": {
+    "label": "Signal",
+    "original": true,
+    "sources": [
+      {
+        "site": "Signal",
+        "title": "PQXDH specification",
+        "url": "https://signal.org/docs/specifications/pqxdh/",
+        "related": true
+      }
+    ]
+  },
+  "3.96.0": {
+    "label": "Tuta",
+    "original": true,
+    "sources": [
+      {
+        "site": "Tuta",
+        "title": "Tuta’s post-quantum encryption",
+        "url": "https://tuta.com/encryption",
+        "related": true
+      }
+    ]
+  },
+  "3.103.0": {
+    "label": "Rosenpass",
+    "original": true,
+    "sources": [
+      {
+        "site": "Rosenpass",
+        "title": "Rosenpass research and implementation",
+        "url": "https://rosenpass.eu/",
+        "related": true
+      }
+    ]
+  },
+  "3.119.0": {
+    "label": "NIST",
+    "original": true,
+    "sources": [
+      {
+        "site": "NIST",
+        "title": "Considerations for achieving crypto-agility",
+        "url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
+        "related": true
+      }
+    ]
   }
 };

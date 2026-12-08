@@ -104,3 +104,7 @@
   font-weight: 700;
 }
 .q-widget select[data-q-level] { color: var(--q-ink, var(--ink)); border-color: var(--q-color, var(--orange-line)); }
+.q-widget button[aria-pressed="true"] { border-color: var(--accent); background: var(--orange-soft); color: var(--accent); font-weight: 700; }
+.q-assessment-result { display: grid; gap: .18rem; padding: .7rem; border: 1px solid var(--orange-line); border-radius: .65rem; background: var(--paper); }
+.q-assessment-tasks label { display: flex; align-items: baseline; gap: .5rem; min-height: 36px; padding: .25rem 0; }
+.q-assessment-tasks input { flex: none; margin: 0; accent-color: var(--accent); }

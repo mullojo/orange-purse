@@ -62,5 +62,16 @@ window.publicationArticle = [
       'Key rotation is the clearest example of why scope matters. Adding a recovery key creates a potential defense. Later verification still needs a trustworthy record of who registered that key and when. Anchoring a registration can provide evidence of its history, while the migration rules must determine who is allowed to use it.',
       'A compact publication profile can name the operation, threat model, Q level, readiness, algorithm category where relevant, and the assumptions that keep the guarantee valid. Use the same fields for a Playground experiment, a wallet component, or a proposed bridge.'
     ]
+  },
+  {
+    id: 'q4-and-q5',
+    title: 'What it takes to show Q4 or Q5',
+    parts: [
+      'Q3 can describe the security of a single operation. Q4 requires evidence that the essential protections work together across a named system boundary. An encrypted vault with post-quantum signing and sharing still needs a trustworthy recovery process, authenticated software updates, and safeguards against falling back to a vulnerable path.',
+      [3, 8],
+      'There are useful production examples to study. QRL has used XMSS on its mainnet since 2018. Configured Cloudflare edge-to-origin connections can combine post-quantum key agreement with post-quantum authentication. IBM z16 brings post-quantum protection to multiple firmware layers. Each example has a different boundary, so the related Q4 assessments apply to the named system or channel. The review found promising Q5 practices and did not verify a complete Q5 implementation. [QRL architecture](https://www.theqrl.org/project-zond/) · [Cloudflare origin documentation](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/) · [IBM quantum-safe systems](https://research.ibm.com/projects/quantum-safe-systems)',
+      'Q5 adds evidence that the system can preserve its protection over time. An Orange Purse reference vault could rehearse restoring an encrypted backup, rotating a key, and re-verifying earlier records. Independent review, conservative security margins, and a tested way to replace a cryptographic algorithm would help establish the stronger claim. [NIST crypto-agility guidance](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final)',
+      [3, 150]
+    ]
   }
 ];

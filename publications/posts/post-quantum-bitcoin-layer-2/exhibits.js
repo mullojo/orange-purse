@@ -1,5 +1,5 @@
 (() => {
-  const { profile, directory } = window.quantumExhibitData;
+  const { profile, directory, ecosystem, requirements } = window.quantumExhibitData;
   const numbers = new Intl.NumberFormat('en-US');
   const recordChoices = [
     [1000, '1 thousand records'], [1e6, '1 million records'],
@@ -102,15 +102,79 @@
       </section>`
   };
 
+  const ecosystemDirectory = {
+    setup() {
+      const filter = Vue.ref('');
+      const filters = [['', 'All'], ['Q3', 'Q3'], ['Q4*', 'Q4 candidates']];
+      const visible = Vue.computed(() => ecosystem.filter(([, , level]) => !filter.value || level === filter.value));
+      return { filter, filters, visible };
+    },
+    template: `
+      <section class="exhibit q-widget">
+        <h3>Quantum Levels — ecosystem directory</h3>
+        <dl class="q-results">
+          <div><dt>Q3 examples</dt><dd>6</dd></div>
+          <div><dt>Q4 candidates</dt><dd>7</dd></div>
+          <div><dt>Verified Q5</dt><dd>0</dd></div>
+        </dl>
+        <div class="q-choices" role="group" aria-label="Filter ecosystem examples">
+          <button v-for="[value, label] in filters" :key="label" type="button" :aria-pressed="filter === value" @click="filter = value">{{ label }}</button>
+        </div>
+        <ul class="q-directory">
+          <li v-for="[name, scope, level, technology, evidence] in visible" :key="name">
+            <strong>{{ name }}</strong><p>{{ scope }}</p>
+            <span class="q-tag" :data-q-level="level.replace('*', '')">{{ level }}</span>
+            <p>{{ technology }}</p><p class="q-note">{{ evidence }}</p>
+          </li>
+        </ul>
+        <p class="q-note">Selected examples from this research, not worldwide totals. Q4* means candidate for the stated system boundary, not an independently verified rating.</p>
+      </section>`
+  };
+
+  const assessment = {
+    setup() {
+      const checked = Vue.ref([]);
+      const [q4, q5] = requirements;
+      const total = q4.items.length + q5.items.length;
+      const level = Vue.computed(() => {
+        if (!q4.items.every(item => checked.value.includes(item))) return '';
+        return q5.items.every(item => checked.value.includes(item)) ? 'Q5' : 'Q4';
+      });
+      const reset = () => { checked.value = []; };
+      return { checked, level, requirements, reset, total };
+    },
+    template: `
+      <section class="exhibit q-widget">
+        <h3>Quantum Safety Assessment</h3>
+        <p>Evaluate a defined system boundary. Mark only requirements supported by evidence.</p>
+        <div class="q-assessment-result" aria-live="polite">
+          <span class="q-note">Assessment result</span>
+          <strong><span v-if="level" class="q-level" :data-q-level="level">{{ level }}</span>{{ level ? ' requirements supported' : 'Q4 not yet established' }}</strong>
+          <span>{{ checked.length }} of {{ total }} requirements supported</span>
+        </div>
+        <fieldset v-for="group in requirements" :key="group.label" class="q-assessment-tasks">
+          <legend>{{ group.label }}</legend>
+          <label v-for="item in group.items" :key="item"><input type="checkbox" :value="item" v-model="checked">{{ item }}</label>
+        </fieldset>
+        <button type="button" @click="reset">Reset assessment</button>
+        <p class="q-note">Illustrative self-assessment, not a security certification. Requirements that do not apply must be justified within the threat model.</p>
+      </section>`
+  };
+
   window.publicationExhibits = {
-    components: { 'bitcoin-anchor-simulator': anchor, 'quantum-safety-profile': safety, 'quantum-playground-map': playground },
-    ids: ['bitcoin-layer-2', 'playground-levels', 'q-shorthand'],
-    turnLabels: ['Bitcoin links and the Q0–Q5 framework', 'A quantum-level map of the Playground', 'Resilient, ready, and post-quantum'],
+    components: {
+      'bitcoin-anchor-simulator': anchor, 'quantum-safety-profile': safety, 'quantum-playground-map': playground,
+      'quantum-ecosystem-directory': ecosystemDirectory, 'quantum-safety-assessment': assessment
+    },
+    ids: ['bitcoin-layer-2', 'playground-levels', 'q-shorthand', 'q4-and-q5'],
+    turnLabels: ['Bitcoin links and the Q0–Q5 framework', 'A quantum-level map of the Playground', 'Resilient, ready, and post-quantum', 'Real-world Q4 and Q5 examples'],
     getBlocks(turn, chapter, _render, fromSource) {
       return fromSource(turn.rendered, (fragment, index) => {
         if (chapter === 0 && index === 123) return { widget: 'bitcoin-anchor-simulator' };
         if (chapter === 0 && index === 136) return { widget: 'quantum-safety-profile' };
         if (chapter === 1 && index === 10) return { widget: 'quantum-playground-map' };
+        if (chapter === 3 && index === 109) return { widget: 'quantum-ecosystem-directory' };
+        if (chapter === 3 && index === 150) return { widget: 'quantum-safety-assessment' };
         return fragment ? { html: DOMPurify.sanitize(fragment) } : [];
       });
     }
