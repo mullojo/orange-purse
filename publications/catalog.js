@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "frame-support-pools",
+    title: "Frame Support Pools",
+    date: "2026-12-07",
+    description: "A funding dashboard for community projects. See where gifts come from, what work they support, and how much future work a pool can fund.",
+    image: "assets/covers/frame-support-pools.webp",
+    topics: ["Funding", "Growth", "Layer 2"]
+  },
+  {
     slug: "orange-purse-vision",
     title: "4.13 Billion Orange Purses",
     date: "2026-12-07",
