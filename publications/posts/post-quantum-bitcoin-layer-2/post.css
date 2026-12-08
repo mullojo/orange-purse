@@ -60,23 +60,38 @@
 .q-badge {
   display: inline-grid;
   place-items: center;
-  min-width: 2.55rem;
-  min-height: 2.55rem;
+  min-width: 3rem;
+  min-height: 3rem;
   padding: .2rem .45rem;
-  border-radius: .65rem;
+  border-radius: .75rem;
   background: var(--q-color);
-  color: var(--q-badge-ink, #171717);
-  font-weight: 800;
-  line-height: 1;
+  color: #fff;
+  font: 700 1.25rem/1 ui-sans-serif, system-ui, sans-serif;
 }
-.q-cards > div:has(> .q-badge) {
+.q-level-list {
+  display: grid;
+  gap: .875rem;
+  margin: 1rem 0;
+  padding: clamp(.75rem, 2vw, 1rem);
+  border: 1px solid #dedede;
+  border-radius: 1rem;
+  color: #101010;
+  background: #fafafa;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+.q-level-list > div {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  column-gap: .65rem;
+  column-gap: .75rem;
 }
-.q-cards > div > .q-badge { grid-row: span 3; }
-.q-cards > div:has(> .q-badge) > :not(.q-badge) { grid-column: 2; }
+.q-level-copy > strong { display: block; margin: .15rem 0 .3rem; font-size: 1.04rem; font-weight: 650; line-height: 1.35; }
+.q-level-copy > p { margin: 0; line-height: 1.5; }
+.q-level-copy > p + p { margin: .28rem 0 0; color: #595959; font-size: .9rem; }
+@media (forced-colors: active) {
+  .q-badge { border: 1px solid currentColor; }
+  .q-level-list { border-color: CanvasText; }
+}
 .q-tag {
   display: inline-block;
   padding: .1rem .45rem;
