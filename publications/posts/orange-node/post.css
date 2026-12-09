@@ -5,6 +5,25 @@
   margin: 0;
   font-size: clamp(1rem, 3vw, 1.4rem);
 }
+.prose .node-authorization-chart h3 { margin: 0 0 .3rem; }
+.prose .node-authorization-chart ul {
+  display: grid;
+  gap: .75rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.prose .node-authorization-chart li { margin: 0; }
+.node-authorization-chart .bar-label { margin-bottom: .3rem; font-weight: 600; line-height: 1.35; }
+.node-authorization-chart .bar-label strong { color: var(--accent); white-space: nowrap; }
+.node-authorization-chart .bar-track { height: .55rem; background: var(--orange-line); }
+.node-authorization-chart figcaption {
+  padding-top: .7rem;
+  border-top: 1px solid var(--orange-line);
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+}
 .node-figure img { display: block; width: min(100%, 34rem); height: auto; margin: .65rem auto; }
 .node-figure figcaption { font-size: .88rem; color: var(--muted); }
 .node-storage-map { container-type: inline-size; --connector: #b87755; }
