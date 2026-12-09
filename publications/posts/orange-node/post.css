@@ -1,6 +1,10 @@
 .node-note { color: var(--muted); font-size: .9rem; }
 .node-panel, .node-figure { padding: clamp(.8rem, 2.5vw, 1.2rem); margin: 1rem 0; border: 1px solid var(--orange-line); border-radius: .9rem; background: var(--orange-soft); }
 .node-panel p, .node-figure p, .node-cards p { margin: .28rem 0; }
+.prose .node-equation math[display="block"] {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+}
 .node-figure img { display: block; width: min(100%, 34rem); height: auto; margin: .65rem auto; }
 .node-figure figcaption { font-size: .88rem; color: var(--muted); }
 .node-storage-map { container-type: inline-size; --connector: #b87755; }
