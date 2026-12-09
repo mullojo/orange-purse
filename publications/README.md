@@ -22,6 +22,8 @@ Open http://127.0.0.1:8765/ to see the publication tiles. Vue 3, Tailwind CSS 4,
 
 Posts open in Chat view. Article sections and the Social gallery can be linked directly using `#article-<id>` and `#social`. Next and Last links follow library order, wrap at both ends, and carry the current reading format to the destination.
 
+When preparing a publication change, run `node publications/build-discovery.cjs` from the repository root and include the generated files in the same commit. This keeps the sitemap, plain-text directory, and no-JavaScript reading links in sync with the catalog and articles. GitHub Pages serves these files directly. The reader loads the plain-text edition only when requested. Use `--check` to verify the generated files without writing them.
+
 Vary the visual approach across a series. Use photos when they give a story a setting, a tangible subject, or a useful mood. Use SVG diagrams, Lucide icons, and charts when a reader needs to follow a process, understand a relationship, or compare numbers. Let the story determine how often photographs appear and where they go. Review the same layout people will download.
 
 Draw Value Blocks as true isometric cubes with equal edges. Use perfect squares when the graphic is flat.

@@ -1,0 +1,61 @@
+# Hybrid Post Quantum Cryptography
+
+Published: 2026-12-05 · Purse Lab
+
+Explore dual authorization, linked ledgers, and how an opt-in Bitcoin vault could detect and recover an unauthorized withdrawal.
+
+Publication: https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/
+
+## Why ask for two kinds of approval?
+
+Think of a payment that needs two separate approvals. If one approval method becomes easy to forge, the other can still protect the payment when the system checks both. That is the idea behind combining today’s cryptography with a quantum-resistant method.
+
+A **hybrid signature policy** combines two methods of verifying approval. A **vault** is a wallet design that adds rules for withdrawals and recovery. A waiting period only helps if the part of the system that actually controls the money enforces it.
+
+## Give the second signature real authority
+
+A hybrid design authorizes one event with two independently controlled keys. A classical signature and a post-quantum signature both cover the same canonical event. The verifier checks both against registered identities, sequence, previous state, and network context. If an attacker can forge the classical signature alone, the second check can still stop that event as long as the enforcing layer has no classical-only fallback.
+
+For a wallet record or an Orange Grid transaction, the application or the witness network can enforce the rule. Bitcoin base-layer funds remain governed by the script and transaction paths that actually control them. An independently signed approval stored off-chain cannot veto a spend that Bitcoin already considers valid.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/#article-two-approvals
+
+## Keep a small commitment and retain the proof
+
+A post-quantum linked layer can retain signatures, signer bindings, and revocation or rotation history away from Bitcoin’s main transaction stream. A compact commitment connects the event on one layer to evidence on another. This is useful for record histories, Value Blocks, and high-volume Grid payments, where verifying a single event should not require downloading unrelated private data.
+
+A verifier needs authenticated algorithm policy, canonical encoding, the right signing keys for the event’s epoch, and continued access to the evidence. A hash on its own tells a reader whether recovered bytes match the commitment. It does not recover lost bytes, establish finality, or resolve competing events.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/#article-proofs
+
+## Build recovery into the spending path
+
+An opt-in Quantum Vault gives a monitored withdrawal a pending state and a separate recovery path. Bitcoin exposes absolute and relative timelock mechanisms, and P2WSH can commit to a reviewed policy before spending reveals it. A relative delay on the pending output is useful only if the original deposit cannot be spent through a path that bypasses it. Protection has to be designed from the storage output onward.
+
+Experimental hash-based Bitcoin signatures and proposed network upgrades offer ways to make more of the authorization policy enforceable. Until the relevant checks can be enforced, treat a Satellite’s post-quantum approval as an application or signer requirement. A separate recovery key and a tested safe destination remain important even if the wallet includes better approvals or monitoring.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/#article-vault
+
+## Give independent monitors time to react
+
+Orange Purse can watch for pending withdrawals through a node or a provider. A Personal Satellite can retain authenticated public evidence, associate a withdrawal with a signed intention, and alert people on a channel independent of the everyday wallet. Monitoring needs to track mempool observations, confirmation, provider outages, and reorgs without assuming that an unconfirmed broadcast is final.
+
+Individual wallets can begin with a local monitor and a separate recovery device. Organizations can add independent signers and redundant monitoring. Automatic responses need narrowly scoped, pre-authorized behavior. Keep private recovery material out of a general-purpose notification service.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/#article-monitoring
+
+## Separate consensus rules from fee policy
+
+The withdrawal delay determines when the ordinary withdrawal is valid under consensus. A fee strategy can help get a valid recovery transaction confirmed, but it cannot guarantee priority. Relative time locks encoded in time units use 512-second granularity. Fee replacement, child-pays-for-parent, and package relay can help get recovery confirmed. A script rule is what makes an ordinary withdrawal invalid before the delay expires.
+
+Design the wallet and Satellite to agree on the outpoint, safe destination, delay, and pending status. Test what happens when the monitor is offline, a fee spike delays confirmation, or a signer is unavailable. The simulator shows how monitoring assumptions change the time available to respond.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/#article-recovery
+
+## Start with an opt-in Phase 1 prototype
+
+The proposed vault starts with fresh P2WSH commitments, independent hardened signing roots, local encrypted storage, and monitored recovery. The Testnet4 work should verify the entire spend path and exercise recovery under realistic failures. An independence model can illustrate the value of different signers, but common dependencies can undermine the assumptions behind it.
+
+The first phase improves protection under current Bitcoin rules. The next phase migrates toward enforceable post-quantum authorization as the necessary primitives and rules become available. The advanced phase aims for longer-lived resilience, with wallet recovery, migration, and monitoring built to evolve without putting all authority on one device.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/#article-phases

@@ -1,0 +1,26 @@
+# Orange Purse
+
+> Open-source research on Bitcoin, quantum resilience, post-quantum cryptography, and self-custody.
+
+- [Project website](https://mullojo.github.io/orange-purse/)
+- [Publications](https://mullojo.github.io/orange-purse/publications/)
+
+## Publications in plain text
+- [Orange Node, Post Quantum](https://mullojo.github.io/orange-purse/publications/posts/orange-node/article.txt): A research roadmap for post-quantum Bitcoin. Explore QWit, compare verification and storage designs, and see what a Rust reference node would need to prove.
+- [Post-Quantum Bitcoin Layer 2](https://mullojo.github.io/orange-purse/publications/posts/post-quantum-bitcoin-layer-2/article.txt): What Bitcoin anchors can prove, what bridges still need to protect, and how Orange Purse’s Q0–Q5 labels describe each security guarantee.
+- [Frame Support Pools](https://mullojo.github.io/orange-purse/publications/posts/frame-support-pools/article.txt): A funding dashboard for community projects. See where gifts come from, what work they support, and how much future work a pool can fund.
+- [4.13 Billion Orange Purses](https://mullojo.github.io/orange-purse/publications/posts/orange-purse-vision/article.txt): A ten-year vision for women-led financial education, voluntary Bitcoin savings, and community funding that starts with small contributions.
+- [Solana Post-Quantum Research](https://mullojo.github.io/orange-purse/publications/posts/solana-post-quantum-research/article.txt): What Solana’s quantum roadmap teaches Bitcoin and Orange Grid about compact signatures, recovery keys, and signing records in batches.
+- [Quantum Readiness Updates](https://mullojo.github.io/orange-purse/publications/posts/quantum-readiness-updates/article.txt): A December 2026 snapshot of post-quantum deployments, Bitcoin’s public research, funding routes, and the live Orange Purse Playground.
+- [Orange Purse Post-Quantum Playground](https://mullojo.github.io/orange-purse/publications/posts/post-quantum-playground/article.txt): A plan for a local cryptography lab. Compare signatures, explore Merkle proofs, and see what raw bytes mean for storage.
+- [Quantum-Resilient Key Pools](https://mullojo.github.io/orange-purse/publications/posts/quantum-resilient-key-pools/article.txt): From independent hardened key families to just-in-time Bitcoin vaults. Explore backup-before-funding, storage scale, and the fee cost of splitting funds.
+- [Quantum-Resilient Bitcoin Wallets](https://mullojo.github.io/orange-purse/publications/posts/quantum-resilient-bitcoin-wallets/article.txt): Four practical wallet improvements under today’s Bitcoin rules, with interactive fee models, exposure benchmarks, and a shared engineering roadmap.
+- [Quantum Ready Future Safety](https://mullojo.github.io/orange-purse/publications/posts/quantum-ready-future-safety/article.txt): Five reasons to feel optimistic about a quantum-ready future, from cryptography that’s already standardized to phased Bitcoin upgrades and better recovery.
+- [🍊 Basic Orange Purse — Phase 1 Quantum Resilience Baseline](https://mullojo.github.io/orange-purse/publications/posts/quantum-resilience-baseline-report/article.txt): A v0.2.0 baseline for exposure-aware coin selection, encrypted recovery, and the next Testnet4 milestones. Explore the interactive exposure dashboard.
+- [Post-Quantum Cryptography: Your New Best Friend 🧡](https://mullojo.github.io/orange-purse/publications/posts/post-quantum-cryptography-your-new-best-friend/article.txt): From NIST’s finalized standards to Orange Purse, post-quantum Orange Grid, and possible Bitcoin upgrades. Compare signature sizes and calculate Orange Grid storage.
+- [Funding Quantum Layer 2](https://mullojo.github.io/orange-purse/publications/posts/funding-quantum-layer-2/article.txt): Explore funding routes for open-source post-quantum Bitcoin, compare three proposed budgets, and see how Orange Purse and Orange Grid fit into a shared roadmap.
+- [Design Orange Grid Layer 2](https://mullojo.github.io/orange-purse/publications/posts/design-orange-grid-layer-2/article.txt): Explore browser-local signing, witness finality, and how peer-to-peer payments could settle on Bitcoin in batches.
+- [GraphQL Satellite Privacy Design](https://mullojo.github.io/orange-purse/publications/posts/graphql-satellite-privacy-design/article.txt): Use field selection, resolver authorization, and paginated summaries to send less data across New Web Satellites and Orange Grid.
+- [Hybrid Post Quantum Cryptography](https://mullojo.github.io/orange-purse/publications/posts/hybrid-post-quantum-cryptography/article.txt): Explore dual authorization, linked ledgers, and how an opt-in Bitcoin vault could detect and recover an unauthorized withdrawal.
+- [Assess Bitcoin Resilience](https://mullojo.github.io/orange-purse/publications/posts/assess-bitcoin-resilience/article.txt): Which Bitcoin is already exposed? Explore custody, multisig, and how fresh keys can reduce exposure under today’s rules.
+- [Quantum Ready Bitcoin Roadmap](https://mullojo.github.io/orange-purse/publications/posts/quantum-ready-bitcoin-roadmap/article.txt): A roadmap for post-quantum Bitcoin, Orange Frame, and the original Orange Purse prototype.

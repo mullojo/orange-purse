@@ -1,0 +1,53 @@
+# GraphQL Satellite Privacy Design
+
+Published: 2026-12-05 · Purse Lab
+
+Use field selection, resolver authorization, and paginated summaries to send less data across New Web Satellites and Orange Grid.
+
+Publication: https://mullojo.github.io/orange-purse/publications/posts/graphql-satellite-privacy-design/
+
+## Why send a whole record for a profile picture?
+
+Opening a profile usually takes only a name and a picture. Sending someone’s encrypted contacts or date of birth along with those fields still wastes bandwidth and exposes information about what the system stores. The proposed design keeps those details separate and checks permission before fetching them.
+
+**GraphQL** lets an app list the exact fields it wants. A **Satellite** is a service that stores or serves data for a person or project. The same approach can give a wallet a short payment history and fetch the proof only when someone opens a receipt.
+
+## Encryption and selective delivery do different jobs
+
+Personal Satellites could store an encrypted record and still send far too much data each time someone opens a list or profile. A person viewing an avatar needs the avatar and display name, not a copy of the encrypted birth data or contacts. New Web’s proposed minimum-disclosure layer combines local encryption, authorization at retrieval time, and a projection that sends only the requested fields.
+
+The distinction is practical. If a resolver loads one large JSON object from R2 before picking fields, GraphQL still reduces the response sent to the browser, but storage I/O and much of the Worker’s parsing cost remain. If public fields, encrypted fields, and large attachments are stored separately behind a compact manifest, authorized resolvers can fetch each object only when its field is selected.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/graphql-satellite-privacy-design/#article-minimum-disclosure
+
+## Shape a request around what someone wants to see
+
+A public People Record might expose a name, avatar, and selected keys. Signed capabilities or grants can name protected fields and permitted operations. A request should authenticate the caller, check the grant and scope, and only then fetch protected data. Authorization needs to run at the field or resource boundary even when a request uses aliases or traverses nested types.
+
+For a browser, this means parsing a small response and deferring ciphertext or attachments until needed. For a Satellite, it also means avoiding unnecessary R2 reads and memory use when the storage layout supports lazy reads. It is worth measuring both effects separately. Bundle size, per-object request costs, and metadata leakage require their own test cases.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/graphql-satellite-privacy-design/#article-records
+
+## Start with GraphQL.js on Workers
+
+GraphQL.js supplies the schema, parsing, validation, execution, and resolver machinery. A small Cloudflare Worker can translate an HTTP request into a call to that engine. Yoga adds a Fetch-oriented server layer with conveniences such as HTTP protocol handling, developer tools, plugins, and more supported transport features. The project can start with GraphQL.js and adopt Yoga when those features justify the dependency.
+
+A local Workerd or Wrangler prototype can exercise Workers and R2 bindings without committing to the production deployment. Keep the schema, authorization rules, and data resolvers independent of the transport. The same execution core can answer over authenticated peer-to-peer channels or talk to IndexedDB locally. The HTTP adapter still has to handle authentication, input limits, timeouts, and predictable error responses.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/graphql-satellite-privacy-design/#article-graphql-runtime
+
+## Load payment summaries before signed evidence
+
+Post-quantum signatures and public keys make pay-as-you-go retrieval especially useful. A transaction list can show amounts, timestamps, and status from a summary index. A detail view can request the signed offer, claim, confirmation, keys, and verification proof when a user opens a receipt. Authorization and end-to-end verification still apply when the evidence is fetched from a cache or a remote Satellite.
+
+The same pattern applies to encrypted wallet backups, People Records, Value Blocks, and private Astro Now data. Keep secrets and signing operations local, use explicit disclosure, and reveal only the fields required for the operation. Cache immutable evidence by an authenticated identifier, scope caches by authorization, and leave large archives paginated.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/graphql-satellite-privacy-design/#article-orange-grid
+
+## Measure where the savings actually come from
+
+Prototype four paths with the same data set. Retrieve a whole record. Project it after fetching it. Fetch only selected objects from segmented storage. Call an equivalent resolver directly through JavaScript. Compare response bytes, storage reads, CPU, memory, latency, and resolver behavior against unauthenticated or costly requests.
+
+The right result is a small, portable retrieval layer that can be inspected and measured. Encryption protects what a reader can understand. Authorization protects what a reader can request. Lazy projection protects what the system has to fetch and transmit in the first place.
+
+Figures and exhibits: https://mullojo.github.io/orange-purse/publications/posts/graphql-satellite-privacy-design/#article-experiments
