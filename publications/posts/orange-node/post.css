@@ -17,12 +17,33 @@
 .node-authorization-chart .bar-label { margin-bottom: .3rem; font-weight: 600; line-height: 1.35; }
 .node-authorization-chart .bar-label strong { color: var(--accent); white-space: nowrap; }
 .node-authorization-chart .bar-track { height: .55rem; background: var(--orange-line); }
-.node-authorization-chart figcaption {
+:is(.node-authorization-chart, .node-count-chart) figcaption {
   padding-top: .7rem;
   border-top: 1px solid var(--orange-line);
   color: var(--muted);
   font-size: .85rem;
   line-height: 1.5;
+}
+.node-count-chart { container-type: inline-size; }
+.prose .node-count-chart ul { margin: 0 0 .7rem; padding: 0; list-style: none; }
+.prose .node-count-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(7rem, 25%, 13rem) 3ch;
+  align-items: center;
+  gap: .35rem .75rem;
+  margin: 0;
+  padding: .6rem 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.node-count-chart li + li { border-top: 1px solid var(--orange-line); }
+.node-count-chart strong { color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.node-count-segments { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .22rem; }
+.node-count-segments span { height: .52rem; border: 1px solid #b87755; border-radius: .2rem; background: var(--paper); }
+.node-count-segments .filled { border-color: var(--accent); background: var(--accent); }
+@container (max-width: 30rem) {
+  .prose .node-count-chart li { grid-template-columns: minmax(0, 1fr) 3ch; }
+  .node-count-segments { grid-area: 2 / 1 / 3 / -1; width: min(100%, 13rem); }
 }
 .node-figure img { display: block; width: min(100%, 34rem); height: auto; margin: .65rem auto; }
 .node-figure figcaption { font-size: .88rem; color: var(--muted); }
