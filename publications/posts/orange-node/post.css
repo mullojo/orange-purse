@@ -1,12 +1,12 @@
 .node-note { color: var(--muted); font-size: .9rem; }
-.prose ul.node-category-winners {
+.prose :is(.node-category-winners, .node-objectives) {
   margin: 1rem 0 1.25rem;
   padding: 0;
   list-style: none;
   border: 1px solid var(--orange-line);
   border-radius: .75rem;
 }
-.prose .node-category-winners li {
+.prose :is(.node-category-winners, .node-objectives) li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
@@ -14,7 +14,7 @@
   margin: 0;
   padding: clamp(.7rem, 2.5vw, 1rem);
 }
-.node-category-winners li + li { border-top: 1px solid var(--orange-line); }
+:is(.node-category-winners, .node-objectives) li + li { border-top: 1px solid var(--orange-line); }
 .prose .node-category-winners h3 {
   margin: 0 0 .18rem;
   color: var(--muted);
@@ -23,7 +23,9 @@
   line-height: 1.4;
 }
 .node-category-winners strong { display: block; line-height: 1.4; }
-.prose .node-category-winners p { margin: .28rem 0 0; font-size: .94rem; line-height: 1.5; }
+.prose :is(.node-category-winners, .node-objectives) p { margin: .28rem 0 0; font-size: .94rem; line-height: 1.5; }
+.node-objectives .summary-icon { font: 700 .82rem var(--mono); }
+.prose .node-objectives h3 { margin: .12rem 0 0; font-size: 1rem; line-height: 1.35; }
 .node-panel, .node-figure { padding: clamp(.8rem, 2.5vw, 1.2rem); margin: 1rem 0; border: 1px solid var(--orange-line); border-radius: .9rem; background: var(--orange-soft); }
 .node-panel p, .node-figure p, .node-cards p { margin: .28rem 0; }
 .prose .node-equation math[display="block"] {
@@ -185,6 +187,16 @@
 .node-exhibit button[aria-pressed="true"] { border-color: var(--accent); background: var(--orange-soft); color: var(--accent); font-weight: 750; }
 .node-results dt { font-size: .87rem; line-height: 1.38; color: var(--muted); }
 .node-results dd { margin: .2rem 0 0; color: var(--ink); font-weight: 800; font-size: clamp(1rem, 2.2vw, 1.45rem); font-variant-numeric: tabular-nums; }
+.node-signature-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .65rem;
+  line-height: 1.4;
+}
+.node-signature-header p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+.node-signature-header .node-comparison-score { background: var(--paper); border: 1px solid var(--orange-line); }
+.node-signature .node-results { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
 .node-ranking li { padding: .3rem 0; border-bottom: 1px solid var(--orange-line); }
 .node-ranking li strong { float: right; margin-left: .6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .node-architecture-ratings ol {
