@@ -1,4 +1,29 @@
 .node-note { color: var(--muted); font-size: .9rem; }
+.prose ul.node-category-winners {
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--orange-line);
+  border-radius: .75rem;
+}
+.prose .node-category-winners li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  margin: 0;
+  padding: clamp(.7rem, 2.5vw, 1rem);
+}
+.node-category-winners li + li { border-top: 1px solid var(--orange-line); }
+.prose .node-category-winners h3 {
+  margin: 0 0 .18rem;
+  color: var(--muted);
+  font-size: .84rem;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.node-category-winners strong { display: block; line-height: 1.4; }
+.prose .node-category-winners p { margin: .28rem 0 0; font-size: .94rem; line-height: 1.5; }
 .node-panel, .node-figure { padding: clamp(.8rem, 2.5vw, 1.2rem); margin: 1rem 0; border: 1px solid var(--orange-line); border-radius: .9rem; background: var(--orange-soft); }
 .node-panel p, .node-figure p, .node-cards p { margin: .28rem 0; }
 .prose .node-equation math[display="block"] {
