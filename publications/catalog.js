@@ -1,5 +1,13 @@
 window.publicationCatalog = [
   {
+    slug: "orange-node",
+    title: "Orange Node",
+    date: "2026-12-09",
+    description: "A research roadmap for post-quantum Bitcoin. Explore QWit, compare verification and storage designs, and see what a Rust reference node would need to prove.",
+    image: "assets/covers/orange-node.webp",
+    topics: ["Quantum resilience", "Post-quantum cryptography", "Self-custody"]
+  },
+  {
     slug: "post-quantum-bitcoin-layer-2",
     title: "Post-Quantum Bitcoin Layer 2",
     date: "2026-12-07",

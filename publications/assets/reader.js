@@ -309,15 +309,15 @@
   const reader = Vue.createApp({
     setup() {
       const active = Vue.ref(turns[0]?.id);
-      const socialCards = window.publicationSocial?.cards || [];
+      const hasSocial = Boolean(data.showEmptySocial || window.publicationSocial?.cards?.length);
       const readingTabs = [{ id: 'chat', label: 'Chat' }];
       if (articleSections.length) readingTabs.push({ id: 'article', label: 'Article' });
-      if (socialCards.length) readingTabs.push({ id: 'social', label: 'Social' });
+      if (hasSocial) readingTabs.push({ id: 'social', label: 'Social' });
       const sharedAnchors = new Set(['', 'title', 'conversation']);
       function viewFromLocation(fallback = 'chat') {
         const anchor = location.hash.slice(1);
         if (sharedAnchors.has(anchor)) return fallback;
-        if (anchor === 'social' && socialCards.length) return 'social';
+        if (anchor === 'social' && hasSocial) return 'social';
         if (articleSections.length && (anchor === 'article' || anchor.startsWith('article-'))) return 'article';
         return 'chat';
       }
