@@ -171,6 +171,7 @@
       note: '50 = current Bitcoin baseline. Scores above 50 indicate a net modeled improvement under the selected priorities. These are relative design scores, not security probabilities.'
     },
     strategies: {
+      id: 'architecture-selection-engine',
       title: 'Architecture selection engine',
       criteria: ['Security', 'Feasibility', 'Data efficiency', 'Engineering', 'Privacy', 'Decentralization', 'Agility'],
       choices: {
@@ -197,6 +198,9 @@
       const weights = Vue.ref([...model.choices.Balanced]);
       const optimized = Vue.ref(false);
       const setPreset = preset => { weights.value = [...model.choices[preset]]; };
+      const activePreset = Vue.computed(() => Object.keys(model.choices).find(label =>
+        model.choices[label].every((weight, index) => weight === weights.value[index])
+      ));
       const ranking = Vue.computed(() => {
         const total = weights.value.reduce((sum, w) => sum + w, 0);
         return model.rows.map(([name, scores], index) => {
@@ -206,13 +210,13 @@
           return [name, compareComponents ? 50 + average * 25 : average];
         }).sort((a, b) => b[1] - a[1]);
       });
-      return { model, weights, optimized, setPreset, ranking, compareComponents };
+      return { model, weights, optimized, setPreset, activePreset, ranking, compareComponents };
     },
     template: `
-      <section class="exhibit node-exhibit">
+      <section :id="model.id" class="exhibit node-exhibit node-decision-engine">
         <h3>{{ model.title }}</h3><p v-if="model.intro">{{ model.intro }}</p>
         <div class="node-choices" role="group" aria-label="Priority presets">
-          <button v-for="(_, label) in model.choices" :key="label" type="button" @click="setPreset(label)">{{ label }}</button>
+          <button v-for="(_, label) in model.choices" :key="label" type="button" :aria-pressed="activePreset === label" @click="setPreset(label)">{{ label }}</button>
         </div>
         <div class="node-weights">
           <label v-for="(label, i) in model.criteria" :key="label" class="node-slider">
@@ -223,10 +227,12 @@
         <template v-if="compareComponents">
           <label class="node-check"><input type="checkbox" v-model="optimized">Assume optimized aggregate proofs smaller than current signatures</label>
           <p class="node-note">When enabled, aggregation, QWit and aggregated owner ZK receive a positive blockchain-size score.</p>
-          <h4>Ranked architectures</h4>
         </template>
+        <h4>Ranked architectures</h4>
         <ol class="node-ranking" aria-live="polite">
-          <li v-for="[name, score] in ranking" :key="name"><span>{{ name }}</span><strong>{{ score.toFixed(compareComponents ? 1 : 2) }}</strong></li>
+          <li v-for="[name, score] in ranking" :key="name">
+            <div><span>{{ name }}</span><strong>{{ score.toFixed(compareComponents ? 1 : 2) }}</strong></div>
+          </li>
         </ol>
         <p class="node-note">{{ model.note }}</p>
       </section>`
