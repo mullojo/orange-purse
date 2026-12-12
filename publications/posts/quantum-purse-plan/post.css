@@ -1,0 +1,64 @@
+.purse-chat-status, .purse-chat-empty, .purse-chat-note { color: var(--muted); font-size: .88rem; }
+.purse-chat-status { margin: 0 0 1.15rem; }
+.purse-chat-empty { padding-block: 1.5rem; }
+.purse-chat-attachment { display: inline-flex; gap: .35rem; align-items: center; margin: 0 0 .5rem; padding: .22rem .48rem; border: 1px solid var(--orange-line); border-radius: .45rem; font-size: .85rem; }
+.purse-chat-attachment svg { width: 1em; height: 1em; }
+.purse-chat-snapshot { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.purse-chat-snapshot :is(div, span, p) { min-width: 0; }
+.purse-chat-snapshot img { display: block; max-width: 100%; height: auto !important; object-fit: contain; }
+.purse-chat-snapshot svg { max-width: 100%; flex-shrink: 0; }
+.purse-chat-snapshot :is(h1,h2,h3,p) { margin: 0; }
+.purse-chat-snapshot :is(button,input) { accent-color: var(--accent); }
+.purse-chat-readonly button:disabled { cursor: default; }
+.purse-chat-widget { scroll-margin-top: 1.5rem; }
+.prose .purse-chat-widget h3 { margin: 0; }
+.purse-chat-widget p { margin: .4rem 0 .85rem; }
+.purse-chat-result-head, .purse-chat-progress { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .65rem; }
+.purse-chat-result-head > span { padding: .15rem .45rem; border-radius: .35rem; background: var(--orange-soft); font-size: .83rem; }
+.purse-chat-progress { margin-top: .65rem; color: var(--accent); font: 600 .84rem var(--mono); }
+.purse-chat-widget progress { display: block; width: 100%; margin: .35rem 0 .9rem; height: .68rem; accent-color: var(--accent); }
+.purse-chat-checks { display: grid; gap: .5rem; }
+.purse-chat-checks label { display: flex; align-items: baseline; gap: .55rem; font-size: .94rem; }
+.purse-chat-checks input, .purse-chat-options input { flex: none; margin: 0; accent-color: var(--accent); }
+.purse-chat-checks small { display: block; color: var(--muted); }
+.purse-chat-field { display: grid; gap: .35rem; margin: .75rem 0; font-size: .92rem; font-weight: 650; }
+.purse-chat-field > span { display: flex; justify-content: space-between; gap: .5rem; }
+.purse-chat-field output { color: var(--accent); white-space: nowrap; }
+.purse-chat-field select { width: 100%; padding: .48rem .65rem; color: var(--ink); background: var(--paper); border: 1px solid var(--orange-line); border-radius: .45rem; font: inherit; }
+.purse-chat-field input { width: 100%; min-height: 28px; margin: 0; accent-color: var(--accent); }
+.purse-chat-options { display: flex; flex-wrap: wrap; gap: .35rem .85rem; padding: 0; margin: .8rem 0; border: 0; }
+.purse-chat-options legend { margin-bottom: .25rem; padding: 0; font-size: .92rem; font-weight: 650; }
+.purse-chat-options label { display: inline-flex; align-items: center; gap: .35rem; }
+.purse-chat-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .55rem; margin: .85rem 0; }
+.purse-chat-metrics > div { min-width: 0; padding: .6rem; border: 1px solid var(--orange-line); border-radius: .45rem; background: var(--paper); }
+.purse-chat-metrics dt { color: var(--muted); font-size: .81rem; line-height: 1.35; }
+.purse-chat-metrics dd { margin: .17rem 0 0; font-size: 1.15rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.purse-chat-fee { display: grid; gap: .15rem; }
+.purse-chat-fee strong { color: var(--accent); font-size: 1.4rem; }
+.purse-chat-bars, .prose .purse-chat-chart ul { display: grid; gap: .6rem; }
+.prose .purse-chat-chart ul { list-style: none; padding: 0; margin: .6rem 0; }
+.prose .purse-chat-chart li { margin: 0; }
+.purse-chat-chart figcaption { margin: 0; color: var(--ink); font-weight: 700; }
+.purse-chat-chart p { margin: .75rem 0 0; color: var(--muted); font-size: .86rem; }
+.purse-chat-widget .bar-track, .purse-chat-chart .bar-track { height: .55rem; }
+@media (max-width: 600px) {
+  .purse-chat-snapshot [style*="display:flex"][style*="justify-content:space-between"] { flex-wrap: wrap; }
+}
+.purse-chat-snapshot [style*="width:"] { max-width: 100%; }
+.purse-chat-snapshot .purse-chat-rule { width: 100%; height: 1px; background: var(--line); }
+.purse-chat-snapshot img[src^="diagram-"] { width: min(100%, 34rem) !important; margin-inline: auto; }
+.purse-chat-q-level {
+  display: grid;
+  place-items: center;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  padding: .15rem;
+  border-radius: .45rem;
+  background: var(--q-color);
+  color: var(--q-badge-ink, #141414);
+  font-weight: 750;
+}
+.purse-chat-flow-track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .3rem; margin: .65rem 0; }
+.purse-chat-flow-track span { height: .42rem; border-radius: .25rem; background: var(--orange-line); }
+.purse-chat-flow-track span:last-child { background: var(--accent); }
+.purse-chat-chart .exhibit-subtitle { color: var(--muted); }

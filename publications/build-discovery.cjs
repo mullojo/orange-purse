@@ -61,29 +61,38 @@ for (const post of posts) {
   urls.push(url);
 
   const relativePost = `posts/${encodeURIComponent(post.slug)}/`;
-  const textUrl = new URL('article.txt', url).href;
+  const article = `${directory}/article.js`;
+  const hasArticle = fs.existsSync(path.join(root, article));
+  const textFile = hasArticle ? 'article.txt' : 'transcript.txt';
+  const textLabel = hasArticle ? 'article' : 'transcript';
+  const textTitle = `Plain-text ${textLabel}`;
+  const textUrl = new URL(textFile, url).href;
   const title = escapeMarkup(post.title);
-  indexItems.push(`        <li><a href="${relativePost}index.html">${title}</a> · <a href="${relativePost}article.txt">Plain text for ${title}</a></li>`);
+  indexItems.push(`        <li><a href="${relativePost}index.html">${title}</a> · <a href="${relativePost}${textFile}">Plain text for ${title}</a></li>`);
   textIndex.push(`- [${post.title}](${textUrl}): ${post.description}`);
 
-  const sections = readData(`${directory}/article.js`, 'publicationArticle');
-  const paragraphs = [`# ${post.title}`, `Published: ${post.date} · Purse Lab`, post.description, `Publication: ${url}`];
-  for (const section of sections) {
-    paragraphs.push(`## ${section.title}`);
-    for (const part of section.parts) {
-      if (typeof part === 'string') paragraphs.push(part);
+  if (hasArticle) {
+    const sections = readData(article, 'publicationArticle');
+    const paragraphs = [`# ${post.title}`, `Published: ${post.date} · Purse Lab`, post.description, `Publication: ${url}`];
+    for (const section of sections) {
+      paragraphs.push(`## ${section.title}`);
+      for (const part of section.parts) {
+        if (typeof part === 'string') paragraphs.push(part);
+      }
+      if (section.parts.some(Array.isArray)) {
+        paragraphs.push(`Figures and exhibits: ${url}#article-${encodeURIComponent(section.id)}`);
+      }
     }
-    if (section.parts.some(Array.isArray)) {
-      paragraphs.push(`Figures and exhibits: ${url}#article-${encodeURIComponent(section.id)}`);
-    }
+    output(`${directory}/${textFile}`, paragraphs.join('\n\n') + '\n');
+  } else if (!fs.existsSync(path.join(root, directory, textFile))) {
+    throw new Error(`Missing plain-text transcript in ${directory}`);
   }
-  output(`${directory}/article.txt`, paragraphs.join('\n\n') + '\n');
 
   const html = read(page)
-    .replace(/^  <link rel="alternate" type="text\/plain" title="Plain-text article" href="article\.txt">\r?\n/m, '')
-    .replace(/(<link rel="canonical" href="[^"]+">)/, '$1\n  <link rel="alternate" type="text/plain" title="Plain-text article" href="article.txt">')
+    .replace(/^  <link rel="alternate" type="text\/plain" title="Plain-text (?:article|transcript)" href="(?:article|transcript)\.txt">\r?\n/m, '')
+    .replace(/(<link rel="canonical" href="[^"]+">)/, `$1\n  <link rel="alternate" type="text/plain" title="${textTitle}" href="${textFile}">`)
     .replace(/<noscript><p class="shell">.*?<\/p><\/noscript>/s,
-      '<noscript><p class="shell"><a href="article.txt">Read the plain-text article</a> or <a href="transcript.js">open the original transcript file</a>.</p></noscript>');
+      `<noscript><p class="shell"><a href="${textFile}">Read the plain-text ${textLabel}</a> or <a href="transcript.js">open the original transcript file</a>.</p></noscript>`);
   output(page, html);
 }
 

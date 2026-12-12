@@ -1,5 +1,17 @@
 window.publicationCatalog = [
   {
+    slug: "quantum-purse-plan",
+    title: "Quantum Purse Plan",
+    date: "2026-12-11",
+    description: "A browser-first plan for Orange Purse from Q1 to Q4, with open-source libraries, a local Satellite, and a Rust QWit roadmap for Orange Node.",
+    image: "assets/covers/quantum-ready-bitcoin-roadmap.webp",
+    topics: [
+      "Quantum resilience",
+      "Post-quantum cryptography",
+      "Self-custody"
+    ]
+  },
+  {
     slug: "orange-node",
     title: "Orange Node, Post Quantum",
     date: "2026-12-09",

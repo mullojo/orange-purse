@@ -6,6 +6,7 @@
 - [Publications](https://mullojo.github.io/orange-purse/publications/)
 
 ## Publications in plain text
+- [Quantum Purse Plan](https://mullojo.github.io/orange-purse/publications/posts/quantum-purse-plan/transcript.txt): A browser-first plan for Orange Purse from Q1 to Q4, with open-source libraries, a local Satellite, and a Rust QWit roadmap for Orange Node.
 - [Orange Node, Post Quantum](https://mullojo.github.io/orange-purse/publications/posts/orange-node/article.txt): A research roadmap for post-quantum Bitcoin. Explore QWit, compare verification and storage designs, and see what a Rust reference node would need to prove.
 - [Post-Quantum Bitcoin Layer 2](https://mullojo.github.io/orange-purse/publications/posts/post-quantum-bitcoin-layer-2/article.txt): What Bitcoin anchors can prove, what bridges still need to protect, and how Orange Purse’s Q0–Q5 labels describe each security guarantee.
 - [Frame Support Pools](https://mullojo.github.io/orange-purse/publications/posts/frame-support-pools/article.txt): A funding dashboard for community projects. See where gifts come from, what work they support, and how much future work a pool can fund.

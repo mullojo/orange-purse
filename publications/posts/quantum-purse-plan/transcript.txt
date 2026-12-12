@@ -1,0 +1,2062 @@
+# Quantum Purse Plan
+
+Published: 2026-12-11 · Purse Lab
+
+Publication: https://mullojo.github.io/orange-purse/publications/posts/quantum-purse-plan/
+
+Original chat: https://chatgpt.com/share/6b1ce385-b260-83e8-8b0e-6ce0a6426086
+
+## Exchange 1 · You
+
+Uploaded an image
+
+Thinking of making a GitHub repos sub plan for how to build out the functionality of open source code and versions of the orange 🍊 purse to test and use early on, even before bitcoin goes through its main upgrades eventually…
+
+We can build and test stages of code with progressively increasing quantum ready features
+
+These are just my notes, but you get the idea and have more of the details and can help create a plan outline with better repo names
+
+I like focusing a bit on forking the bitcoin-SDK-js lib and its associated coinselect lib to make quantum versions of those libs just for there community to see
+
+There is also a merkletrees js lib I’be used in the browser a bunch that is another great lib to include
+
+Obviously we’ll use lots of the Paul miller libs or their libs that are more updated, but these seemed like easy to upgrade and use for demos and experiments and even our actual project integrations if we them in good shape with codex help
+
+Let’s just focus on getting some pretty complete and workable steps for libs that will take us from initial Q1 to Q4 levels of integration that we can release to the community and use more in our post quantum playground demos too
+
+I also like for a 2 node (local & satellite cloud node) that we might start with “workerd”implementation so it can be tried on a local machine and the also write the Cloudflare worker compatible code for the two nodes or more
+
+The goal is to get all of our purse code in working order and progressively build out working examples even if they will need updates progressively based on the bitcoin community down the road
+
+Think of everything we need to be ready at each stage and we’ll even probably make the updated libs have multiple quantum algo options
+
+Let’s research and be pretty complete from all of our current research we’ve done and more
+
+I think the initial here should be 100% browser based with “workerd” to simulate the networked Cloudflare worker node and r2 in mind for data storage in the cloud but also that we might might 1st simulate with workerd implementation
+
+## Exchange 1 · ChatGPT
+
+Worked for 49s
+
+🍊 Orange Purse — Open Source Quantum Evolution Plan
+
+Q1 → Q2 → Q3 → Q4 | Browser-first · Local-first · Open source
+
+I really like the direction of your notes, Bob. Rather than waiting for Bitcoin's eventual quantum upgrades, we can build an entire working ecosystem of JavaScript libraries, wallet implementations, networked satellites, test environments and educational demonstrations ahead of the upgrades themselves.
+
+This creates three opportunities simultaneously:
+
+🍊 Orange Purse — increasingly resilient Bitcoin wallets that people can eventually use.
+
+🧪 Post-Quantum Playground — interactive demonstrations of every major advancement we make.
+
+🧑‍💻 Open-source Bitcoin infrastructure — reusable libraries that other wallet developers can integrate independently of Orange Purse.
+
+And everything we build can feed into Orange Node, Orange Grid and the broader New Web architecture.
+
+1. The four generations of Orange Purse
+
+Q1
+
+Basic Orange Purse
+
+Quantum resilient
+
+1-of-1 · 100% local wallet · Existing Bitcoin
+
+Fresh keys, hidden public keys, exposure-aware coin selection and automated key retirement.
+
+Q2
+
+Orange Purse
+
+Quantum ready
+
+2-of-2+ · Browser + Satellite · Existing Bitcoin
+
+Independent signers, protected backups, PQ authorization, monitoring and migration readiness.
+
+Q3
+
+Orange Purse PQ3
+
+Scoped post-quantum security
+
+2-of-2+ · Experimental PQ Bitcoin outputs
+
+Consensus-enforced PQ signatures, algorithm-agile scripts and experimental migration transactions.
+
+Q4
+
+Orange Purse PQ4
+
+End-to-end quantum safe
+
+Multi-node · Upgraded Bitcoin + Layer 2
+
+Quantum-resistant spending, communications, identity, recovery, storage and settlement guarantees.
+
+I would preserve your four product generations, but implement them on top of a shared wallet engine, rather than maintain four independent wallet codebases.
+
+The Q-level should describe an actual security guarantee, not simply the software version. For example, a Q2 wallet can have Q3-grade backup encryption while its underlying Bitcoin spending path remains Q1.
+
+2. Excellent timing for this development
+
+There have been some particularly relevant developments in Bitcoin's upgrade research this month:
+
+Date | Development
+Dec 3, 2026 | Bitcoin developers announce post-quantum signatures as a top priority.
+Dec 6, 2026 | Experimental ML-DSA-65 transaction authorization proposal appears in the BIPs repository.
+Dec 7, 2026 | A new Bitcoin cryptography upgrade design proposes SHRINCS hash-based signatures, alongside transitional elliptic-curve options.
+Dec 9–11, 2026 | Continued discussion of alternative upgrades, SHRINCS signature sizes and migration architecture.
+
+Delving Bitcoin
++4
+
+BIP-360 (Pay-to-Merkle-Root) and BIP-361 (post-quantum migration) are still proposals rather than activated Bitcoin features. P2MR alone also does not solve short-exposure quantum attacks.
+bitcoin.org
++2
+
+This reinforces the value of creating algorithm-agile libraries with replaceable Bitcoin consensus adapters. We don't need to predict the exact winning upgrade to start building useful software.
+
+3. Proposed GitHub repository ecosystem
+
+I found the exact libraries you were thinking of, including one useful discovery: Chris Cho's fork of coinselect is now called bitcoinselect, and already includes improved fee calculations for multiple Bitcoin output types.
+GitHub
++1
+
+I would divide our repositories into three families: community libraries, Orange infrastructure and wallet applications.
+
+A. Community-facing JavaScript libraries
+
+These should be useful to the entire Bitcoin development community, without requiring anyone to adopt Orange Purse.
+
+Proposed repository | Purpose | Target
+bitcoin-sdk-quantum-js | Quantum-aware Bitcoin SDK | Q1–Q3
+bitcoinselect-quantum | Exposure-aware UTXO selection | Q1–Q3
+merkletree-quantum-js | PQ-oriented Merkle proofs and commitments | Q1–Q4
+bitcoin-quantum-keys | Key generation, lifecycle and retirement | Q1–Q4
+bitcoin-quantum-scripts | Vaults, script templates and PQ spending paths | Q1–Q3
+bitcoin-quantum-crypto | Algorithm-agile cryptographic interfaces | Q1–Q4
+bitcoin-quantum-psbt | Multisigner coordination and experimental PQ extensions | Q2–Q3
+
+B. Orange infrastructure
+
+Proposed repository | Purpose | Target
+orange-wallet-core | Shared browser wallet engine | Q1–Q4
+orange-satellite | Personal or hosted cloud signing node | Q2–Q4
+orange-watchtower | Monitoring, alerts and recovery coordination | Q2–Q4
+orange-vault | Encrypted storage, backup and restoration | Q1–Q4
+orange-protocol | Secure communication between nodes | Q2–Q4
+orange-lab | Local workerd network and integration testing | Q1–Q4
+orange-node | Experimental Bitcoin consensus implementations | Q3–Q4
+orange-grid | PQ Layer 2 network and Bitcoin integration | Q2–Q4
+
+C. User-facing applications
+
+Repository | Purpose
+basic-orange-purse | Lightweight, completely local wallet
+orange-purse | Full wallet with progressively upgraded security profiles
+orange-pq-playground | Interactive public demonstrations
+
+That's 18 logical projects, but I wouldn't create 18 independently maintained repositories immediately. Initially, several of the smaller modules can live inside shared TypeScript workspaces and graduate into independent repositories as their interfaces stabilize.
+
+The three upstream forks, however, are worth keeping separate from the beginning.
+
+4. The three foundational open-source forks
+
+bitcoin-sdk-quantum-js
+
+Upstream: ChrisCho-H/bitcoin-sdk-js
+
+Bitcoin transaction construction, signing, addresses, scripts and experimental PQ output types.
+
+MIT · TypeScript / JavaScript · Browser compatible
+
+bitcoinselect-quantum
+
+Upstream: ChrisCho-H/bitcoinselect
+
+Forked originally from bitcoinjs/coinselect, with support for more precise transaction fee estimation.
+
+MIT · JavaScript
+
+merkletree-quantum-js
+
+Upstream: merkletreejs/merkletreejs
+
+Flexible Merkle trees, multiproofs, script commitments and quantum-oriented data structures.
+
+JavaScript · Browser compatible
+
+GitHub
++2
+
+4.1 Bitcoin SDK Quantum
+
+This becomes our general-purpose Bitcoin development toolkit.
+
+Capability | Q1 | Q2 | Q3
+Standard Bitcoin transactions | ✓ | ✓ | ✓
+Fresh P2WSH addresses | ✓ | ✓ | ✓
+Public-key exposure detection | ✓ | ✓ | ✓
+Key retirement | ✓ | ✓ | ✓
+PSBT support | ✓ | ✓ | ✓
+Independent multisig signers |  | ✓ | ✓
+Timelock and recovery templates |  | ✓ | ✓
+PQ authorization envelopes |  | ✓ | ✓
+Migration transaction builder |  | ✓ | ✓
+Experimental P2MR support |  | Lab | ✓
+Consensus-enforced PQ signatures |  |  | ✓
+Multiple PQ algorithms |  |  | ✓
+
+The biggest architectural improvement should be separating Bitcoin serialization, cryptographic signing, wallet policy and consensus-specific behavior.
+
+I would also use Paul Miller's @scure/btc-signer  as an independent reference implementation for transaction and PSBT testing, and potentially as an alternative backend. It already covers many established Bitcoin standards.
+GitHub
+
+4.2 BitcoinSelect Quantum
+
+This could actually be one of our earliest valuable contributions to the wider Bitcoin wallet ecosystem.
+
+Conventional coin selection concentrates on fees, change and transaction efficiency. Our version adds security exposure and migration policy.
+
+Each UTXO could carry information like this:
+
+ts
+interface QuantumUTXO {
+  txid: string;
+  vout: number;
+  value: bigint;
+
+  scriptType: string;
+  publicKeyExposure:
+    | "hidden"
+    | "revealed"
+    | "unknown";
+
+  keyState:
+    | "fresh"
+    | "active"
+    | "exposed"
+    | "retired";
+
+  quantumLevel: 0 | 1 | 2 | 3;
+  confirmations: number;
+  estimatedSpendWeight: number;
+  policyId: string;
+}
+
+I would provide several selectable strategies.
+
+Quantum coin selection simulator
+Illustrative policy priorities — not measured performance
+Lowest fees
+Balanced
+Quantum defense
+Privacy first
+PQ migration
+
+Fee efficiency
+
+25%
+
+Exposure reduction
+
+100%
+
+Privacy
+
+60%
+
+Migration priority
+
+90%
+
+Prioritize migrating already exposed funds and preserving fresh keys.
+
+Additional functionality should include batch sending, dust handling, late deposits to retired addresses, fee bumping, privacy-aware consolidation, and precise witness-weight accounting for larger PQ signatures.
+
+Security rules should be hard constraints, not merely preferences that can be overridden by a lower transaction fee.
+
+4.3 MerkleTree Quantum
+
+This could grow into a powerful reusable library across Orange Purse, Orange Node, Orange Grid and New Game.
+
+Feature | Application
+SHA-256 and SHA-256d | Existing Bitcoin compatibility
+SHA-512 | Higher-margin custom commitments
+SHA3-256 / SHA3-512 | Alternative hash-based structures
+SHAKE256 | Configurable hash output
+Domain-separated trees | Prevent cross-protocol proof confusion
+Sparse Merkle trees | Large key registries
+Merkle multiproofs | Efficient batch verification
+Script commitment trees | P2MR and experimental Bitcoin scripts
+Key retirement proofs | Authenticated wallet lifecycle records
+Encrypted data commitments | R2-backed quantum data layers
+Append-only logs | Satellite state and recovery auditing
+
+One important detail: existing Bitcoin Merkle constructions must retain their exact consensus-defined hashing and serialization. The alternative hash algorithms are for new protocols or experimental consensus designs, not interchangeable replacements on today's Bitcoin.
+
+5. The cryptographic engine
+
+I would build one shared, algorithm-agile library around Paul Miller's ecosystem instead of implementing cryptographic primitives ourselves.
+
+Recommended dependencies
+
+Library | Responsibility
+@noble/post-quantum | PQ signatures and KEMs
+@noble/hashes | Hashing, HKDF and key derivation
+@noble/curves | Bitcoin ECDSA, Schnorr, classical ECC
+@noble/ciphers | Authenticated encryption
+@scure/bip39 | Mnemonic generation and recovery
+@scure/bip32 | Classical HD key derivation
+@scure/base | Hex, Base58, Bech32 and encodings
+@scure/btc-signer | Bitcoin transactions and PSBTs
+Web Crypto API | Secure randomness, supported native crypto
+
+The current Noble PQ library already exposes ML-KEM, ML-DSA, SLH-DSA, Falcon and several hybrid KEM configurations, including optional Web Crypto-backed implementations.
+GitHub
+
+Algorithm coverage roadmap
+
+Orange Quantum Crypto — algorithm families
+
+Classical Bitcoin compatibility
+
+ECDSA
+
+Schnorr
+
+secp256k1
+
+Post-quantum key establishment
+
+ML-KEM-512
+
+ML-KEM-768
+
+ML-KEM-1024
+
+ML-KEM + X25519
+
+Lattice-based signatures
+
+ML-DSA-44
+
+ML-DSA-65
+
+ML-DSA-87
+
+Falcon-512
+
+Falcon-1024
+
+Hash-based signatures
+
+SLH-DSA
+
+SHRINCS
+
+WOTS+
+
+LMS
+
+XMSS
+
+Additional research candidates
+
+FAEST
+
+NAEST
+
+HQC
+
+Hybrid signatures
+
+These are proposed coverage targets, not a claim that all have mature browser implementations or Bitcoin consensus support.
+
+ML-KEM, ML-DSA and SLH-DSA are covered by NIST FIPS 203, 204 and 205, respectively.
+CSRC
+
+Given the newest Bitcoin discussions, I would prioritize hash-based signature research alongside lattice-based signatures, particularly SHRINCS.
+
+Signature size comparisons
+
+Raw signature sizes, bytes — selected parameter sets
+
+Bitcoin Schnorr
+
+64
+
+Falcon-512 padded
+
+666
+
+ML-DSA-44
+
+2,420
+
+ML-DSA-65
+
+3,309
+
+ML-DSA-87
+
+4,627
+
+SLH-DSA-128s
+
+7,856
+
+SLH-DSA-128f
+
+17,088
+
+Excludes public keys, script overhead and transaction encoding. Algorithms shown do not all offer equivalent security levels.
+
+SHRINCS is particularly interesting because it investigates smaller stateful signatures combined with static-backup recovery mechanisms. Its sizes and security properties depend on the construction and signing state, and the proposal is still evolving.
+Delving Bitcoin
++1
+
+For the browser implementation, we must also acknowledge that pure JavaScript cryptography does not guarantee constant-time execution. Noble explicitly documents these limitations. That makes it excellent for experiments, but production signing implementations still need an appropriate side-channel threat assessment.
+GitHub
+
+6. Browser + workerd architecture
+
+Your idea of simulating the entire architecture locally with workerd is an excellent fit for the way you want to develop New Web Satellites.
+
+Cloudflare already provides the infrastructure needed:
+
+workerd: the open-source JavaScript runtime underlying Cloudflare Workers.
+
+Miniflare: the local Workers simulation and testing environment.
+
+Wrangler: development and deployment tooling.
+
+R2 bindings: locally simulated object storage.
+
+Durable Objects: locally simulated coordination and persistent state.
+
+Wrangler and Miniflare already run Worker code through local workerd processes, including simulated R2 storage.
+GitHub
++3
+
+We should use that rather than build our own Cloudflare simulator.
+
+Initial two-node architecture
+
+Browser signing stays local. The Satellite has its own independent signing authority. The Bitcoin backend provides chain validation and testing.
+
+The wallet remains a browser-based application with no required native application installation. Developers run workerd and Bitcoin Core locally to simulate the surrounding infrastructure.
+
+This gives us several progressively more realistic environments.
+
+Environment | Browser | Satellite | Bitcoin backend
+Lab 0 | Local | Mock | Simulated
+Lab 1 | Local | None | Regtest
+Lab 2 | Local | workerd | Regtest
+Lab 3 | Local | Multiple workerd instances | Regtest
+Lab 4 | Local/PWA | Cloudflare Workers | Signet/testnet
+Lab 5 | Local/PWA | Cloudflare Workers | Mainnet
+PQ Lab | Local/PWA | workerd or Workers | Experimental upgraded chain
+
+The experimental PQ Lab remains isolated from mainnet until the relevant consensus rules are actually supported.
+
+7. Orange Satellite node design
+
+Rather than making the Satellite specific to Bitcoin, we can give it modular capabilities that will eventually extend into New Web.
+
+Module | Responsibility
+Identity | Authenticate the local node
+Pairing | Establish trusted browser–Satellite relationships
+Transport | Hybrid/PQ key establishment and message protection
+Signer | Independently validate and sign approved transactions
+Policy | Spending limits and authorization rules
+Storage | Encrypted objects and backup manifests
+State | Nonces, sessions, counters and signing coordination
+Watcher | Monitor UTXOs, mempool and confirmations
+Recovery | Coordinate recovery and migration
+Audit | Authenticated event records
+
+For storage, I would use R2 for encrypted objects and Durable Objects for authoritative coordination state.
+
+R2 could hold encrypted wallet snapshots, key backups, policy manifests, PQ data packages and recovery records. Durable Objects can coordinate signing requests, prevent replay and allocate stateful signature indices.
+
+A compromised Satellite must never be able to spend alone, and the browser must independently verify the exact transaction it is authorizing.
+
+This also means that keys used by the Satellite for transaction signing cannot simply be part of a backup that both nodes can decrypt.
+
+8. Detailed development stages
+
+Stage 1 — Q1
+Existing Bitcoin
+
+Basic Orange Purse · local wallet
+
+Objective: a fully functioning local wallet with deliberately minimized quantum exposure.
+
+0 of 11 milestones
+0%
+Standard Bitcoin receive, send and batch send
+Fresh P2WSH receiving and change addresses
+Independent hardened key derivation
+256-bit root entropy and secure randomness
+No address reuse by default
+Persistent key exposure and retirement registry
+Quantum-aware coin selection
+Detection of late payments to retired addresses
+Encrypted local storage and portable recovery backup
+PSBT import, export and transaction inspection
+Regtest and signet integration
+
+Release gate: successful restore-and-spend tests, transaction validation against Bitcoin Core, correct fee estimation, and no unintended address or key reuse.
+
+Q1 reduces exposure. It does not make a classical Bitcoin signature quantum safe once its public key is revealed.
+
+Stage 2 — Q2
+Existing Bitcoin + PQ controls
+
+Orange Purse · browser + Satellite
+
+Objective: add independent protective mechanisms, recovery capabilities and quantum migration readiness.
+
+0 of 13 milestones
+0%
+Local workerd and R2 development environment
+Independent signer A and signer B roots
+2-of-2 P2WSH multisig transaction flow
+Evaluate 2-of-3 and independent recovery branches
+PQ-authenticated browser–Satellite pairing
+Hybrid ML-KEM + classical key establishment
+ML-DSA signed transaction authorization requests
+PQ-wrapped encrypted backups
+Watchtower exposure and mempool monitoring
+Timelocked vault and recovery experiments
+Automated migration planning and transaction preparation
+Cloudflare deployment of the same Satellite code
+Disaster recovery and compromised-node simulations
+
+Release gate: demonstrate that either node can be compromised independently without unauthorized spending under the declared classical threat model; verify recovery, backup integrity and protocol authentication.
+
+PQ authorization and monitoring do not prevent a quantum attacker from bypassing classical Bitcoin signature requirements. Q2 claims must be scoped to controls that are actually enforceable.
+
+Stage 3 — Q3
+Experimental upgraded Bitcoin
+
+Orange Purse PQ3 · post-quantum spending
+
+Objective: demonstrate actual consensus-enforced post-quantum transaction security on experimental networks.
+
+0 of 13 milestones
+0%
+Versioned consensus adapters for experimental upgrades
+P2MR address and script-tree implementation
+PQ public-key and signature serialization
+ML-DSA spending experiments
+SLH-DSA spending experiments
+SHRINCS reference implementation experiments
+Falcon and additional candidate benchmarks
+PQ multisig and hybrid spending policies
+Experimental PQ PSBT coordination
+Updated coin selection and witness weight calculations
+Migration from Q1/Q2 wallet policies
+Bitcoin Core fork and Orange Node interoperability
+Cross-language validation against independent implementations
+
+Release gate: an upgraded experimental node validates PQ-authorized spends and rejects spends that lack the required PQ authorization, including attacks using compromised classical keys.
+
+Stage 4 — Q4
+End-to-end system
+
+Orange Purse PQ4 · Orange Grid integration
+
+Objective: remove essential dependencies on quantum-vulnerable cryptography throughout the defined system.
+
+0 of 13 milestones
+0%
+Quantum-resistant Bitcoin spending paths
+Quantum-resistant recovery and fallback policies
+PQ node identities and authenticated communications
+End-to-end PQ-protected backup and restoration
+Multi-Satellite and independent signer coordination
+Orange Grid payment and receipt integration
+PQ-safe Layer 2 settlement and unilateral exit mechanisms
+Off-chain quantum data layer and availability checks
+Versioned algorithm migration protocols
+Stateful signature rollback and concurrency safeguards
+Dependency and cryptographic supply-chain review
+Independent security audits and adversarial testing
+Documented end-to-end threat model and Q4 assessment
+
+Release gate: demonstrate that all essential spending, recovery, settlement and authentication paths meet the stated quantum threat model, including dependencies outside the wallet itself.
+
+The most exciting thing is that we can develop experimental Stage 3 and 4 capabilities in parallel with usable Stage 1 and 2 software.
+
+We don't need to finish every Q2 feature before researching Q3.
+
+9. Key management architecture
+
+I'd continue with your preferred Model C architecture: independent hardened key families, with separate roots for each signer and cryptographic purpose.
+
+Key families are domain separated. Their derivation methods depend on the algorithm and its reviewed specifications.
+
+For individual key lifecycles, I'd introduce a shared state machine.
+
+1
+
+Generated
+
+Fresh key material created locally
+
+2
+
+Backed up
+
+Recoverability verified before funding
+
+3
+
+Reserved
+
+Address and spending policy committed
+
+4
+
+Funded
+
+UTXO associated with the key
+
+5
+
+Exposed
+
+Public key revealed or exposure suspected
+
+6
+
+Retired
+
+Never allocated to a fresh receiving address
+
+7
+
+Archived
+
+Retained securely for recovery and late deposits
+
+Key retirement must survive application reinstalls, database rollback, backups restored onto other devices, and concurrent wallet sessions.
+
+This becomes especially important for stateful PQ signatures, where accidentally reusing certain signing states may undermine the scheme's security.
+
+Also, retiring a key must never mean automatically deleting it. Users need to be able to recover unexpected late deposits.
+
+10. Experimental Bitcoin upgrade adapters
+
+I would avoid choosing a single PQ Bitcoin design at the SDK level.
+
+Instead, support multiple versioned consensus profiles.
+
+Adapter | Purpose
+bitcoin-current | Existing Bitcoin consensus
+bitcoin-p2mr-draft | BIP-360 experiments
+bitcoin-p2mr-mldsa | Lattice signature experiments
+bitcoin-p2mr-slhdsa | Stateless hash-based experiments
+bitcoin-shrincs | Stateful/stateless hash-based research
+bitcoin-hybrid-pq | Combined classical and PQ policies
+bitcoin-qwit-experimental | Orange Node's experimental quantum data design
+
+Conceptually, the SDK interface could look like:
+
+ts
+const bitcoin = createBitcoinSDK({
+  network: "regtest",
+  consensus: "bitcoin-current",
+  walletPolicy: "orange-q1",
+  cryptoProvider: nobleProvider
+});
+
+And later:
+
+ts
+const bitcoin = createBitcoinSDK({
+  network: "orange-pq-regtest",
+  consensus: "bitcoin-shrincs",
+  walletPolicy: "orange-q3",
+  cryptoProvider: experimentalProvider
+});
+
+These are proposed API designs, not existing functions.
+
+Each adapter needs its own exact proposal version, network identifiers, serialization rules, sighash construction, verification rules, fee calculations and test vectors.
+
+Experimental output types must be rejected by mainnet wallet configurations. Sending real funds into a script whose intended security rules are not yet enforced could be disastrous.
+
+11. Orange PQ Playground evolution
+
+I would turn the Playground into the public-facing demonstration environment for every open-source release.
+
+Building upon your existing experiments with hashing, Schnorr, ML-DSA, ML-KEM and authenticated encryption, we could extend it into a complete learning and engineering environment.
+
+Playground section | New experiments
+01 · Hashing | Algorithm performance and commitment sizes
+02 · Signatures | Classical vs multiple PQ signatures
+03 · Encryption | Hybrid KEM and encrypted data
+04 · Key families | Independent hardened key generation
+05 · Exposure | Bitcoin public-key exposure visualizer
+06 · Coin selection | Fees vs quantum exposure vs privacy
+07 · Merkle trees | Script proofs, multiproofs and commitments
+08 · Transactions | Classical and experimental PQ transactions
+09 · Multisig | Local and remote signer coordination
+10 · Satellites | Live browser-to-workerd communication
+11 · Vaults | Timelocks, recovery and backup protection
+12 · Watchtowers | Exposure events and recovery simulations
+13 · Migration | Q1 → Q2 → Q3 wallet migrations
+14 · Quantum data | Off-chain data commitments and retrieval
+15 · Orange Grid | PQ payment, receipt and settlement flows
+
+Every demo should import the same libraries used by the real wallet rather than contain a separate demonstration-only implementation.
+
+Interactive algorithm comparison concept
+
+Quantum transaction data laboratory
+Illustrative witness payload model
+Signature algorithm
+ML-DSA-65
+Required signatures per input
+1
+2
+3
+Transaction inputs
+
+1
+
+Fee rate
+
+5 sat/vB
+
+Public key
+1,952 B
+Signature
+3,309 B
+Total cryptographic payload
+10,522 B
+Payload vs Schnorr
+54.8×
+Estimated fee attributable to this payload, assuming current SegWit witness weighting
+13,155 sats
+This is not a complete transaction fee estimate. It assumes unaggregated public keys and signatures in witness data, excludes other overhead and does not establish Bitcoin consensus validity.
+
+We can eventually expand this to show actual measured browser signing times, verification times, peak memory, bundle sizes, transaction weights and costs across algorithm implementations.
+
+12. Preparing for Orange Node's quantum data layer
+
+Our off-chain quantum data layer research can also start early.
+
+Orange Node experimental architecture, not existing Bitcoin consensus.
+
+The initial implementation could support quantum data packages with canonical encoding, content addressing, cryptographic commitments, encryption, replication, verification and portable export.
+
+However, there's a crucial distinction: Bitcoin consensus must have access to sufficient data or a sound proof to verify spending authorization. Merely moving a large PQ signature into R2 and committing to its hash on-chain is not enough.
+
+We can immediately experiment with off-chain auxiliary data, while researching which authorization data can safely be compressed or moved outside the chain under a future consensus design.
+
+That makes this another excellent Playground module.
+
+13. The shared local development laboratory
+
+orange-lab becomes the integration point for all these repositories.
+
+I'd make it possible for another developer to clone one repository and start experimenting with everything.
+
+Proposed structure:
+
+text
+orange-lab/
+├── apps/
+│   ├── browser-wallet/
+│   └── playground/
+├── workers/
+│   ├── satellite-a/
+│   ├── satellite-b/
+│   ├── watchtower/
+│   └── chain-gateway/
+├── packages/
+│   ├── crypto/
+│   ├── keys/
+│   ├── wallet-core/
+│   ├── protocol/
+│   ├── vault/
+│   └── consensus-adapters/
+├── environments/
+│   ├── simulated/
+│   ├── regtest/
+│   ├── signet/
+│   └── pq-regtest/
+├── fixtures/
+├── benchmarks/
+├── tests/
+├── docker-compose.yml
+└── README.md
+
+Suggested developer commands:
+
+bash
+npm run dev:q1
+npm run dev:q2
+npm run dev:q3
+npm run dev:q4
+
+npm run test:crypto
+npm run test:consensus
+npm run test:recovery
+npm run test:adversarial
+
+npm run bench:browser
+npm run bench:worker
+npm run deploy:satellite
+
+The ordinary wallet and Playground should remain deployable as static browser applications. Bitcoin Core and workerd run separately during integration testing, with the browser accessing only narrowly scoped network APIs—not unrestricted Bitcoin Core RPC credentials.
+
+14. Engineering quality and security gates
+
+For every repository, I would establish consistent requirements from day one, particularly because we're developing with Codex and want external developers to trust and contribute to the code.
+
+Requirement | Approach
+Cryptographic correctness | Official and independent test vectors
+Bitcoin correctness | Differential testing against Bitcoin Core
+Browser compatibility | Chrome, Safari and Firefox
+Worker compatibility | Miniflare and deployed Workers testing
+Type safety | Strict TypeScript
+Data representation | Uint8Array and bigint
+Dependency security | Pinned dependencies and provenance
+API quality | Versioned interfaces and canonical encodings
+Recovery | Automated restore-and-spend tests
+Adversarial testing | Fuzzing, compromised signers, replay and rollback
+Supply-chain safety | Reproducible builds and signed releases
+Browser security | Strict CSP, no unnecessary third-party scripts
+Documentation | Threat models and explicit security limitations
+Community readiness | LICENSE, SECURITY.md and CONTRIBUTING.md
+
+Additionally, I would include a machine-readable quantum-profile.json in each release.
+
+For example:
+
+json
+{
+  "profile": "orange-purse-q2-alpha",
+  "status": "experimental",
+  "security": {
+    "bitcoinSpend": "Q1",
+    "publicKeyExposure": "Q1",
+    "backupConfidentiality": "Q3-target",
+    "nodeAuthentication": "Q3-target",
+    "recovery": "Q1"
+  },
+  "mainnetApproved": false
+}
+
+This could become a useful standard across our ecosystem. Instead of giving a wallet one ambiguous quantum readiness label, we expose the security profile of each critical component.
+
+Q4 would require all essential guarantees to be satisfied together, not simply having several Q3 components.
+
+15. Suggested build order
+
+Assuming we are leveraging Codex extensively, reusing existing libraries, and prioritizing small, working releases, I'd organize the initial development into eight sprints.
+
+Initial development roadmap
+Suggested sequence, not a committed delivery timeline
+
+SDK foundation
+
+Forks, TypeScript, upstream tests
+
+Quantum key lifecycle
+
+Hardened keys, retirement, backups
+
+Coin selection
+
+Exposure and fee policies
+
+Basic Purse Q1
+
+Receive, spend, recover
+
+Local Satellite
+
+workerd, R2, node pairing
+
+Orange Purse Q2
+
+Multisig, PQ controls, recovery
+
+PQ consensus lab
+
+P2MR and signature experiments
+
+Orange Grid research
+
+PQ communications and settlement
+S1
+S2
+S3
+S4
+S5
+S6
+S7
+S8
+Q1
+Q2
+Q3/Q4 research
+
+The eight sprints should deliver a usable development foundation and preliminary experimental implementations, not imply that production Q4 will be achieved by the eighth sprint.
+
+Actual mainnet Q3 and Q4 capabilities remain dependent on Bitcoin's upgrades and independent security validation.
+
+16. The first eight repositories I would establish
+
+To keep our initial scope manageable, these are the repositories I'd focus on first, retaining the two existing purse projects.
+
+bitcoin-sdk-quantum-js
+
+Community Bitcoin SDK fork
+Proposed
+
+bitcoinselect-quantum
+
+Community coin selection fork
+Proposed
+
+merkletree-quantum-js
+
+Community Merkle tree fork
+Proposed
+
+orange-wallet-core
+
+Shared crypto, keys, policies and wallet engine
+Proposed
+
+orange-satellite
+
+workerd and Cloudflare Worker node
+Proposed
+
+orange-lab
+
+Integration tests and local network
+Proposed
+
+basic-orange-purse
+
+Existing Q1 wallet application
+Existing
+
+orange-purse
+
+Existing full wallet and Playground
+Existing
+
+Initially, orange-wallet-core can contain the smaller crypto, key management, PSBT, protocol, vault and script packages. We can extract those into independent public repositories when they become sufficiently mature.
+
+I verified the upstream libraries and current Bitcoin upgrade research, but couldn't reopen your live Playground in this session. Its proposed expansion is therefore based on our previous work together rather than a fresh source-code audit. No repositories have been created or code tested in this planning step.
+
+🍊 The bigger opportunity
+
+What I particularly love about this approach is that we are no longer simply building a Bitcoin wallet.
+
+We're building a browser-native reference ecosystem for Bitcoin's quantum transition.
+
+The Orange Ecosystem
+
+Q1
+
+→
+
+Q2
+
+→
+
+Q3
+
+→
+
+Q4
+
+One shared foundation. Progressively stronger security. Open to the entire community.
+
+Every improvement to the open-source libraries becomes an improvement to Orange Purse, a new educational experiment in the Playground, a potential contribution to Bitcoin's upgrade effort, and a building block for the New Web.
+
+Build what we can use today. Build working examples of what we can use tomorrow. Make the entire journey open source. 🍊
+
+## Exchange 2 · You
+
+While it’s not the initial thing we will do, I want us to keep investigating our QWit path and the details of how we will implement that in the initial Rust based Orange Node design, let’s deep dive that to so that in conceptually fits with our Purse code plans above, so we have sufficient technical details to plan and scope around and eventually build out for testing and evaluations, proof of new concepts
+
+## Exchange 2 · ChatGPT
+
+Worked for 3m 55s
+
+🍊 Orange Node — QWit architecture & Rust development plan
+
+Quantum Witness · Bitcoin upgrade research · Q3 → Q4
+
+I think QWit deserves to become a distinct, long-running engineering workstream within Orange Node, developed alongside our progressively more quantum-ready Orange Purse implementations.
+
+The exciting part is that we can begin building and evaluating the underlying concepts without waiting for Bitcoin to adopt a particular post-quantum signature algorithm or upgrade proposal.
+
+Our previous QWit research identified three particularly promising architectures:
+
+QWit Direct — full post-quantum spending authorization validated by consensus.
+
+QWit Aggregate — multiple post-quantum authorizations represented by a shared cryptographic validity proof.
+
+QWit Private — wallet-generated zero-knowledge authorization proofs that can subsequently be aggregated without revealing all of the underlying cryptographic material.
+
+I would retain all three as reference designs, with Direct serving as the security and performance baseline for the other two.
+
+The fundamental research question is:
+
+Can Bitcoin achieve consensus-enforced post-quantum spending security while minimizing permanent blockchain growth, improving privacy, and preserving independent validation and self-custody?
+
+That is a worthwhile open-source research initiative in its own right.
+
+1. How QWit relates to SegWit
+
+The conceptual inspiration is Bitcoin's existing Segregated Witness architecture.
+
+SegWit separated transaction authorization data from the base transaction serialization while retaining a cryptographic commitment to that data in the block. Upgraded nodes still independently validate the witnesses.
+bips.dev
++1
+
+QWit explores an additional separation: replacing some of the authorization data itself with a verifiable proof that the authorization rules were satisfied.
+
+The evolution of Bitcoin transaction authorization
+
+Original Bitcoin
+
+Transaction data
+
+Signatures
+
+Authorization embedded in transaction inputs.
+
+SegWit
+
+Base transaction
+
+Segregated signature witness
+
+Witness separated from base transaction ID, but still consensus-validated.
+
+QWit · proposed
+
+Base transaction
+
+Proof
+
+Quantum evidence layer
+
+Optional retention of underlying PQ signatures, scripts and authorization evidence
+Nodes verify a consensus-bound proof instead of requiring every underlying signature.
+Conceptual illustration, not proportional to actual data sizes.
+
+The distinction is incredibly important: QWit would not merely relocate signatures. It would transform how authorization is demonstrated and verified.
+
+If it works, the benefits could include smaller on-chain authorization payloads, fewer publicly revealed cryptographic details, cheaper post-quantum multisig and more flexibility in cryptographic upgrades.
+
+2. The three QWit modes
+
+QWit-D · Direct
+
+Standard PQ signatures are published in the witness and checked by upgraded nodes.
+
+Purpose: Establish the simplest trustworthy baseline.
+
+Target: Q3 spending security.
+QWit-A · Aggregate
+
+A prover demonstrates that multiple PQ authorizations are valid using one shared proof.
+
+Purpose: Reduce permanent blockchain growth and amortize verification overhead.
+
+Target: Q3 spending security with more efficient authorization.
+QWit-P · Private
+
+Wallet owners create proofs without publishing the underlying authorization evidence. Aggregators work with proofs rather than private witness data.
+
+Purpose: Improve authorization privacy as well as data efficiency.
+
+Target: Q3 authorization, forming part of the broader Q4 architecture.
+
+These should be three interoperable authorization mechanisms rather than three separate blockchains.
+
+Ultimately, we want to investigate whether an output can commit to a PQ spending policy that permits both direct and proven authorization, without weakening its security.
+
+3. How the latest Bitcoin research fits into QWit
+
+There is a particularly encouraging alignment with the Bitcoin developers' December 7, 2026 cryptography upgrade design .
+
+That design discusses a Merkle-root-based output, SHRINCS signatures and a transitional P-521 elliptic curve spending path. Its proposed SHRINCS signatures range from as little as 548 bytes in the optimized stateful path to 5,777 bytes in the fallback path. It remains a high-level research proposal.
+Delving Bitcoin
+
+Blockstream Research has also explicitly discussed future proof-based aggregation of hash-based signatures.
+Blockstream Blog
++1
+
+This is significant for us because QWit can be organized as a complementary layer of research:
+
+Bitcoin upgrade research | Orange Node QWit research
+Quantum-resistant output types | Support and evaluate those outputs
+PQ signature opcodes | Implement independent reference verifiers
+SHRINCS | Direct validation and proof aggregation
+BIP-360 P2MR | Merkle-based authorization commitments
+BIP-361 migration | Wallet migration and legacy retirement experiments
+Future signature aggregation | Build and benchmark working proof systems
+Future algorithm upgrades | Versioned consensus profiles
+
+BIP-360 provides an especially useful starting point because it eliminates Taproot's elliptic-curve key spending path while retaining script-tree commitments. However, P2MR itself is not a complete PQ signature solution.
+bitcoin.org
++1
+
+I would position QWit as a research architecture that can accommodate the community's eventual signature and output-type decisions, rather than a competing replacement for all of that work.
+
+4. Orange Node — the initial Rust architecture
+
+From our earlier research, Floresta remains my preferred starting point for the Rust node integration, with an independent experimental consensus kernel.
+
+Floresta is a modular Rust Bitcoin node implementation using Utreexo to reduce UTXO storage requirements. Its existing architecture provides reusable networking, chain validation and wallet-facing components.
+Floresta Docs
++2
+
+But we should not independently rewrite all of Bitcoin consensus.
+
+Instead, reuse established validation machinery and explicitly implement the experimental rules in a controlled environment.
+
+Proposed modular node architecture. Proving can run outside the validating node; consensus verification cannot depend on an external proving service.
+
+Rust foundations to investigate
+
+Component | Candidate | Role
+Node architecture | Floresta | Networking and modular validation
+Bitcoin consensus | libbitcoinkernel | Established validation foundation
+Bitcoin data types | rust-bitcoin | Transactions, serialization, PSBT
+UTXO accumulator | rustreexo | Compact UTXO state
+Cryptographic primitives | RustCrypto | Hashes, ML-DSA, SLH-DSA
+PQ signature research | SHRINCS reference implementations | Bitcoin-oriented signatures
+Initial proof engine | RISC Zero | General-purpose Rust proof experiments
+Optimized proof engine | Plonky3 | Custom STARK circuits
+Browser integration | wasm-bindgen | Shared Rust verifiers in JavaScript
+Benchmarking | Criterion | Repeatable performance measurements
+Adversarial testing | cargo-fuzz , proptest | Parser and consensus testing
+
+The Rust bindings for libbitcoinkernel already provide access to Bitcoin validation functionality. However, adding QWit would require modifying the underlying consensus engine or implementing carefully separated experimental validation rules. The bindings alone cannot add new Bitcoin consensus rules.
+Rust
+
+Also worth noting: the rust-bitcoin project explicitly warns against using its library as a replacement for complete consensus validation.
+GitHub
+
+Proposed repository structure
+
+I would initially keep the Rust work in one Cargo workspace rather than prematurely create numerous independent repositories.
+
+text
+orange-node/
+├── crates/
+│   ├── orange-node/
+│   ├── orange-consensus/
+│   ├── orange-chain/
+│   ├── orange-network/
+│   ├── orange-rpc/
+│   ├── orange-mempool/
+│   │
+│   ├── qwit-core/
+│   ├── qwit-codec/
+│   ├── qwit-sighash/
+│   ├── qwit-script/
+│   ├── qwit-crypto/
+│   ├── qwit-direct/
+│   ├── qwit-aggregate/
+│   ├── qwit-private/
+│   ├── qwit-verifier/
+│   ├── qwit-prover/
+│   ├── qwit-evidence/
+│   └── qwit-wasm/
+│
+├── provers/
+│   ├── risc0/
+│   └── plonky3/
+├── integrations/
+│   ├── floresta/
+│   ├── bitcoin-core/
+│   └── orange-purse/
+├── specs/
+├── test-vectors/
+├── benchmarks/
+├── testnets/
+└── docs/
+
+This gives us roughly 18 logical Rust crates, but only one main repository to manage initially.
+
+The important architectural boundary is that qwit-verifier must eventually be extremely small, deterministic and independently auditable compared with the broader proving infrastructure.
+
+5. QWit transaction and output design
+
+I would explore two output architectures initially.
+
+Design | Description | Priority
+P2MR-compatible QWit | Experimental script leaves under a P2MR-style output commitment | First
+P2QW | A dedicated Pay-to-Quantum-Witness output format | Research alternative
+
+P2QW is a working name I'm proposing here, not an existing Bitcoin standard.
+
+The first option maximizes our conceptual compatibility with current Bitcoin upgrade discussions. The second gives us freedom to evaluate proof-native output structures without being constrained by existing script mechanics.
+
+The authorization policy
+
+Imagine Orange Purse creates a Bitcoin output committed to a post-quantum multisig policy.
+
+Illustrative policy: direct and proof-based authorization demonstrate the same spending conditions. Recovery must independently meet the required security level.
+
+The output commitment should bind:
+
+Authorization policy and algorithm identifiers.
+
+Public keys or cryptographic commitments to them.
+
+Required number of independent signers.
+
+Permitted recovery conditions and timelocks.
+
+Supported proof and consensus versions.
+
+For Q3, no enabled spending path may depend solely on a quantum-vulnerable signature. An ECC-only emergency recovery branch would otherwise undermine the entire output's PQ spending guarantee.
+
+What exactly does a QWit proof prove?
+
+This is the heart of the design.
+
+It is insufficient to prove:
+
+Some valid post-quantum signatures exist.
+
+Instead, the proof needs to establish that the specific authorization policy associated with a particular Bitcoin input is satisfied for the exact transaction being validated.
+
+The proposed initial public statement should bind the following information:
+
+Field | Security purpose
+Protocol version | Prevent cross-version ambiguity
+Chain identifier | Prevent cross-network replay
+Transaction commitment | Bind the intended outputs and other transaction fields
+Input index | Identify the exact spending input
+Previous outpoint | Identify the UTXO being spent
+Previous output amount | Prevent incorrect transaction context
+Previous output script | Bind authorization to the real UTXO
+Policy commitment | Bind keys and authorization conditions
+Signature hash type | Prevent unintended signing semantics
+Consensus ruleset | Bind the correct script interpretation
+Authorization coverage | Establish exactly which checks were fulfilled
+
+For the first prototype, I'd limit support to a strict, all-inputs/all-outputs signing commitment analogous to SIGHASH_ALL.
+
+More flexible sighash semantics can follow once we have comprehensive tests.
+
+6. The initial Rust verification interface
+
+Conceptually, the QWit library could expose an interface like this:
+
+rust
+pub enum QwitMode {
+    Direct,
+    Aggregate,
+    Private,
+}
+
+pub struct QwitStatement {
+    pub version: u16,
+    pub chain_id: [u8; 32],
+    pub transaction_digest: [u8; 32],
+    pub input_index: u32,
+    pub prevout_txid: [u8; 32],
+    pub prevout_vout: u32,
+    pub prevout_amount: u64,
+    pub policy_root: [u8; 32],
+    pub ruleset_id: u32,
+}
+
+pub trait QwitVerifier {
+    fn verify(
+        &self,
+        statement: &QwitStatement,
+        authorization: &[u8],
+    ) -> Result<(), QwitError>;
+}
+
+And algorithm selection could use explicitly versioned identifiers:
+
+rust
+pub enum SignatureAlgorithm {
+    ShrincsDraftV1,
+    MlDsa44,
+    MlDsa65,
+    MlDsa87,
+    SlhDsaSha2_128s,
+}
+
+pub enum ProofSystem {
+    DirectV1,
+    Risc0StarkV1,
+    Plonky3StarkV1,
+}
+
+These are illustrative interfaces, not complete or compiled code.
+
+The critical design rule is that consensus chooses which algorithm and verifier versions are permitted. A transaction cannot provide an arbitrary verifier implementation and instruct the node to trust it.
+
+Every permitted proof system needs an exact verifier specification, pinned cryptographic parameters and consensus activation rules.
+
+7. How we actually introduce aggregate proofs into blocks
+
+There are three progressively more ambitious approaches.
+
+Approach | Proof coverage | Engineering complexity
+Per-input proof | One Bitcoin input | Lower
+Per-transaction proof | All required PQ authorizations in a transaction | Medium
+Block-level proof | Many authorizations across many transactions | Higher
+
+I would start with per-input proofs to demonstrate correctness, then immediately explore per-transaction proofs for Orange Purse multisig. Block-level aggregation is where the greatest amortization potential may emerge.
+
+Proposed block-level transaction flow
+
+1
+
+Wallet constructs transaction
+
+Orange Purse selects UTXOs and commits to the complete spending intent.
+
+2
+
+Independent signers authorize
+
+Browser and Satellite provide the required PQ authorizations.
+
+3
+
+Mempool validates candidate
+
+Nodes check direct evidence or an independently verifiable transaction proof.
+
+4
+
+Prover aggregates authorizations
+
+Constructs a canonical set of all covered PQ authorization checks.
+
+5
+
+Miner includes proof
+
+Block contains the transactions and consensus-committed aggregate proof.
+
+6
+
+Orange Node independently validates
+
+Reconstructs the expected authorization set and verifies the proof.
+
+7
+
+Chain state updates
+
+UTXOs change only after every required consensus check succeeds.
+
+The aggregate proof must cover the exact set of required authorization checks — not merely a prover-selected subset.
+
+A missing authorization, duplicate authorization, wrong input index, unauthorized script branch or incorrect transaction commitment must invalidate the proof or block.
+
+Where would the aggregate proof live?
+
+We should experimentally compare three block formats:
+
+Format | Description
+Transaction witness | Each transaction carries its proof
+Dedicated witness carrier | A specially defined transaction or witness element carries a shared block proof
+Extended block witness | A new experimental block-level proof section
+
+The dedicated carrier is interesting because it may allow us to explore compatibility with Bitcoin's existing witness commitment machinery.
+
+However, none of these should be assumed to be a viable soft fork until the complete serialization, validation and legacy-node compatibility analysis is done.
+
+We must also avoid circular commitments: a proof cannot bind a block hash or witness root that itself depends on the bytes of that same proof. The authorization statement should instead commit to canonical transaction data and the required authorization set, excluding the proof payload itself.
+
+8. Choosing the initial post-quantum algorithms
+
+I would concentrate on three families initially, with SHRINCS as the Bitcoin-specific research priority.
+
+Algorithm | Primary role | Status
+SHRINCS | Optimized Bitcoin authorization | Draft/research
+SLH-DSA-SHA2-128s | Stateless hash-based comparison | NIST standardized
+ML-DSA-44/65/87 | Lattice-based comparison | NIST standardized
+SHA-256 | Bitcoin-compatible commitments | Established
+SHA-512 / SHAKE256 | Alternative security-margin experiments | Established
+Poseidon-family hashes | Proof-system efficiency experiments | Requires separate security analysis
+
+RustCrypto provides both ML-DSA and SLH-DSA implementations, and the SHRINCS specification has its own public staging repository .
+GitHub
++2
+
+The software can be algorithm-agile, but we must distinguish between having an algorithm implemented in the Playground and authorizing that algorithm in a consensus ruleset.
+
+Signature size baseline
+
+Raw signature size in bytes, before keys, scripts and other overhead
+
+Schnorr (classical)
+
+64 B
+
+SHRINCS optimized
+
+548 B
+
+ML-DSA-44
+
+2,420 B
+
+ML-DSA-65
+
+3,309 B
+
+ML-DSA-87
+
+4,627 B
+
+SHRINCS fallback
+
+5,777 B
+
+SLH-DSA-128s
+
+7,856 B
+
+SHRINCS sizes are from the December 7 upgrade discussion and may change. These parameter sets do not necessarily provide identical security margins.
+
+Delving Bitcoin
++2
+
+One interesting result is that SHRINCS's relatively compact optimized signatures make proof aggregation less obviously beneficial for small transactions.
+
+This is precisely why we should measure all three QWit modes rather than presume that aggregation is always superior.
+
+9. Proof-system selection
+
+My preferred development path remains:
+
+RISC Zero for rapid proof of concept → Plonky3 for customized optimization.
+
+Property | RISC Zero | Plonky3
+Initial development | Easier | More specialized
+Reuse ordinary Rust algorithms | Excellent | Requires more adaptation
+Custom verification circuits | More limited | Excellent
+Recursive aggregation | Supported | Available tooling
+Low-level parameter control | More limited | Extensive
+Role in Orange Node | First prototype | Optimized research
+
+RISC Zero supports recursive STARK proofs and proof composition. Plonky3 provides modular Rust components for constructing custom polynomial proof systems.
+RISC Zero Developer Docs
++2
+
+A crucial QWit requirement
+
+We must never accidentally compress our quantum-resistant proof into a quantum-vulnerable proof.
+
+For example, RISC Zero provides a Groth16 compression layer based on elliptic-curve pairings. Its own security documentation identifies that layer as not quantum safe.
+RISC Zero Developer Docs
+
+For QWit we would evaluate:
+
+Native STARK receipts.
+
+STARK-to-STARK recursion.
+
+Transparent proof systems with appropriate quantum soundness analysis.
+
+Conservative hash and commitment parameters.
+
+We would exclude Groth16 as an essential authorization layer in a Q3 or Q4 design.
+
+Even the native STARK path needs further analysis before it qualifies for our target. RISC Zero documents roughly 96–99 bits of security for its relevant proving stages under its stated assumptions. Those numbers are not automatically equivalent to a 128-bit post-quantum security guarantee.
+
+Our production research must explicitly examine quantum random-oracle security, recursion, lifetime forgery probabilities, commitment binding and proof soundness.
+
+10. QWit data savings laboratory
+
+Let's model the potential data savings before we implement the first benchmark.
+
+The following laboratory allows us to explore how many individual PQ authorizations we would need to aggregate before a shared proof becomes worthwhile.
+
+Interactive QWit data model
+Hypothetical proof sizes — not measured Orange Node results
+PQ signature algorithm
+ML-DSA-65
+Signature authorizations
+500
+Assumed aggregate proof size
+16 KiB
+32 KiB
+64 KiB
+128 KiB
+256 KiB
+Extra bytes per authorization
+
+40 B
+
+QWit Direct
+
+1.58 MiB
+
+QWit Aggregate
+
+83.5 KiB
+
+Authorization data saved
+94.8%
+Break-even signatures
+21
+Direct payload
+1.58 MiB
+Aggregate payload
+83.5 KiB
+Compares raw signatures with a hypothetical shared proof and per-authorization overhead. Excludes public keys, transaction data and other common costs. Proof sizes may grow with workload. Some selections exceed current Bitcoin block limits.
+
+For example, at 500 individual signature authorizations, assuming a 64 KiB shared proof and 40 additional bytes per authorization:
+
+Algorithm | Direct payload | Modeled savings
+SHRINCS optimized | 274,000 B | 68.8%
+ML-DSA-44 | 1,210,000 B | 92.9%
+ML-DSA-65 | 1,654,500 B | 94.8%
+SHRINCS fallback | 2,888,500 B | 97.0%
+SLH-DSA-128s | 3,928,000 B | 97.8%
+
+The modeled aggregate payload is 85,536 bytes in each case.
+
+These are authorization payload savings, not total blockchain savings. A real benchmark must include public keys, script data, commitments, transaction weight, proof generation time and actual block capacity.
+
+Nevertheless, it illustrates why this research could be particularly valuable.
+
+The central performance question is whether we can attain meaningful data savings without introducing unacceptable miner latency, verification costs, hardware requirements or new security assumptions.
+
+11. The quantum evidence layer — IndexedDB, workerd and R2
+
+This is where Orange Node integrates particularly beautifully with our existing Orange Purse and New Web plans.
+
+I would make a clear distinction between the consensus-critical witness layer and the optional quantum evidence layer.
+
+The quantum evidence package
+
+An Orange Purse user could optionally retain a portable encrypted package containing:
+
+text
+QWit Evidence Package
+├── format version
+├── network identifier
+├── transaction ID
+├── input references
+├── authorization policy
+├── selected script branch
+├── PQ signatures
+├── Merkle proofs
+├── proof receipts
+├── algorithm parameters
+├── recovery metadata
+└── integrity commitments
+
+The package can remain entirely local, be exported to independent storage, or be backed up to the user's Satellite and R2.
+
+But R2 must never become a required Bitcoin consensus dependency.
+
+There are three different availability requirements:
+
+Data | Availability requirement
+Confirmed consensus proof | Must be available for independent block validation and historical synchronization
+Evidence required before proving | Must be available to the wallet or prover before the transaction can be finalized
+Optional retained evidence | Can be stored or discarded according to user policy, provided it is not needed for future spending or recovery
+
+An additional on-chain hash commitment to an evidence object would provide integrity verification, not a guarantee that the object remains retrievable.
+
+That separation is what allows us to build a decentralized security architecture even when individuals choose convenient hosted storage.
+
+12. How much privacy can QWit create?
+
+Authorization privacy comparison
+
+QWit Direct
+
+PQ public keys
+
+Visible
+
+Raw signatures
+
+Visible
+
+Authorization policy details
+
+Visible
+
+Bitcoin transaction graph
+
+Visible
+
+QWit Aggregate
+
+PQ public keys
+
+Potentially hidden
+
+Raw signatures
+
+Potentially hidden
+
+Authorization policy details
+
+Partly hidden
+
+Bitcoin transaction graph
+
+Visible
+
+QWit Private
+
+PQ public keys
+
+Potentially hidden
+
+Raw signatures
+
+Potentially hidden
+
+Authorization policy details
+
+Potentially hidden
+
+Bitcoin transaction graph
+
+Visible
+
+Illustrative design goals. Actual visibility depends on the public proof statement, output format and script design.
+
+QWit Aggregate could reduce how much authorization evidence is permanently published, but an aggregator receiving the raw witnesses could still see that information.
+
+QWit Private improves on this by generating proofs at the owner side before aggregation.
+
+This is where our browser-first implementation is particularly relevant.
+
+However, QWit is not automatically a confidential Bitcoin transaction protocol. Amounts, transaction relationships and public output commitments remain visible unless additional mechanisms are specifically developed.
+
+We should aim for authorization privacy first, without making broader anonymity claims.
+
+13. Connecting Orange Node directly to Orange Purse
+
+I want us to design the JavaScript libraries from the beginning so they can support QWit without requiring a major rewrite later.
+
+Shared JS and Rust interfaces
+
+I would add two projects to our earlier repository plan:
+
+Repository | Language | Purpose
+qwit-js | TypeScript + WASM | Browser-side QWit integration
+qwit-spec | Markdown + binary/JSON fixtures | Shared specifications and cross-language test vectors
+
+Initially, these can live inside Orange Node and be published independently once they stabilize.
+
+The qwit-spec work is particularly important. We want Rust and JavaScript implementations to independently produce identical commitments, transaction digests, policy trees and authorization statements.
+
+What to prepare during Q1 and Q2
+
+Existing project | QWit preparation
+bitcoin-sdk-quantum-js | Extensible witness types, sighash and consensus adapters
+bitcoinselect-quantum | Configurable direct and aggregated proof weight estimates
+merkletree-quantum-js | Canonical policy commitments and authorization-set roots
+orange-wallet-core | Abstract signing policies and authorization formats
+orange-satellite | Versioned signing requests and proof receipts
+orange-vault | Portable encrypted quantum evidence packages
+orange-lab | Experimental chain adapters and local prover services
+PQ Playground | Visual proof generation and verification experiments
+
+We don't need to implement the entire QWit protocol now. We simply need to avoid hardcoding assumptions that would prevent its later integration.
+
+14. Orange Purse's complete QWit transaction journey
+
+Imagine Lindsay is using a future Q4 Orange Purse with two independent signing nodes.
+
+Step 8 of 8
+IndexedDB / R2
+Archive
+The wallet optionally retains encrypted evidence locally or through the Satellite.
+Previous
+Next
+
+For QWit Private, the browser and Satellite could potentially generate separate proofs of their own authorization, rather than transmitting their raw signatures to a common prover.
+
+That is another excellent proof-of-concept experiment: distributed private multisig authorization without requiring a specialized PQ threshold signature algorithm.
+
+Initially, local proving may need to run in a native Rust process instead of the browser. We would separately evaluate WASM, Web Workers and WebGPU for owner-side proving. Keeping wallet operations browser-native does not mean a heavyweight prover will necessarily perform well on a phone.
+
+15. Stateful signatures and Satellite coordination
+
+SHRINCS introduces a particularly interesting use for our independent key families and Satellite state management.
+
+Some optimized signing constructions require careful management of signing state. Reusing a state that must only be used once can seriously compromise security.
+
+I would create a shared signing-state model.
+
+Operation | Required behavior
+Allocate | Reserve the next permitted signing state
+Persist | Commit the reservation before producing a signature
+Sign | Use the reserved state for its authorized purpose
+Complete | Permanently record its consumption
+Crash recovery | Conservatively abandon uncertain reservations
+Restore | Detect stale state or enter a safe recovery path
+Concurrent signing | Prevent conflicting state allocations
+
+A Cloudflare Durable Object could coordinate state for a Satellite's own signing key. A local workerd simulation would let us evaluate concurrency and failures before deployment.
+
+But the browser should not share the same stateful signing key as the Satellite. Each signer should retain its own independently controlled key family.
+
+We should test what happens when a user restores an old backup, clones a browser database, simultaneously signs from two devices or experiences a partial signing failure.
+
+A static backup recovery path needs special attention here: an old backup must not silently allow reuse of unsafe optimized signing state.
+
+16. The local Orange Node laboratory
+
+I would expand orange-lab to run a complete local quantum Bitcoin research network.
+
+Entirely local infrastructure for experimenting with transactions, proofs, signing nodes and consensus validation. No real Bitcoin required.
+
+Eventually, developers should be able to run commands resembling these:
+
+bash
+# Launch the experimental local network
+npm run lab:qwit
+
+# Start a Rust proving service
+cargo run -p qwit-prover
+
+# Run the reference node
+cargo run -p orange-node -- --network qwit-regtest
+
+# Evaluate the three witness modes
+cargo bench -p qwit-direct
+cargo bench -p qwit-aggregate
+cargo bench -p qwit-private
+
+# Cross-language compatibility tests
+npm run test:qwit-vectors
+
+These are proposed developer interfaces.
+
+I would ensure the experimental network has distinct network identifiers, address prefixes, genesis parameters and activation rules. Experimental PQ outputs must never be mistaken for safe mainnet outputs before corresponding rules are activated.
+
+17. Proof-of-concept development milestones
+
+Rather than initially aiming for a complete Q4 node, let's create a sequence of independently demonstrable successes.
+
+Orange Node · QWit milestones
+0/10
+v0.0.1
+QWit specification and codec
+Canonical encodings, policy commitments and shared JS/Rust test vectors.
+v0.0.2
+Direct PQ authorization
+Rust verifies PQ signatures generated in the browser.
+v0.0.3
+Experimental Bitcoin outputs
+A controlled regtest network validates and spends committed PQ outputs.
+v0.0.4
+First STARK authorization proof
+Generate and verify a proof of one transaction-bound PQ authorization.
+v0.0.5
+Transaction-level proof aggregation
+Prove multiple independent signatures using one transaction proof.
+v0.0.6
+Block-level QWit
+Aggregate authorizations across multiple transactions with exact coverage checks.
+v0.0.7
+Private QWit
+Generate owner-side proofs and aggregate without exposing raw authorization evidence.
+v0.0.8
+Orange Purse integration
+Browser and Satellite perform complete PQ wallet transactions on the experimental network.
+v0.0.9
+Quantum evidence layer
+Optional encrypted archives, portable evidence packages and recovery tests.
+v0.1.0
+Public Orange Node research testnet
+Multi-node reference implementation with published benchmarks and threat model.
+Proposed research releases, not existing releases or committed delivery dates.
+
+Each milestone creates something useful to demonstrate publicly in the Playground and discuss with Bitcoin developers.
+
+18. What we need to measure
+
+The benchmarking work should become a central part of Orange Node rather than something added at the end.
+
+Measurement | Why it matters
+Signature generation time | Wallet responsiveness
+Direct signature verification | Baseline node performance
+Proof generation time | Wallet and miner viability
+Proof verification time | Decentralized validation
+Proof size | Blockchain growth
+Peak RAM | Browser and node accessibility
+CPU/GPU requirements | Risk of centralization
+Transaction weight | Fees and capacity
+Block propagation | Network performance
+Initial synchronization | Long-term node accessibility
+Signing-state resilience | Recovery safety
+Data availability | Independent validation
+Authorization privacy | Information exposure
+Quantum soundness | Actual PQ security guarantee
+
+Acceptance criteria for a promising QWit design
+
+I propose the following initial research targets. These are goals to evaluate, not claims that we've achieved them.
+
+Authorization payload reduction
+90%+
+For sufficiently large aggregate batches where practical.
+Required external storage providers
+0
+For independent consensus verification.
+Classical-only authorization bypasses
+0
+Within designated Q3 spending policies.
+Essential quantum security dependencies
+100%
+Assessed for the target Q4 system.
+
+For proof generation and verification speed, I would establish the targets only after obtaining real baseline measurements across several hardware classes. We shouldn't optimize toward an arbitrary throughput number before we understand the workload.
+
+We should also compare performance against the best direct PQ signature implementation, not merely against an inefficient initial prototype.
+
+19. Adversarial testing
+
+Some of the most important experiments will be attempts to make our own design fail.
+
+Experiment | Expected result
+Modify transaction after authorization | Rejected
+Reuse proof for another UTXO | Rejected
+Omit one required signer | Rejected
+Duplicate an authorization in aggregation | Rejected
+Substitute an incorrect previous output | Rejected
+Use proof from another network | Rejected
+Select an unauthorized verifier version | Rejected
+Submit malformed or oversized proof | Rejected within bounded resources
+Remove access to R2 after confirmation | Independent validation continues
+Compromise one signing node | Cannot satisfy independent multisig alone
+Restore stale signing state | Unsafe signing prevented
+Lose the aggregation service | Direct or alternative proof path available if committed
+Reorganize the chain | Chain state and authorization processing remain correct
+Simulate broken classical signatures | PQ-enforced spending still protected
+
+This is an area where Codex can help tremendously with generating fixtures, differential tests, automated failure simulations and fuzzing.
+
+But the consensus and proof-system code will ultimately require independent expert review. A single soundness flaw could undermine every transaction depending on that verifier.
+
+20. Deciding which QWit architecture wins
+
+My preliminary engineering assessment is that all three modes deserve investigation, but they offer different strengths.
+
+Conceptual comparison · scores are preliminary design judgments, not benchmark results
+
+QWit Direct
+
+Consensus simplicity
+
+5/5
+
+Data efficiency potential
+
+2/5
+
+Privacy potential
+
+2/5
+
+Ease of implementation
+
+5/5
+
+Prover accessibility
+
+5/5
+
+Near-term feasibility
+
+5/5
+
+QWit Aggregate
+
+Consensus simplicity
+
+3/5
+
+Data efficiency potential
+
+5/5
+
+Privacy potential
+
+3/5
+
+Ease of implementation
+
+2/5
+
+Prover accessibility
+
+3/5
+
+Near-term feasibility
+
+3/5
+
+QWit Private
+
+Consensus simplicity
+
+2/5
+
+Data efficiency potential
+
+5/5
+
+Privacy potential
+
+5/5
+
+Ease of implementation
+
+1/5
+
+Prover accessibility
+
+2/5
+
+Near-term feasibility
+
+2/5
+
+My preferred long-term architecture is a hybrid QWit system.
+
+Direct PQ authorization provides the simple, independently usable foundation. Aggregation is used when it is demonstrably advantageous, while private proofs provide a higher-privacy option for wallets that can support them.
+
+We don't necessarily need one mode to win and eliminate the others.
+
+21. The consolidated Orange development roadmap
+
+Parallel development of Purse and Node
+Q1
+
+Basic Orange Purse
+
+Browser wallet, exposure-aware keys and coin selection
+
+Orange Node foundations
+
+QWit specification, Rust workspace and test vectors
+Q2
+
+Orange Purse + Satellite
+
+Independent signers, PQ communication and protected recovery
+
+QWit Direct laboratory
+
+PQ signatures, experimental outputs and regtest
+Q3
+
+Orange Purse PQ3
+
+Consensus-enforced PQ spending
+
+QWit Aggregate
+
+STARK verification and transaction/block aggregation
+Q4
+
+Orange Purse PQ4 + Grid
+
+End-to-end security and settlement
+
+QWit Private + Orange Node
+
+Private authorization, optimized proving and system-level validation
+Parallel workstreams. Q-levels represent security targets, not automatic guarantees attached to milestone completion.
+
+This also establishes a useful progression of community contributions:
+
+Project | Contribution
+Bitcoin SDK Quantum | PQ-ready Bitcoin development tools
+BitcoinSelect Quantum | Exposure-aware wallet management
+MerkleTree Quantum | Quantum-oriented commitment structures
+Orange Satellite | Browser-native distributed signing
+QWit | Efficient and potentially private PQ authorization
+Orange Node | Working experimental consensus reference implementation
+Orange Purse | Human-friendly wallet integration
+Orange Grid | PQ payment and settlement infrastructure
+PQ Playground | Public education and reproducible experiments
+
+22. Primary research resources
+
+These are the technical foundations I'd keep linked from the initial Orange Node repository.
+
+Resource | Focus
+Bitcoin BIP-360 | P2MR
+Bitcoin BIP-361 | Migration
+December cryptography upgrade design | SHRINCS and transitional architecture
+SHRINCS specification | Hash-based signatures
+Floresta | Rust Bitcoin node
+Rust Bitcoin | Bitcoin data structures
+RustCrypto Signatures | PQ implementations
+RISC Zero | Initial proving engine
+Plonky3 | Optimized proof-system research
+
+I recovered our earlier three-mode QWit architecture and preferred Rust foundations, although not the entire original design conversation. I've expanded that architecture here with proposed transaction formats, repository structures, proof statements, development milestones and modeled performance targets. No implementation or benchmark has yet been executed.
+
+🍊 The larger vision for QWit
+
+What I find particularly exciting is that QWit could potentially address four challenges together:
+
+Quantum security
+
+Move toward consensus-enforced PQ spending.
+
+Data efficiency
+
+Reduce the burden of larger cryptographic signatures.
+
+Privacy
+
+Reveal fewer details of individual authorization policies.
+
+Decentralization
+
+Preserve independent validation and user-controlled custody.
+
+I'd make our first Orange Node engineering goal very concrete:
+
+Generate a post-quantum Bitcoin-style authorization in JavaScript, prove its validity in Rust, independently verify that proof, and demonstrate all three operations in our browser-based Post-Quantum Playground.
+
+That experiment doesn't require a Bitcoin soft fork, a public testnet, a complete new node or even a finalized QWit consensus specification.
+
+It gives us a real, measurable starting point from which the entire architecture can grow.
+
+Orange Node — open-source engineering for a quantum-safe Bitcoin future. 🍊
+
+If you want, I can:
+
+Plan initial Rust QWit tasks
+Detail P2MR vs P2QW outputs
+Describe QWit mode interoperability

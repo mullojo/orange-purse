@@ -159,6 +159,8 @@
     number: String(index + 1).padStart(2, '0'),
     label: exhibits?.turnLabels?.[index] || 'Exchange ' + (index + 1),
     prompt: turn.prompt,
+    promptAttachment: turn.promptAttachment,
+    status: turn.status,
     blocks: exhibits ? exhibits.getBlocks({
       ...turn,
       rendered: turn.rendered?.map((html, block) => inlineCitations(html, index, block))
@@ -309,16 +311,17 @@
   const reader = Vue.createApp({
     setup() {
       const active = Vue.ref(turns[0]?.id);
+      const hasArticle = Boolean(data.showEmptyArticle || articleSections.length);
       const hasSocial = Boolean(data.showEmptySocial || window.publicationSocial?.cards?.length);
       const readingTabs = [{ id: 'chat', label: 'Chat' }];
-      if (articleSections.length) readingTabs.push({ id: 'article', label: 'Article' });
+      if (hasArticle) readingTabs.push({ id: 'article', label: 'Article' });
       if (hasSocial) readingTabs.push({ id: 'social', label: 'Social' });
       const sharedAnchors = new Set(['', 'title', 'conversation']);
       function viewFromLocation(fallback = 'chat') {
         const anchor = location.hash.slice(1);
         if (sharedAnchors.has(anchor)) return fallback;
         if (anchor === 'social' && hasSocial) return 'social';
-        if (articleSections.length && (anchor === 'article' || anchor.startsWith('article-'))) return 'article';
+        if (hasArticle && (anchor === 'article' || anchor.startsWith('article-'))) return 'article';
         return 'chat';
       }
       const view = Vue.ref(viewFromLocation());
