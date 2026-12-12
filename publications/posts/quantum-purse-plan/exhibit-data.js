@@ -160,5 +160,77 @@ window.quantumPurseExhibitData = {
   "notes": [
     "This is not a complete transaction fee estimate. It assumes unaggregated public keys and signatures in witness data, excludes other overhead and does not establish Bitcoin consensus validity.",
     "Compares raw signatures with a hypothetical shared proof and per-authorization overhead. Excludes public keys, transaction data and other common costs. Proof sizes may grow with workload. Some selections exceed current Bitcoin block limits."
+  ],
+  "keyLifecycle": [
+    {
+      "title": "Generated",
+      "description": "Fresh key material created locally"
+    },
+    {
+      "title": "Backed up",
+      "description": "Recoverability verified before funding"
+    },
+    {
+      "title": "Reserved",
+      "description": "Address and spending policy committed"
+    },
+    {
+      "title": "Funded",
+      "description": "UTXO associated with the key"
+    },
+    {
+      "title": "Exposed",
+      "description": "Public key revealed or exposure suspected"
+    },
+    {
+      "title": "Retired",
+      "description": "Never allocated to a fresh receiving address"
+    },
+    {
+      "title": "Archived",
+      "description": "Retained securely for recovery and late deposits"
+    }
+  ],
+  "journey": [
+    {
+      "title": "Wallet constructs transaction",
+      "description": "Orange Purse selects UTXOs and commits to the complete spending intent.",
+      "context": "Orange Purse"
+    },
+    {
+      "title": "Independent signers authorize",
+      "description": "Browser and Satellite provide the required PQ authorizations.",
+      "context": "Browser + Satellite"
+    },
+    {
+      "title": "Mempool validates candidate",
+      "description": "Nodes check direct evidence or an independently verifiable transaction proof.",
+      "context": "Mempool"
+    },
+    {
+      "title": "Prover aggregates authorizations",
+      "description": "Constructs a canonical set of all covered PQ authorization checks.",
+      "context": "Prover"
+    },
+    {
+      "title": "Miner includes proof",
+      "description": "Block contains the transactions and consensus-committed aggregate proof.",
+      "context": "Miner"
+    },
+    {
+      "title": "Orange Node independently validates",
+      "description": "Reconstructs the expected authorization set and verifies the proof.",
+      "context": "Orange Node"
+    },
+    {
+      "title": "Chain state updates",
+      "description": "UTXOs change only after every required consensus check succeeds.",
+      "context": "Chain state"
+    },
+    {
+      "title": "Archive",
+      "description": "The wallet optionally retains encrypted evidence locally or through the Satellite.",
+      "context": "IndexedDB / R2"
+    }
   ]
 };

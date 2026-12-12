@@ -1,5 +1,5 @@
 (() => {
-  const { checklists, notes } = window.quantumPurseExhibitData;
+  const { checklists, notes, keyLifecycle, journey } = window.quantumPurseExhibitData;
   const signatures = {
     'Bitcoin Schnorr': [32, 64],
     'Falcon-512 padded': [897, 666],
@@ -142,19 +142,73 @@
       </section>`
   };
 
+  const timeline = {
+    props: ['kind'],
+    setup({ kind }) {
+      return { steps: kind === 'keys' ? keyLifecycle : journey.slice(0, -1) };
+    },
+    template: `
+      <ol class="purse-timeline" role="list">
+        <li v-for="(step, index) in steps" :key="step.title">
+          <span class="purse-timeline-marker" :class="{ 'is-validation': step.context === 'Orange Node' }" aria-hidden="true">{{ index + 1 }}</span>
+          <div><strong>{{ step.title }}</strong><p>{{ step.description }}</p></div>
+        </li>
+      </ol>`
+  };
+
+  const transactionJourney = {
+    setup() {
+      const current = Vue.ref(0);
+      const step = Vue.computed(() => journey[current.value]);
+      function jump(index) {
+        current.value = Math.min(Math.max(index, 0), journey.length - 1);
+      }
+      return { journey, current, step, jump };
+    },
+    template: `
+      <section class="exhibit purse-chat-widget purse-journey" aria-label="QWit transaction journey">
+        <div class="purse-chat-result-head">
+          <span>Step {{ current + 1 }} of {{ journey.length }}</span>
+          <span>{{ step.context }}</span>
+        </div>
+        <div class="purse-chat-flow-track" role="group" aria-label="Jump to a step">
+          <button v-for="(item, index) in journey" :key="item.title" type="button"
+            :aria-label="'Step ' + (index + 1) + ' · ' + item.title"
+            :aria-current="current === index ? 'step' : null"
+            :class="{ 'is-past': index < current }" @click="jump(index)">{{ index + 1 }}</button>
+        </div>
+        <div class="purse-journey-copy" aria-live="polite" aria-atomic="true">
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+        <div class="purse-journey-controls">
+          <button type="button" :disabled="current === 0" @click="jump(current - 1)">Previous</button>
+          <button type="button" :disabled="current === journey.length - 1" @click="jump(current + 1)">Next</button>
+        </div>
+      </section>`
+  };
+
   const replacements = {
     '0.86': ['purse-chat-checklist', { index: 0 }],
     '0.87': ['purse-chat-checklist', { index: 1 }],
     '0.88': ['purse-chat-checklist', { index: 2 }],
     '0.89': ['purse-chat-checklist', { index: 3 }],
+    '0.97': ['purse-chat-timeline', { kind: 'keys' }],
     '0.119': ['purse-chat-model', { kind: 'transaction' }],
+    '1.79': ['purse-chat-timeline', { kind: 'block' }],
     '1.115': ['purse-chat-model', { kind: 'aggregate' }],
+    '1.157': ['purse-chat-journey', {}],
     '1.180': ['purse-chat-checklist', { index: 4 }]
   };
   window.publicationExhibits = {
     ids: ['orange-purse-roadmap', 'orange-node-qwit'],
     turnLabels: ['Open-source Orange Purse plan', 'Orange Node and QWit'],
-    components: { 'purse-chat-checklist': checklist, 'purse-chat-model': dataModel },
+    components: {
+      'purse-chat-checklist': checklist,
+      'purse-chat-model': dataModel,
+      'purse-chat-timeline': timeline,
+      'purse-chat-journey': transactionJourney
+    },
     getBlocks(turn, chapter, _render, fromSource) {
       return fromSource(turn.rendered, (fragment, index) => {
         const replacement = replacements[chapter + '.' + index];

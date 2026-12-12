@@ -50,15 +50,95 @@
 .purse-chat-q-level {
   display: grid;
   place-items: center;
-  min-width: 2.35rem;
-  min-height: 2.35rem;
-  padding: .15rem;
-  border-radius: .45rem;
-  background: var(--q-color);
-  color: var(--q-badge-ink, #141414);
-  font-weight: 750;
+  align-self: start;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: .6rem;
+  background: color-mix(in srgb, var(--q-color) 91%, #000);
+  color: #fff;
+  font: 750 1.2rem/1 var(--sans);
+  letter-spacing: -.04em;
 }
-.purse-chat-flow-track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .3rem; margin: .65rem 0; }
-.purse-chat-flow-track span { height: .42rem; border-radius: .25rem; background: var(--orange-line); }
-.purse-chat-flow-track span:last-child { background: var(--accent); }
+.prose :is(.purse-generation-list, .purse-timeline, .purse-workstreams ul) { list-style: none; padding: 0; }
+.prose :is(.purse-generation-list, .purse-timeline, .purse-workstreams) li { margin: 0; min-width: 0; }
+.prose :is(.purse-generation-list, .purse-timeline) {
+  margin: 1.1rem 0 1.25rem;
+  border: 1px solid var(--orange-line);
+  border-radius: .85rem;
+  background: var(--paper);
+}
+.purse-generation-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .8rem;
+  padding: clamp(.8rem, 2.5vw, 1.2rem);
+}
+.purse-generation-list li + li { border-top: 1px solid var(--orange-line); }
+.prose .purse-generation-list h3 { margin: 0; font-size: 1.1rem; }
+.prose .purse-generation-list p { margin: .2rem 0 0; line-height: 1.52; }
+.purse-generation-claim { font-weight: 650; }
+.purse-timeline { --timeline-inset: clamp(.85rem, 2.5vw, 1.15rem); --timeline-marker: 1.8rem; }
+.purse-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--timeline-marker) minmax(0, 1fr);
+  align-items: start;
+  gap: .7rem;
+  padding: .7rem var(--timeline-inset);
+}
+.purse-timeline li:first-child { padding-top: var(--timeline-inset); }
+.purse-timeline li:last-child { padding-bottom: var(--timeline-inset); }
+.purse-timeline li:not(:last-child)::before {
+  position: absolute;
+  top: 1.3rem;
+  bottom: -.85rem;
+  left: calc(var(--timeline-inset) + var(--timeline-marker) / 2);
+  border-left: 1px solid var(--orange-line);
+  content: "";
+}
+.purse-timeline-marker {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--timeline-marker);
+  aspect-ratio: 1;
+  border: 1px solid var(--orange-line);
+  border-radius: 50%;
+  background: var(--orange-soft);
+  color: var(--accent);
+  font: 700 .78rem/1 var(--mono);
+}
+.purse-timeline-marker.is-validation { background: #e8f6ef; color: #076c50; border-color: #acd9c6; }
+.purse-timeline strong { display: block; line-height: 1.38; }
+.prose .purse-timeline p { margin: .2rem 0 0; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+.prose .purse-workstreams h3 { margin: 0 0 .85rem; }
+.prose .purse-workstreams ul { display: grid; gap: .55rem; margin: 0 0 .75rem; }
+.purse-workstreams li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: .45rem .65rem; }
+.purse-workstreams li > div { min-width: 0; padding: .55rem .7rem; border: 1px solid var(--orange-line); border-radius: .55rem; background: var(--paper); }
+.prose .purse-workstreams h4 { margin: 0; font-size: .96rem; }
+.prose .purse-workstreams p { margin: .23rem 0 0; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+@media (max-width: 600px) {
+  .purse-workstreams li { grid-template-columns: auto minmax(0, 1fr); }
+  .purse-workstreams .purse-chat-q-level { grid-row: span 2; }
+}
+.purse-chat-flow-track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(.22rem, 1vw, .5rem); margin: .75rem 0 1rem; }
+.purse-chat-flow-track button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0;
+  color: var(--muted);
+  font: 650 .78rem/1 var(--mono);
+}
+.purse-chat-flow-track button.is-past { background: var(--orange-soft); color: var(--accent); }
+.purse-chat-flow-track button[aria-current="step"], .purse-journey-controls button:last-child:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.purse-journey-copy { min-height: 5.6rem; }
+.purse-journey-controls { display: flex; gap: .5rem; }
+.purse-journey-controls button { min-height: 2.45rem; padding-inline: .8rem; }
+.purse-journey-controls button:disabled { opacity: .48; cursor: default; }
 .purse-chat-chart .exhibit-subtitle { color: var(--muted); }
