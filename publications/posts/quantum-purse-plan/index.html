@@ -63,6 +63,15 @@
         <div class="hero-art"><img src="../../assets/covers/quantum-purse-plan.webp" alt="Two orange wallets, a ceramic Satellite and a graphite verification node linked by orange tracks." width="1400" height="700" fetchpriority="high"></div>
       </div>
     </section>
+    <section class="shell post-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="eyebrow">TL;DR</h2>
+      <p class="summary-lead">Orange Purse can reduce public-key exposure on Bitcoin today. In parallel, Orange Node can test how Bitcoin could one day verify post-quantum spending.</p>
+      <ul class="summary-grid">
+        <li><span class="summary-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span><div><h3><a href="#article-wallet-generations">Protect keys with today’s Bitcoin</a></h3><p>Use fresh receiving keys and retire old ones after exposure while preserving the ability to recover late deposits.</p></div></li>
+        <li><span class="summary-icon" aria-hidden="true"><i data-lucide="satellite"></i></span><div><h3><a href="#article-local-satellite">Test a second signer locally</a></h3><p>Pair the browser wallet with an independent Satellite that checks the same payment before approving it.</p></div></li>
+        <li><span class="summary-icon" aria-hidden="true"><i data-lucide="calculator"></i></span><div><h3><a href="#article-proof-economics">See when a shared proof saves space</a></h3><p>Use the QWit calculator to explore how many post-quantum signatures one proof would need to cover to save space.</p></div></li>
+      </ul>
+    </section>
     <div v-cloak class="shell reading-toolbar">
       <div class="reading-tabs" v-if="readingTabs.length > 1" role="tablist" aria-label="Reading format" @keydown="navigateTabs">
         <button v-for="tab in readingTabs" :key="tab.id" type="button" role="tab"
