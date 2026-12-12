@@ -6,7 +6,7 @@
   <meta name="description" content="A browser-first plan for Orange Purse from Q1 to Q4, with open-source libraries, a local Satellite, and a Rust QWit roadmap for Orange Node.">
   <title>Quantum Purse Plan · Purse Lab</title>
   <link rel="canonical" href="https://mullojo.github.io/orange-purse/publications/posts/quantum-purse-plan/">
-  <link rel="alternate" type="text/plain" title="Plain-text transcript" href="transcript.txt">
+  <link rel="alternate" type="text/plain" title="Plain-text article" href="article.txt">
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/brand/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/brand/apple-touch-icon.png">
@@ -15,16 +15,16 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mullojo.github.io/orange-purse/publications/posts/quantum-purse-plan/">
   <meta property="og:site_name" content="Orange Purse">
-  <meta property="og:image" content="https://mullojo.github.io/orange-purse/assets/share/quantum-ready-bitcoin-roadmap.jpg">
+  <meta property="og:image" content="https://mullojo.github.io/orange-purse/assets/share/quantum-purse-plan.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Three stepping platforms lead from a Bitcoin coin and signing key to a lattice doorway.">
+  <meta property="og:image:alt" content="Two orange wallets, a ceramic Satellite and a graphite verification node linked by orange tracks.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quantum Purse Plan">
   <meta name="twitter:description" content="A browser-first plan for Orange Purse from Q1 to Q4, with open-source libraries, a local Satellite, and a Rust QWit roadmap for Orange Node.">
-  <meta name="twitter:image" content="https://mullojo.github.io/orange-purse/assets/share/quantum-ready-bitcoin-roadmap.jpg">
-  <meta name="twitter:image:alt" content="Three stepping platforms lead from a Bitcoin coin and signing key to a lattice doorway.">
+  <meta name="twitter:image" content="https://mullojo.github.io/orange-purse/assets/share/quantum-purse-plan.jpg">
+  <meta name="twitter:image:alt" content="Two orange wallets, a ceramic Satellite and a graphite verification node linked by orange tracks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,12 +36,13 @@
   <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="../../../assets/quantum-levels.css">
+  <link rel="stylesheet" href="../../assets/article.css?v=3">
   <link rel="stylesheet" href="post.css?v=3">
-  <script defer src="transcript.js?v=3"></script>
-  <script defer src="citations.js?v=2"></script>
+  <script defer src="transcript.js?v=4"></script>
+  <script defer src="article.js?v=1"></script>
   <script defer src="exhibit-data.js?v=2"></script>
   <script defer src="exhibits.js?v=2"></script>
-  <script defer src="../../catalog.js?v=20"></script>
+  <script defer src="../../catalog.js?v=21"></script>
   <script defer src="../../assets/reader.js?v=8"></script>
 </head>
 <body>
@@ -59,7 +60,7 @@
           <h1 id="title">Quantum <span>Purse Plan</span></h1>
           <p class="hero-meta"><time datetime="2026-12-11">December 11, 2026</time><span aria-hidden="true">·</span><span v-text="view === 'chat' ? 'ChatGPT conversation' : view === 'social' ? 'Purse Lab social cards' : 'Purse Lab article'"></span></p>
         </div>
-        <div class="hero-art"><img src="../../assets/covers/quantum-ready-bitcoin-roadmap.webp" alt="Three stepping platforms lead from a Bitcoin coin and signing key to a lattice doorway." width="1400" height="700" fetchpriority="high"></div>
+        <div class="hero-art"><img src="../../assets/covers/quantum-purse-plan.webp" alt="Two orange wallets, a ceramic Satellite and a graphite verification node linked by orange tracks." width="1400" height="700" fetchpriority="high"></div>
       </div>
     </section>
     <div v-cloak class="shell reading-toolbar">
@@ -72,7 +73,7 @@
     </div>
     <main v-cloak id="conversation">
       <div v-show="view === 'article'" id="article-panel" role="tabpanel" aria-labelledby="article-tab">
-        <p class="shell purse-chat-empty">No article yet.</p>
+        <publication-article v-if="view === 'article'" :sections="articleSections"></publication-article>
       </div>
       <div v-show="view === 'social'" id="social-panel" role="tabpanel" aria-labelledby="social-tab">
         <p class="shell purse-chat-empty">No social cards yet.</p>
@@ -116,7 +117,7 @@
       </div>
       <div class="shell publication-pagination"><publication-neighbors :view="view"></publication-neighbors></div>
     </main>
-    <noscript><p class="shell"><a href="transcript.txt">Read the plain-text transcript</a> or <a href="transcript.js">open the original transcript file</a>.</p></noscript>
+    <noscript><p class="shell"><a href="article.txt">Read the plain-text article</a> or <a href="transcript.js">open the original transcript file</a>.</p></noscript>
   </div>
 </body>
 </html>

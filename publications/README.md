@@ -52,6 +52,10 @@ The covers in `assets/covers/` were generated with the built-in ImageGen tool an
 
 Create a wide landscape editorial header illustration for Purse Lab, a modern orange-and-white Bitcoin engineering publication. A highly designed, polished 3D editorial illustration like an Orange translucent acrylic and ceramic museum model, soft studio shadows, clean near-white warm background, saturated tangerine #fa540d accents, small charcoal details. Compose the motif centrally, fit the complete silhouette comfortably in the middle 75% of frame with clear spacing and avoid subpixel details, designed to survive responsive cropping. No words, no letters anywhere except optional clean Bitcoin ₿ symbol, no watermark.
 
+**Quantum Purse Plan**
+
+Wide 2:1 cover illustration for Quantum Purse Plan, a browser-first Bitcoin wallet and Rust node research roadmap. On a warm ivory studio surface, four tiny modular signing stations progress in a row from a simple translucent tangerine browser wallet to an independent ceramic satellite signer and then a compact graphite verification node with an amber glass proof wafer. Two clean etched paths run in parallel along the base and meet only at verification. Premium product-design miniature, isometric three-quarter camera, translucent orange acrylic, warm ceramic, soft shadows, crisp silhouettes, generous crop-safe margins. No words, numbers, lettering, logos, or watermarks.
+
 **Bitcoin roadmap**
 
 Visual thesis: build a path from today’s Bitcoin wallet to future post-quantum tools. Three wide modular stepping platforms form a clear, ascending route left to right in a single perspective, connected by a simple route line with distinct orange nodes. The first holds a matte orange Bitcoin coin set into the step. The middle holds a small key with a security chip. The final step opens into a luminous orthogonal doorway with a subtle pixel lattice, representing future cryptography. Focus on a clear physical progression. Sharply distinct silhouettes and minimal supporting detail.

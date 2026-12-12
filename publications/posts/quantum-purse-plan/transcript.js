@@ -1,5 +1,4 @@
 window.publication = {
-  "showEmptyArticle": true,
   "showEmptySocial": true,
   "turns": [
     {
