@@ -56,6 +56,10 @@ Use the scripts in [tools](tools/) to capture a rendered ChatGPT share and scaff
 4. Save the cover to `publications/assets/covers/<slug>.webp` (1400 × 700) and the share image to `assets/share/<slug>.jpg` (1200 × 630). Run `python3 publications/tools/import-chat.py /tmp/publication-capture.json /tmp/publication-manifest.json` using Python with `lxml`. It creates the Chat, Article, and empty Social tabs, writes the transcript, extracts local SVGs, registers the tile, and advances the catalog cache version. It refuses to overwrite an existing post.
 5. Use the import report to compare the capture with the source. Pay particular attention to grids, equation formatting, fallback citation links, file downloads, and controls that need to be rebuilt. See [Orange Risk’s exhibits](posts/orange-risk/exhibits.js) for the shared reader hook. Run `node publications/build-discovery.cjs` after editing the article, then run it with `--check` and verify the post locally.
 
+### Check the rendered layout
+
+Pass `auditLayout` from [audit-layout.js](tools/audit-layout.js) to the same read-only browser evaluator on the published or local page. Run it once on Chat and once on Article at desktop and phone widths. It measures the entire active tab, including material below the fold, and reports affected exchange or section anchors, table names, and examples. Review any split IDs or numeric values, overflowing graphics or cards, and failed images. The report also counts tables with their own horizontal scrolling and returns the page width to catch page-level overflow. Use the flagged locations for a quick visual pass.
+
 ## Cover image prompts
 
 The covers in `assets/covers/` were generated with the built-in ImageGen tool and exported as WebP.

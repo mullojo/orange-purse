@@ -16,6 +16,12 @@ PUBLICATIONS = Path(__file__).resolve().parents[1]
 ROOT = PUBLICATIONS.parent
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 IMAGE_SIZE = re.compile(r'\d+(?:\.\d+)?\Z')
+TABLE_ID = re.compile(r'[A-Z]{1,5}[-–]?\d{1,5}[a-z]?')
+TABLE_VALUE = re.compile(
+    r'[≈~<>≤≥±−+\-]?\s*\d[\d,.]*(?:[–−-]\d[\d,.]*)?\s*'
+    r'(?:%|×|[KMGTP]i?B|B|sats?|BTC|ms|s|seconds?|years?)?'
+    r'|1 in \d[\d,.]*(?: million| billion)?|\d+-of-\d+'
+)
 SVG_NS = '{http://www.w3.org/2000/svg}'
 SVG_TAGS = set('svg g defs line polyline polygon rect circle ellipse path text tspan title desc '
                'marker linearGradient radialGradient stop clipPath mask pattern'.split())
@@ -33,6 +39,15 @@ SVG_ATTRIBUTES = set('viewbox d x y x1 x2 y1 y2 cx cy r rx ry width height fill 
 
 def add_class(node, name):
     node.set('class', ' '.join(filter(None, (node.get('class'), name))))
+
+
+def format_table_cells(fragment):
+    for cell in fragment.xpath('.//table//th | .//table//td'):
+        value = ' '.join(cell.text_content().split())
+        if TABLE_ID.fullmatch(value) or cell.tag == 'th' and value == 'ID':
+            add_class(cell, 'imported-table-id')
+        elif TABLE_VALUE.fullmatch(value):
+            add_class(cell, 'imported-table-value')
 
 
 def parse_fragment(source):
@@ -172,6 +187,7 @@ def format_block(block, turn, index, source, files, stats):
     if not len(section) and not section.text_content().strip() and block['html'].startswith(('<div', '<hr')):
         return '<hr class="imported-divider">'
     stats['equations'] += len(list(section.iter('math')))
+    format_table_cells(section)
     for node in section.iterdescendants():
         node.tag = INLINE_SVG_TAGS.get(node.tag, node.tag)
     return (escape(section.text or '', quote=False)

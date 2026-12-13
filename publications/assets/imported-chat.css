@@ -2,6 +2,13 @@
 .publication-work-status, .publication-attachment { color: var(--muted); font-size: .86rem; }
 .publication-attachment { display: flex; gap: .45rem; align-items: center; }
 .publication-attachment svg { width: 1rem; }
+.prose :is(.imported-table-id, .imported-table-value) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+}
+.prose .imported-table-id { width: 1%; }
+.prose td.imported-table-id { color: var(--muted); font-family: var(--mono); font-size: .85em; }
 .prose .imported-panel { padding: clamp(.9rem, 2.5vw, 1.35rem); margin-block: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
 .prose .imported-panel > :is(h1,h2,h3):first-child { margin-top: 0; }
 .prose .imported-panel > span:not(.imported-math) { display: block; color: var(--muted); }
