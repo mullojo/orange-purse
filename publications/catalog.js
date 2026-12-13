@@ -1,5 +1,18 @@
 window.publicationCatalog = [
   {
+    slug: "orange-risk",
+    title: "Orange Risk: Bitcoin Risk Model",
+    date: "2026-12-12",
+    description: "Explore the assumptions behind Bitcoin key loss, theft and recovery with open Bayesian models, wallet comparisons and interactive risk labs.",
+    topics: [
+      "Bitcoin",
+      "Self-custody",
+      "Wallet security",
+      "Quantum resilience"
+    ],
+    image: "assets/covers/orange-risk.webp"
+  },
+  {
     slug: "quantum-purse-plan",
     title: "Quantum Purse Plan",
     date: "2026-12-11",

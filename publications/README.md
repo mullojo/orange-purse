@@ -46,11 +46,25 @@ Each post can load a local `citations.js` before the shared reader. Its keys are
 
 **Funding Quantum Layer 2** preserves both exchanges from the share link. The two budget graphics use the original allocations, and the interactive chart supports all three original targets. The post retains the share’s follow-up suggestions as text and links to the original chat for follow-up. The federal market research citation group links to the agency notice and a matching listing.
 
+## Import a shared chat
+
+Use the scripts in [tools](tools/) to capture a rendered ChatGPT share and scaffold a static publication. The scripts run locally. The published reader still opens from the filesystem or GitHub Pages.
+
+1. Open the share in a browser. Pass the function in [capture-rendered-chat.js](tools/capture-rendered-chat.js) to a read-only browser DOM evaluator. If a message is virtualized, scroll to it, re-run the capture and merge the populated fields by message ID. Keep the original message order. The importer rejects missing prompts or answers.
+2. Save the capture as JSON. For a browser session that cannot write files, run `python3 publications/tools/receive-capture.py /tmp/publication-capture.json` and submit the JSON to the form at `http://127.0.0.1:8886/capture`. The receiver binds to loopback and writes to a new file.
+3. Prepare a JSON manifest with `slug`, `title`, a two-part `heading`, `date` (ISO), `description`, `coverAlt`, `topics`, `summaryLead`, `summary`, and `article`. Each summary item has `icon`, `section`, `title`, and `text`. Use the same section IDs in the article. Each article section has `id`, `title`, and `parts`. Use Markdown for prose and `[exchangeIndex, blockIndex]` for reused exhibits, with both indices starting at zero. Optional `scripts` lists local scripts for rebuilt widgets.
+4. Save the cover to `publications/assets/covers/<slug>.webp` (1400 × 700) and the share image to `assets/share/<slug>.jpg` (1200 × 630). Run `python3 publications/tools/import-chat.py /tmp/publication-capture.json /tmp/publication-manifest.json` using Python with `lxml`. It creates the Chat, Article, and empty Social tabs, writes the transcript, extracts local SVGs, registers the tile, and advances the catalog cache version. It refuses to overwrite an existing post.
+5. Use the import report to compare the capture with the source. Pay particular attention to grids, equation formatting, fallback citation links, file downloads, and controls that need to be rebuilt. See [Orange Risk’s exhibits](posts/orange-risk/exhibits.js) for the shared reader hook. Run `node publications/build-discovery.cjs` after editing the article, then run it with `--check` and verify the post locally.
+
 ## Cover image prompts
 
 The covers in `assets/covers/` were generated with the built-in ImageGen tool and exported as WebP.
 
 Create a wide landscape editorial header illustration for Purse Lab, a modern orange-and-white Bitcoin engineering publication. A highly designed, polished 3D editorial illustration like an Orange translucent acrylic and ceramic museum model, soft studio shadows, clean near-white warm background, saturated tangerine #fa540d accents, small charcoal details. Compose the motif centrally, fit the complete silhouette comfortably in the middle 75% of frame with clear spacing and avoid subpixel details, designed to survive responsive cropping. No words, no letters anywhere except optional clean Bitcoin ₿ symbol, no watermark.
+
+**Orange Risk: Bitcoin Risk Model**
+
+Wide 2:1 editorial cover for Orange Risk, a transparent Bayesian model for Bitcoin key risk. On a warm ivory studio surface, an orange glass Bitcoin coin sits in a small open ceramic vault at left, connected by branching fine orange channels to three different small weighted glass nodes. The branching network converges toward a separate enclosed recovery key at right. Elegant product-design miniature, angled overhead camera, warm peach and tangerine glass, white ceramic, small dark graphite accents, soft daylight, crisp rounded shapes, a calm generous composition with crop-safe margins, visually distinct from a row of devices. No labels, no numerals, no watermark. Use only the Bitcoin symbol on the coin.
 
 **Quantum Purse Plan**
 

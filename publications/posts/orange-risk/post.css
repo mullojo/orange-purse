@@ -1,0 +1,27 @@
+.prose .risk-lab {
+  display: grid; gap: 1rem; margin-block: 1.35rem; padding: clamp(1rem, 3vw, 1.65rem);
+  background: var(--wash); border: 1px solid var(--orange-line); border-radius: 1.1rem;
+}
+.risk-lab :is(h3,h4,p,dl,dd) { margin: 0; }
+.prose .risk-lab header h3 { margin: 0 0 .25rem; font-size: 1.38rem; }
+.prose .risk-lab header p, .prose .risk-lab footer p { margin: 0; color: var(--muted); font-size: .88rem; }
+.risk-options { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 0; margin: 0; border: 0; }
+.risk-options legend { margin-bottom: .35rem; font-weight: 700; }
+.risk-lab :is(.risk-options label,.risk-toggle) { display: flex; gap: .45rem; align-items: center; }
+.risk-lab input { accent-color: var(--accent); }
+.risk-presets { display: flex; flex-wrap: wrap; gap: .45rem; }
+.risk-lab button { padding: .45rem .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); font-weight: 650; cursor: pointer; }
+.risk-lab button:hover, .risk-lab button[aria-pressed="true"] { color: var(--accent); border-color: var(--orange); background: var(--orange-soft); }
+.risk-fields, .risk-groups, .risk-highlights { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr)); }
+.risk-field { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .45rem .65rem; padding: .75rem; font-size: .9rem; }
+.risk-field output { color: var(--accent); white-space: nowrap; font: 650 .87rem/1.6 var(--mono); }
+.risk-field input[type="range"] { grid-column: 1 / -1; width: 100%; margin: .1rem 0; cursor: pointer; }
+.risk-endpoints { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--muted); }
+.risk-field, .risk-result { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; }
+.risk-result { padding: .75rem .85rem; }
+.prose .risk-result h4 { margin: 0 0 .4rem; }
+.risk-result dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+.risk-result dt { color: var(--muted); font-size: .85rem; }
+.risk-result dd strong { display: block; margin-top: .15rem; color: var(--accent); font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.risk-result dd small { display: block; color: var(--muted); }
+.risk-lab footer { display: grid; justify-items: start; gap: .7rem; }
