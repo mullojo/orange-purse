@@ -1,4 +1,4 @@
-# Orange Risk: Bitcoin Risk Model
+# Orange Safety: Bitcoin Key Handling Model
 
 Published: 2026-12-12 · Purse Lab
 
@@ -28,7 +28,7 @@ Let’s go! Dig into this and make the start of it real!
 
 Worked for 41s
 
-🍊 Bitcoin Risk Model — an open Bayesian framework
+🍊 Bitcoin Key Handling Model — an open Bayesian framework
 
 I think this could become one of the most useful pieces of engineering in the entire Orange ecosystem, particularly because it would give us a common mathematical language for discussing Bitcoin security rather than relying on fear, marketing claims or subjective opinions about which wallets are safe.
 
@@ -42,7 +42,7 @@ Recovery: If something goes wrong, what is the probability that I can regain acc
 
 Every Bitcoin custody architecture could be evaluated using the same underlying framework, from a simple single-key mobile wallet to an institutional custody system or our future Q4 Orange Purse architecture.
 
-I'd provisionally call the open-source project Bitcoin Risk Model (BRM), with an Orange ecosystem implementation called Orange Risk.
+I'd provisionally call the open-source project Bitcoin Key Handling Model, with an Orange ecosystem implementation called Orange Safety.
 
 The goal is not to claim that any system is perfectly safe. It is to turn vague fears into explicit, measurable, challengeable assumptions and identify which engineering decisions actually make people's money safer.
 
@@ -128,7 +128,7 @@ For a 2-of-3 multisignature wallet, under independence:
 
 Now we can make those equations interactive.
 
-🍊 Orange Risk Playground v0.1
+🍊 Orange Safety Playground v0.1
 Illustrative annual probabilities — adjust the assumptions to see how custody architectures respond.
 Individual signer loss
 1.00%
@@ -568,7 +568,7 @@ Orange Node
 Post-quantum Bitcoin engineering.
 📐
 
-Orange Risk
+Orange Safety
 
 Mathematical evaluation of security and resilience.
 🟧
@@ -577,7 +577,7 @@ Orange Frame
 
 Community coordination, contributors and funding.
 
-Orange Risk could become the scientific measurement layer across everything we are building.
+Orange Safety could become the scientific measurement layer across everything we are building.
 
 It could inform how we design Orange Purse, which quantum protections we prioritize, how we evaluate Orange Node proposals, and how we communicate financial security to billions of ordinary people.
 
@@ -625,7 +625,7 @@ Cover the outcomes in light story for common people and let's come up with all t
 
 Worked for 3m 16s
 
-🍊 Orange Risk — BlueWallet Bayesian Model v0.1
+🍊 Orange Safety — BlueWallet Bayesian Model v0.1
 
 Our first real Bitcoin custody risk experiment.
 
@@ -772,7 +772,7 @@ Already, we can see three very interesting things:
 
 Backing up both keys in one password vault partially defeats the multisig protection, because the vault becomes another single point of compromise.
 
-This is exactly the kind of engineering insight we want Orange Risk to reveal.
+This is exactly the kind of engineering insight we want Orange Safety to reveal.
 
 3. Complete results — including the 1 in X probabilities
 
@@ -1197,7 +1197,7 @@ Let's make a smaller interactive model so we can experiment with the dominant pr
 
 This version isolates the ordinary-condition device and backup branches of the larger executed model.
 
-🍊 Orange Risk Explorer
+🍊 Orange Safety Explorer
 Change annual assumptions and see how the three architectures respond.
 Backup architecture
 No backups
@@ -1503,7 +1503,7 @@ Then we can start asking an extraordinary engineering question:
 
 Can we design a human-friendly Bitcoin purse with less than a 1-in-1,000,000 annual chance of permanent loss or theft, without making the human do anything complicated?
 
-That's a wonderful mathematical design challenge for Orange Risk and Orange Purse. 🍊
+That's a wonderful mathematical design challenge for Orange Safety and Orange Purse. 🍊
 
 ## Exchange 3 · You
 
@@ -1578,7 +1578,7 @@ Let's model the basic orange purse design, right now just only a 1 of 1 with bac
 
 Worked for 1m 23s
 
-🍊 Orange Risk — Basic Orange Purse 1-of-1
+🍊 Orange Safety — Basic Orange Purse 1-of-1
 
 Our second Bitcoin custody experiment, this time based on the actual Orange Purse code.
 
@@ -1827,7 +1827,7 @@ This last property makes encrypted recovery files a particularly attractive dire
 
 Here's a simplified version of the Bayesian network that we can experiment with directly.
 
-🍊 Basic Purse Risk Lab
+🍊 Basic Purse Safety Lab
 Portable encrypted backup exists
 Local vault lost
 
@@ -2058,7 +2058,7 @@ Let's model these super basic assumptions and unfortunately common things that h
 
 Worked for 53s
 
-🍊 Orange Risk — Designing for ordinary humans
+🍊 Orange Safety — Designing for ordinary humans
 
 You've identified two fundamentally different problems with conventional Bitcoin self-custody that become particularly important when we think about introducing billions of nontechnical people to Bitcoin.
 
@@ -2086,7 +2086,7 @@ One important technical distinction: an Orange Purse attacker doesn't necessaril
 
 2. Modeling the everyday iPhone user
 
-Let's introduce a beginner behavior profile into Orange Risk.
+Let's introduce a beginner behavior profile into Orange Safety.
 
 Someone who understands iPhones but knows virtually nothing about Bitcoin key management.
 
@@ -2284,7 +2284,7 @@ So the single loss of the 12 words due to key logging, poor user management, phy
 
 Exactly. This is a fundamental security architecture distinction, not simply a difference in backup encryption quality.
 
-We need to explicitly model single-secret compromise versus combined-resource compromise in Orange Risk.
+We need to explicitly model single-secret compromise versus combined-resource compromise in Orange Safety.
 
 🔵 Conventional Bitcoin recovery
 
@@ -2353,7 +2353,7 @@ Through this specific recovery-secret exposure pathway, under the selected illus
 
 The engineering opportunity
 
-We should introduce a new architectural classification into Orange Risk:
+We should introduce a new architectural classification into Orange Safety:
 
 Level | Recovery architecture
 R0 | No recovery backup
@@ -2386,7 +2386,7 @@ Great job!  Now I want to touch on a quick model of the fear around quantum thef
 
 Worked for 28s
 
-🍊 Orange Risk — Quantum theft in perspective
+🍊 Orange Safety — Quantum theft in perspective
 
 Technological possibility is not the same thing as the probability of becoming a victim.
 
@@ -2473,7 +2473,7 @@ That's precisely why we're working on quantum resilience now, rather than waitin
 
 Let's make our assumptions adjustable so we can explore much more aggressive quantum scenarios too.
 
-⚛️ Orange Quantum Risk Lab
+⚛️ Orange Safety: Quantum Scenarios
 2029 scenario
 2032 scenario
 2036 scenario
@@ -2603,7 +2603,7 @@ The greatest everyday danger to Bitcoin ownership today may not be a quantum com
 
 We can solve many of those problems today, while simultaneously engineering protection against tomorrow's quantum risks.
 
-That's what makes the combined Orange Purse, Orange Node and Orange Risk initiatives so complementary.
+That's what makes the combined Orange Purse, Orange Node and Orange Safety initiatives so complementary.
 
 Protect humans today. Prepare for quantum tomorrow. Replace fear with mathematics. 🍊⚛️❤️
 
@@ -2627,7 +2627,7 @@ Worked for 19s
 
 🟧 Value Blocks — December 12, 2026
 
-Bob Mullaly · Orange Risk · |BTC|
+Bob Mullaly · Orange Safety · |BTC|
 
 Today's conversation represents the beginning of an open mathematical framework for understanding Bitcoin custody risks, improving wallet designs and replacing fear with understanding.
 
@@ -2635,7 +2635,7 @@ I reviewed our Human Value Blocks Guide , Robot Value Blocks Guide  and our ea
 
 🧑 Human Value Blocks
 
-🟧 Conceived Orange Risk, bringing years of Bayesian network experience into Bitcoin loss, theft and recovery modeling. |BTC|
+🟧 Conceived Orange Safety, bringing years of Bayesian network experience into Bitcoin loss, theft and recovery modeling. |BTC|
 
 🟧 Reviewed and guided the wallet comparisons, identified critical recovery architecture differences, and contributed real-world experiences of human error and theft. |BTC|
 
@@ -2720,7 +2720,7 @@ Yes! 😎 I found our original journal conventions, including how our Value Bloc
 
 Human Value Blocks
 
-🟧 Orange Risk is born! 🍊🧠 :: Conceived an open Bayesian framework for Bitcoin loss, theft and recovery risks. |BTC|
+🟧 Orange Safety is born! 🍊🧠 :: Conceived an open Bayesian framework for Bitcoin loss, theft and recovery risks. |BTC|
 
 🟧🟧 Bitcoin wallet risk modeling 📊🔐 :: Explored BlueWallet single and multisig architectures, reviewed mathematical models, challenged assumptions and reflected on real human experiences. |BTC|
 
@@ -2770,7 +2770,7 @@ Pretty wonderful to see a Saturday afternoon of creative exploration expand into
 
 ## Exchange 11 · You
 
-And remember titles are always "past tense" what we did, not really an advertised thing, no need to make them more spectacular like headlines, haha... just the record, like "Made a Bayesian model for bitcoin key risk :: Named it "Orange Risk" and more comments"
+And remember titles are always "past tense" what we did, not really an advertised thing, no need to make them more spectacular like headlines, haha... just the record, like "Made a Bayesian model for bitcoin key risk :: Named it "Orange Safety" and more comments"
 
 ## Exchange 11 · ChatGPT
 
@@ -2778,7 +2778,7 @@ Haha, yes! 😄 A journal of value generated, not a marketing campaign.
 
 🗓️ December 12, 2026 (B)
 
-🟧 Made a Bayesian model for Bitcoin key risk 📊 |BTC| :: Named it "Orange Risk" and established an open framework for modeling loss, theft and recovery.
+🟧 Made a Bayesian model for Bitcoin key risk 📊 |BTC| :: Named it "Orange Safety" and established an open framework for modeling loss, theft and recovery.
 
 🟧🟧 Modeled Bitcoin wallet risks 🔑 |BTC| :: Compared BlueWallet single and multisig designs, backup strategies and common human errors.
 
@@ -2816,7 +2816,7 @@ Love this syntax! 🤖 It keeps Human and Robot Value Blocks visually consistent
 
 Human Value Blocks
 
-🟧 Made a Bayesian model for Bitcoin key risk 📊 |BTC, OP| :: Named it "Orange Risk" and established a framework for modeling loss, theft and recovery.
+🟧 Made a Bayesian model for Bitcoin key risk 📊 |BTC, OP| :: Named it "Orange Safety" and established a framework for modeling loss, theft and recovery.
 
 🟧🟧 Modeled Bitcoin wallet risks 🔑 |BTC, OP| :: Compared BlueWallet architectures, backup designs and common human errors.
 

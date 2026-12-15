@@ -1,8 +1,8 @@
-# Orange Risk: Bitcoin Risk Model
+# Orange Safety: Bitcoin Key Handling Model
 
 Published: 2026-12-12 · Purse Lab
 
-Explore the assumptions behind Bitcoin key loss, theft and recovery with open Bayesian models, wallet comparisons and interactive risk labs.
+Explore how Bitcoin key handling affects loss, theft, and recovery through Bayesian probability models, wallet comparisons, and interactive simulations.
 
 Publication: https://mullojo.github.io/orange-purse/publications/posts/orange-risk/
 
@@ -10,7 +10,7 @@ Publication: https://mullojo.github.io/orange-purse/publications/posts/orange-ri
 
 A Bitcoin wallet can fail in two very different ways. You can lose the ability to spend your funds, or someone else can gain it. Recovery adds a third question. After an incident, can you restore access, detect the problem in time, or limit further loss?
 
-Orange Risk maps these events in a Bayesian network, a model that connects events and describes how the probability of one depends on another. A phone failure might matter little when a tested backup is available. A flood can ruin two devices in the same place. A single password vault can hold the secrets for two otherwise separate signers. Showing those dependencies makes the assumptions visible and gives researchers a place to add evidence.
+Orange Safety maps these events in a Bayesian network, a model that connects events and describes how the probability of one depends on another. A phone failure might matter little when a tested backup is available. A flood can ruin two devices in the same place. A single password vault can hold the secrets for two otherwise separate signers. Showing those dependencies makes the assumptions visible and gives researchers a place to add evidence.
 
 Try the threshold model below. In a *2-of-2* wallet, both keys are required to spend. A *2-of-3* wallet can tolerate one missing key, and stealing just one key is insufficient to spend. Raise the system-wide failure rate to see how a shared failure can erode the protection you would expect from independent keys.
 

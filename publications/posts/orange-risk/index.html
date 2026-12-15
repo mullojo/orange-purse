@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the assumptions behind Bitcoin key loss, theft and recovery with open Bayesian models, wallet comparisons and interactive risk labs.">
-  <title>Orange Risk: Bitcoin Risk Model · Purse Lab</title>
+  <meta name="description" content="Explore how Bitcoin key handling affects loss, theft, and recovery through Bayesian probability models, wallet comparisons, and interactive simulations.">
+  <title>Orange Safety: Bitcoin Key Handling Model · Purse Lab</title>
   <link rel="canonical" href="https://mullojo.github.io/orange-purse/publications/posts/orange-risk/">
   <link rel="alternate" type="text/plain" title="Plain-text article" href="article.txt">
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/brand/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/brand/apple-touch-icon.png">
-  <meta property="og:title" content="Orange Risk: Bitcoin Risk Model">
-  <meta property="og:description" content="Explore the assumptions behind Bitcoin key loss, theft and recovery with open Bayesian models, wallet comparisons and interactive risk labs.">
+  <meta property="og:title" content="Orange Safety: Bitcoin Key Handling Model">
+  <meta property="og:description" content="Explore how Bitcoin key handling affects loss, theft, and recovery through Bayesian probability models, wallet comparisons, and interactive simulations.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mullojo.github.io/orange-purse/publications/posts/orange-risk/">
   <meta property="og:site_name" content="Orange Purse">
@@ -21,8 +21,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A Bitcoin coin in a ceramic vault connects through three orange glass nodes to a separate recovery key.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Orange Risk: Bitcoin Risk Model">
-  <meta name="twitter:description" content="Explore the assumptions behind Bitcoin key loss, theft and recovery with open Bayesian models, wallet comparisons and interactive risk labs.">
+  <meta name="twitter:title" content="Orange Safety: Bitcoin Key Handling Model">
+  <meta name="twitter:description" content="Explore how Bitcoin key handling affects loss, theft, and recovery through Bayesian probability models, wallet comparisons, and interactive simulations.">
   <meta name="twitter:image" content="https://mullojo.github.io/orange-purse/assets/share/orange-risk.jpg">
   <meta name="twitter:image:alt" content="A Bitcoin coin in a ceramic vault connects through three orange glass nodes to a separate recovery key.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,10 +39,10 @@
   <link rel="stylesheet" href="../../assets/article.css?v=3">
   <link rel="stylesheet" href="../../assets/imported-chat.css?v=2">
   <link rel="stylesheet" href="post.css?v=2">
-  <script defer src="transcript.js?v=3"></script>
-  <script defer src="article.js?v=1"></script>
-  <script defer src="exhibits.js?v=1"></script>
-  <script defer src="../../catalog.js?v=22"></script>
+  <script defer src="transcript.js?v=4"></script>
+  <script defer src="article.js?v=2"></script>
+  <script defer src="exhibits.js?v=2"></script>
+  <script defer src="../../catalog.js?v=23"></script>
   <script defer src="../../assets/reader.js?v=8"></script>
 </head>
 <body>
@@ -57,7 +57,7 @@
     <section class="hero shell" aria-labelledby="title">
       <div class="hero-card">
         <div class="hero-copy">
-          <h1 id="title">Orange Risk <span>Bitcoin Risk Model</span></h1>
+          <h1 id="title">Orange Safety <span>Bitcoin Key Handling Model</span></h1>
           <p class="hero-meta"><time datetime="2026-12-12">December 12, 2026</time><span aria-hidden="true">·</span><span v-text="view === 'chat' ? 'ChatGPT conversation' : view === 'social' ? 'Purse Lab social cards' : 'Purse Lab article'"></span></p>
         </div>
         <div class="hero-art"><img src="../../assets/covers/orange-risk.webp" alt="A Bitcoin coin in a ceramic vault connects through three orange glass nodes to a separate recovery key." width="1400" height="700" fetchpriority="high"></div>
@@ -65,9 +65,9 @@
     </section>
     <section class="shell post-summary" aria-labelledby="summary-title">
       <h2 id="summary-title" class="eyebrow">TL;DR</h2>
-      <p class="summary-lead">Orange Risk makes Bitcoin custody easier to reason about by modeling key loss, theft, and recovery separately. Try the labs to see which assumptions change the outcome.</p>
+      <p class="summary-lead">Orange Safety uses probability to explore how everyday choices about Bitcoin keys affect loss, theft, and recovery. Try the simulations to see what changes when you add a backup or use more than one signing key.</p>
       <ul class="summary-grid">
-        <li><span class="summary-icon" aria-hidden="true"><i data-lucide="network"></i></span><div><h3><a href="#article-model">Map how custody can fail</a></h3><p>Compare single-key and multisignature setups and see how a shared failure can affect several keys.</p></div></li>
+        <li><span class="summary-icon" aria-hidden="true"><i data-lucide="network"></i></span><div><h3><a href="#article-model">Compare ways to protect your keys</a></h3><p>Compare single-key and multisignature setups and see how a shared failure can affect several keys.</p></div></li>
         <li><span class="summary-icon" aria-hidden="true"><i data-lucide="lock-keyhole"></i></span><div><h3><a href="#article-recovery">Design recovery people can use</a></h3><p>Explore how an encrypted backup and a separate recovery secret change the paths to restoring or losing access.</p></div></li>
         <li><span class="summary-icon" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span><div><h3><a href="#article-quantum">Put quantum risk in perspective</a></h3><p>Change the scenario assumptions and compare that pathway with more familiar custody risks.</p></div></li>
       </ul>

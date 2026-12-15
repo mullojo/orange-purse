@@ -1,9 +1,9 @@
 window.publicationCatalog = [
   {
     slug: "orange-risk",
-    title: "Orange Risk: Bitcoin Risk Model",
+    title: "Orange Safety: Bitcoin Key Handling Model",
     date: "2026-12-12",
-    description: "Explore the assumptions behind Bitcoin key loss, theft and recovery with open Bayesian models, wallet comparisons and interactive risk labs.",
+    description: "Explore how Bitcoin key handling affects loss, theft, and recovery through Bayesian probability models, wallet comparisons, and interactive simulations.",
     topics: [
       "Bitcoin",
       "Self-custody",

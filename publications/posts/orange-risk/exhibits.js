@@ -19,7 +19,7 @@
 
   const configs = {
     '0:37': {
-      title: '🍊 Orange Risk Playground v0.1',
+      title: '🍊 Orange Safety Playground v0.1',
       intro: 'Illustrative annual probabilities — adjust the assumptions to see how custody architectures respond.',
       fields: [
         ['Individual signer loss', 1, 0, 10, .01, 2, '%', ['0%', '10%']],
@@ -44,7 +44,7 @@
       }
     },
     '1:173': {
-      title: '🍊 Orange Risk Explorer',
+      title: '🍊 Orange Safety Explorer',
       intro: 'Change annual assumptions and see how the three architectures respond.',
       options: ['No backups', 'One shared encrypted vault', 'Independent encrypted backups'],
       optionLabel: 'Backup architecture',
@@ -90,7 +90,7 @@
       }
     },
     '3:64': {
-      title: '🍊 Basic Purse Risk Lab',
+      title: '🍊 Basic Purse Safety Lab',
       options: ['Portable encrypted backup exists'],
       defaultOption: true,
       fields: [
@@ -131,7 +131,7 @@
       }
     },
     '7:28': {
-      title: '⚛️ Orange Quantum Risk Lab',
+      title: '⚛️ Orange Safety: Quantum Scenarios',
       presets: [
         ['2029 scenario', [10, 1, .1, 30, 2, .2]],
         ['2032 scenario', [50, 7, 1, 30, 3, .2]],

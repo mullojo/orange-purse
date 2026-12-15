@@ -32,7 +32,7 @@ The [publication library](https://mullojo.github.io/orange-purse/publications/) 
 
 <!-- publications:index:start -->
 
-- [Orange Risk: Bitcoin Risk Model](https://mullojo.github.io/orange-purse/publications/posts/orange-risk/) · [Plain text](https://mullojo.github.io/orange-purse/publications/posts/orange-risk/article.txt)
+- [Orange Safety: Bitcoin Key Handling Model](https://mullojo.github.io/orange-purse/publications/posts/orange-risk/) · [Plain text](https://mullojo.github.io/orange-purse/publications/posts/orange-risk/article.txt)
 - [Quantum Purse Plan](https://mullojo.github.io/orange-purse/publications/posts/quantum-purse-plan/) · [Plain text](https://mullojo.github.io/orange-purse/publications/posts/quantum-purse-plan/article.txt)
 - [Orange Node, Post Quantum](https://mullojo.github.io/orange-purse/publications/posts/orange-node/) · [Plain text](https://mullojo.github.io/orange-purse/publications/posts/orange-node/article.txt)
 - [Post-Quantum Bitcoin Layer 2](https://mullojo.github.io/orange-purse/publications/posts/post-quantum-bitcoin-layer-2/) · [Plain text](https://mullojo.github.io/orange-purse/publications/posts/post-quantum-bitcoin-layer-2/article.txt)

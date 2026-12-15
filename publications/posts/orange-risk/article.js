@@ -4,7 +4,7 @@ window.publicationArticle = [
     "title": "Model loss, theft, and recovery separately",
     "parts": [
       "A Bitcoin wallet can fail in two very different ways. You can lose the ability to spend your funds, or someone else can gain it. Recovery adds a third question. After an incident, can you restore access, detect the problem in time, or limit further loss?",
-      "Orange Risk maps these events in a Bayesian network, a model that connects events and describes how the probability of one depends on another. A phone failure might matter little when a tested backup is available. A flood can ruin two devices in the same place. A single password vault can hold the secrets for two otherwise separate signers. Showing those dependencies makes the assumptions visible and gives researchers a place to add evidence.",
+      "Orange Safety maps these events in a Bayesian network, a model that connects events and describes how the probability of one depends on another. A phone failure might matter little when a tested backup is available. A flood can ruin two devices in the same place. A single password vault can hold the secrets for two otherwise separate signers. Showing those dependencies makes the assumptions visible and gives researchers a place to add evidence.",
       [
         0,
         8
