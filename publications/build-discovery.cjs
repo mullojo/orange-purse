@@ -42,6 +42,7 @@ const posts = [...readData('publications/catalog.js', 'publicationCatalog')]
   .sort((first, second) => second.date.localeCompare(first.date));
 const urls = [projectUrl, libraryUrl, canonical('playground/index.html')].filter(Boolean);
 const indexItems = [];
+const readmeItems = [];
 const textIndex = [
   '# Orange Purse',
   '',
@@ -70,6 +71,8 @@ for (const post of posts) {
   const title = escapeMarkup(post.title);
   indexItems.push(`        <li><a href="${relativePost}index.html">${title}</a> · <a href="${relativePost}${textFile}">Plain text for ${title}</a></li>`);
   textIndex.push(`- [${post.title}](${textUrl}): ${post.description}`);
+  const markdownTitle = post.title.replace(/[\\\[\]]/g, '\\$&');
+  readmeItems.push(`- [${markdownTitle}](${url}) · [Plain text](${textUrl})`);
 
   if (hasArticle) {
     const sections = readData(article, 'publicationArticle');
@@ -109,6 +112,10 @@ const directoryFallback = [
 output(library, read(library)
   .replace(/^    <!-- discovery:list:start -->\r?\n[\s\S]*?^    <!-- discovery:list:end -->\r?\n/m, '')
   .replace('    <div id="publication-grid"', `${directoryFallback}\n    <div id="publication-grid"`));
+const readme = read('README.md');
+const readmeIndex = /^(<!-- publications:index:start -->)\r?\n[\s\S]*?^(<!-- publications:index:end -->)$/m;
+if (!readmeIndex.test(readme)) throw new Error('Missing publication index markers in README.md');
+output('README.md', readme.replace(readmeIndex, (_, start, end) => [start, '', ...readmeItems, '', end].join('\n')));
 output('llms.txt', textIndex.join('\n') + '\n');
 output('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
