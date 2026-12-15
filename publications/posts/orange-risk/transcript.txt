@@ -218,21 +218,10 @@ Quantum breakthrough | Migration to safer output types and eventually PQ signatu
 
 We should model four distinct stages:
 
-Incident
-
-Something fails
-
-Detect
-
-Notice failure
-
-Restore
-
-Recover value
-
-Contain
-
-Limit damage
+1. Incident — Something fails
+2. Detect — Notice failure
+3. Contain — Limit damage
+4. Restore — Recover value
 
 For a simple incident with binary recovery:
 
