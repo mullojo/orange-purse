@@ -1,13 +1,14 @@
-const seats = document.querySelectorAll('.circle-wheel button');
+const seats = document.querySelectorAll('.energy-seat input');
 const energyPanel = document.querySelector('.circle-energy');
 
-seats.forEach(button => {
-  button.disabled = false;
-  button.addEventListener('click', () => {
-    document.querySelector('.circle-wheel [aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-pressed', 'true');
-    energyPanel.querySelector('strong').textContent = button.querySelector('.visually-hidden').textContent;
-    energyPanel.querySelector('p').textContent = button.dataset.story;
+seats.forEach(seat => {
+  seat.disabled = false;
+  seat.addEventListener('change', () => {
+    const palette = seat.parentElement.style;
+    energyPanel.style.setProperty('--energy-tone', palette.getPropertyValue('--tone'));
+    energyPanel.style.setProperty('--energy-shade', palette.getPropertyValue('--shade'));
+    energyPanel.querySelector('strong').textContent = seat.getAttribute('aria-label');
+    energyPanel.querySelector('p').textContent = seat.dataset.story;
   });
 });
 
