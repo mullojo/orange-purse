@@ -327,9 +327,18 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 }
 .prototype { margin-top: 14px; color: var(--muted); font-size: .85rem; }
 .prototype summary { width: fit-content; cursor: pointer; font-weight: 700; }
-.prototype figure { margin-top: 10px; }
-.prototype img { width: 100%; height: auto; border: 1px solid var(--rule); }
-.prototype figcaption { padding-top: 6px; font-size: .76rem; }
+.prototype-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 20px);
+  max-width: 430px;
+  margin-block: 12px 10px;
+}
+.prototype-gallery figure { display: flex; flex-direction: column; min-width: 0; }
+.prototype-gallery figure a { display: block; margin-bottom: auto; border: 1px solid var(--rule); border-radius: 12px; }
+.prototype-gallery img { width: 100%; height: auto; border-radius: 11px; }
+.prototype-gallery figcaption { padding-top: 6px; font-size: .76rem; font-weight: 700; }
+.prototype-gallery-link { color: var(--orange); text-underline-offset: .2em; }
 
 .money-section { background: var(--night); color: #fff4e6; }
 .money-section .section-intro .eyebrow, .money-section .section-intro em { color: #ffad80; }
